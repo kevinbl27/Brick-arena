@@ -13,6 +13,7 @@ Updates werden mit Claude gebaut und hier hochgeladen.
 
 | Version | Datum | Was ist neu |
 | --- | --- | --- |
+| 1.15 | 23.12.2026 | Neue Solo-Welten (Higgsfield): Winterwald 1–20, Vulkan 21–40, Dschungel 41–60, Unterwasser 61–80, Neon 81–100, Schatzkammer/Thronsaal ab 101 – je Welt 2 Bilder à 10 Runden, jede animiert; neue Arena-Map „Winter-Champions-Arena“ mit Polarlicht, Feuerwerk und Schnee; Combo kleiner, Punktzahl am Arena-Ende ohne Schatten, Arena-Knopf ohne Schwerter |
 | 1.14 | 23.12.2026 | Arena immer mit der Winter-Map (ganzjährig); Solo: Welt 1 (Runde 1–10) mit der Winter-Map, andere Welten vorerst unverändert |
 | 1.13 | 23.12.2026 | Winter-Maps von Kevin für Arena und Solo (Dezember–Februar) mit Animation: Schnee in zwei Schichten, Polarlicht, flackernde Feuer/Laternen, Funkeln; Kevins Designs: Flammen-Streifen mit Goldschiene, Glaskolben-Kanone, Combo-Anzeige (Zahl live), Pokale für Platz 1–3 auf dem Arena-Podest;  Ruhmesweg in den Reiter „Belohnungen“ (roter Punkt dort), „So bekommst du Ruhm“ ins Fenster „Wie funktioniert die Arena?“; Arena-Reiter deutlich kürzer |
 | 1.12 | 23.12.2026 | Flammen neu im Cartoon-Stil (große runde Zungen mit dunklem Rand, gelb-weißer Kern); Shop-Knopf nur noch als runder Einkaufswagen; Ballanzahl weicht den Knöpfen aus; „Wie funktioniert die Arena?“ ganz unten; Zeitanzeige und ↻-Knopf an der Rangliste entfernt (aktualisiert weiter alle 10 s von selbst) |
