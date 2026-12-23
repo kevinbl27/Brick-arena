@@ -270,7 +270,7 @@ body:has(#over.on) #snd{display:none}
   <div class="ov on" id="start">
     <button id="prof"><span class="pm"></span><span class="pt"><b id="pn">Spieler</b><small id="pl">Bronze I</small></span><span id="pc"></span></button><div id="logo"><h1>BRICK<br>ARENA</h1><i class="deb" style="left:2px;top:6px;background:#ffb13b"></i><i class="deb" style="right:4px;top:20px;background:#3ec4ff;animation-delay:-1s"></i><i class="deb" style="left:14px;bottom:10px;background:#4be08c;animation-delay:-2s"></i><i class="deb" style="right:12px;bottom:4px;background:#ff8a3d;animation-delay:-.5s"></i></div>
     <input id="nm" maxlength="14" placeholder="Dein Name" autocomplete="off">
-    <div class="tabs"><button class="seg" data-m="arena" id="segA">Arena</button><button class="seg" data-m="solo">Solo</button></div><div class="tabs" id="dtabs"><button class="seg" data-d="easy">Leicht</button><button class="seg" data-d="mid">Mittel</button><button class="seg" data-d="hard">Schwer</button></div><div id="hint" style="font-size:13px;color:var(--mut);max-width:300px"></div><button class="btn" id="resume" style="display:none"></button><button class="btn" id="go">Start</button><div id="cs" style="color:var(--mut);font-size:14px"></div><div id="cl" style="color:var(--mut);font-size:12px"></div><div style="color:var(--mut);font-size:11px;opacity:.7">Version 1.0</div>
+    <div class="tabs"><button class="seg" data-m="arena" id="segA">Arena</button><button class="seg" data-m="solo">Solo</button></div><div class="tabs" id="dtabs"><button class="seg" data-d="easy">Leicht</button><button class="seg" data-d="mid">Mittel</button><button class="seg" data-d="hard">Schwer</button></div><div id="hint" style="font-size:13px;color:var(--mut);max-width:300px"></div><button class="btn" id="resume" style="display:none"></button><button class="btn" id="go">Start</button><div id="cs" style="color:var(--mut);font-size:14px"></div><div id="cl" style="color:var(--mut);font-size:12px"></div><div style="color:var(--mut);font-size:11px;opacity:.7">Version 1.01</div>
     <div id="lbt">Rangliste</div><div id="lb"></div><div id="pquest"></div><div id="ptrop"></div><div class="tabs" id="snav"><button class="nv on" data-p="play">Spielen</button><button class="nv" data-p="quest">Belohnungen<i id="qdot"></i></button><button class="nv" data-p="trop">Ranked<i id="rdot"></i></button></div>
   </div>
   <div class="ov" id="over">
@@ -304,15 +304,16 @@ let best=LS.get('bb_best_'+LS.get('bb_mode','arena'),0),name=LS.get('bb_name',''
 $('nm').value=name;$('hb').textContent=best;pid=keyOf(name||'spieler');
 const boards={solo:LS.get('bb_local_solo',[]),arena:LS.get('bb_local_arena',[])};let db=null,online=false;
 function lmode(){try{return mode}catch(e){return LS.get('bb_mode','arena')}}
-function boardList(m){const src=boards[m].map(x=>Object.assign({},x)),my=LS.get('bb_my_'+m,{});for(const id in my){const v=my[id];if(!v||typeof v.score!=='number')continue;const e=src.find(x=>x.id===id);if(!e)src.push(Object.assign({id},v));else if(v.score>e.score)Object.assign(e,v)}return src.sort((a,b)=>b.score-a.score)}
+const MEISTER=1500;
+function boardList(m){const src=boards[m].map(x=>Object.assign({},x)),my=LS.get('bb_my_'+m,{});for(const id in my){const v=my[id];if(!v||typeof v.score!=='number')continue;const e=src.find(x=>x.id===id);if(!e)src.push(Object.assign({id},v));else if(v.score>e.score)Object.assign(e,v)}const out=src.sort((a,b)=>b.score-a.score);return m==='arena'?out.filter(e=>e.score>=MEISTER).slice(0,5):out}
 function nf(n){return Math.floor(n).toLocaleString('de-DE')}
 let writeFail=false;
 function renderBoard(){
   const list=boardList(lmode()).slice(0,10);
   const html=list.length?list.map((e,i)=>{const d=document.createElement('div');if(e.id===pid)d.className='me';
-    d.innerHTML=rk(i+1)+'<span></span><em style="font-style:normal">'+nf(e.score)+'</em>';d.querySelector('span').textContent=e.name||'Spieler';return d.outerHTML}).join(''):'<div style="color:var(--mut)">Noch keine Einträge. Sei der Erste!</div>';
+    d.innerHTML=rk(i+1)+'<span></span><em style="font-style:normal">'+nf(e.score)+'</em>';d.querySelector('span').textContent=e.name||'Spieler';return d.outerHTML}).join(''):(lmode()==='arena'?meisterEmpty():'<div style="color:var(--mut)">Noch keine Einträge. Sei der Erste!</div>');
   $('lb').innerHTML=html;if(!$('lb2').dataset.fin)$('lb2').innerHTML=html;
-  $('lbt').textContent=(lmode()==='arena'?'Arena · Ruhm':'Solo · Punkte')+' · Top 10'+(online&&!writeFail?' (alle Spieler)':online?' (deine Punkte nur auf diesem Ger\u00e4t)':' (nur dieses Ger\u00e4t)');if($('start').classList.contains('pt'))renderTrop();
+  $('lbt').textContent=(lmode()==='arena'?'Arena · Meister · Top 5':'Solo · Punkte · Top 10')+(online&&!writeFail?' (alle Spieler)':online?' (deine Punkte nur auf diesem Ger\u00e4t)':' (nur dieses Ger\u00e4t)');if($('start').classList.contains('pt'))renderTrop();
 }
 renderBoard();
 (async()=>{try{db=await claude.use('db');if(!db)return;
@@ -630,7 +631,8 @@ function showTro(r){const el=$('trow');if(!r){el.style.display='none';el.innerHT
   const a=league(r.old),b=league(r.new),up=b.a>a.a,dn=b.a<a.a;el.style.display='block';
   el.innerHTML='<div class="tg">'+(r.gain>=0?'+':'')+r.gain+' Ruhm · '+b.name+(up?' '+gi('up',16)+' Aufstieg!':dn?' '+gi('down',16)+' Abstieg':'')+'</div>'+(r.st>=2?'<div class="qn">'+gi('fire',16)+' '+r.st+'er-Siegesserie · +'+r.sb+' Bonus</div>':'')+(mut?'<small style="color:var(--mut)">Mutator: '+gi(mut.i,14)+' '+mut.n+'</small>':'')+'<div class="bar"><i style="width:'+((up||dn)?b.pc:a.pc)+'%"></i></div><small style="color:var(--mut)">'+r.new+' Ruhm'+(r.new>=1500?'':' · nächste Liga ab '+b.b)+'</small>';
   const i=el.querySelector('i');if(i)setTimeout(()=>{i.style.width=b.pc+'%'},150);if(up)setTimeout(()=>lvShow(r.new),1900)}
-function listHTML(list){const l=boardList('arena').slice(0,10);return l.length?l.map((e,i)=>'<div class="'+(e.id===pid?'me':'')+'">'+rk(i+1)+'<span>'+esc(e.name||'Spieler')+'</span><em>'+nf(e.score)+'</em></div>').join(''):'<div style="color:var(--mut)">Noch keine Einträge</div>'}
+function meisterEmpty(){let t=0;try{t=tro}catch(e){}const f=Math.max(0,MEISTER-t);return '<div style="color:var(--mut)">Die Top 5 ist nur f\u00fcr Meister ('+MEISTER+' Ruhm). Noch hat es niemand geschafft'+(f>0?' \u2013 dir fehlen noch '+nf(f)+' Ruhm.':'.')+'</div>'}
+function listHTML(list){const l=boardList('arena');return l.length?l.map((e,i)=>'<div class="'+(e.id===pid?'me':'')+'">'+rk(i+1)+'<span>'+esc(e.name||'Spieler')+'</span><em>'+nf(e.score)+'</em></div>').join(''):meisterEmpty()}
 const S0=Date.UTC(2026,11,20,23),SL=28*864e5;
 function seasonNo(){return Math.max(1,Math.floor((Date.now()-S0)/SL)+1)}
 function seasonEnd(){return S0+seasonNo()*SL}
@@ -652,7 +654,7 @@ function renderTrop(){const L=league(tro),el=$('ptrop'),MN={};MUTS.forEach(m=>MN
   +'<div class="pf-card big"><div class="pf-h">'+gi('flag',22)+'Ligen und Saison-Belohnung</div>'+SRW.map((g,k)=>{const a=[0,200,500,900,1500][k],pk=Math.max(stats.sbest||0,tro),on=pk>=a&&(k===4||pk<[200,500,900,1500][k]);return '<div class="lg'+(on?' me':'')+'">'+emblem(a+(k<4?1:0),40)+'<div><b>'+g[0]+'</b><small>ab '+a+' Ruhm</small></div><em><i class="coin"></i>'+g[1]+'</em></div>'}).join('')
   +'<div class="ex">'+gi('timer',26)+'<div><b>Saison</b>Eine Saison dauert 4 Wochen. Am Ende bekommst du M\u00fcnzen f\u00fcr deine beste Liga (rechts). Danach wird Ruhm \u00fcber 400 halbiert.</div></div></div>'
   +(trlog.length?'<div class="pf-card"><div class="pf-h">'+ico('hist')+'Letzte Arenen</div>'+trlog.slice(0,5).map(e=>'<div class="lr"><span class="pl'+(e.place<=3?' p'+e.place:'')+'">'+e.place+'</span>'+(MN[e.m]||'')+'<em>'+(e.gain>=0?'+':'')+e.gain+'</em></div>').join('')+'</div>':'')
-  +'<div class="pf-card"><div class="pf-h">'+ico('trophy')+'Arena-Top-10</div><div class="card" style="background:none;border:0;padding:0">'+listHTML(boards.arena)+'</div></div>'}
+  +'<div class="pf-card"><div class="pf-h">'+ico('trophy')+'Meister-Top-5</div><div class="card" style="background:none;border:0;padding:0">'+listHTML(boards.arena)+'</div></div>'}
 async function submitTro(){const entry={name:name||'Spieler',tro,t:Date.now()};{const my=LS.get('bb_my_arena',{});my[pid]={name:entry.name,score:tro,t:entry.t};LS.set('bb_my_arena',my)}renderBoard();
   if(db){try{await db.doc('trophies/'+pid).set(entry);writeFail=false;try{dispatchEvent(new Event('ba-board-refresh'))}catch(e){}return}catch(e){writeFail=true}}
   boards.arena=boards.arena.filter(e=>e.id!==pid).concat([{id:pid,name:entry.name,score:tro}]);LS.set('bb_local_arena',boards.arena);renderBoard()}
@@ -867,13 +869,19 @@ async function makeCard(){const r=lastRes;if(!r)return null;const cv=document.cr
     g.fillStyle='rgba(255,255,255,.75)';g.font='500 40px '+F;g.fillText(r.score+' Punkte'+(r.mut?' \u00b7 '+r.mut:''),540,y+180)}
   else{g.font='800 200px '+F;g.fillStyle='#fff';g.fillText('Runde '+r.round,540,640);g.font='700 80px '+F;g.fillStyle='#ffd23f';g.fillText(r.score.toLocaleString('de-DE')+' Punkte',540,780)}
   g.fillStyle='rgba(8,12,50,.65)';g.beginPath();g.roundRect?g.roundRect(140,1110,800,150,75):g.rect(140,1110,800,150);g.fill();
-  g.fillStyle='#fff';g.font='700 54px '+F;g.fillText(r.name,540,1165);g.fillStyle='rgba(255,255,255,.7)';g.font='500 34px '+F;g.fillText('Kannst du mich schlagen? \u00b7 '+new Date().toLocaleDateString('de-DE'),540,1225);
+  g.fillStyle='#fff';g.font='700 54px '+F;g.fillText(r.name,540,1165);g.fillStyle='rgba(255,255,255,.7)';g.font='500 34px '+F;g.fillText('Kannst du mich schlagen? \u00b7 '+new Date().toLocaleDateString('de-DE'),540,1225);try{g.save();g.font='600 30px Fredoka,sans-serif';g.fillStyle='rgba(255,255,255,.75)';g.fillText(location.host+location.pathname.replace(/index\.html$/,'').replace(/\/$/,''),540,1282);g.restore()}catch(e){}
   return await new Promise(res=>cv.toBlob(b=>res(b),'image/png'))}
 let cardBlob=null;
 $('shr').onclick=async()=>{const b=await makeCard();if(!b)return;cardBlob=b;$('shimg').src=URL.createObjectURL(b);const bt=$('shbtns');bt.innerHTML='';
   const file=new File([b],'brick-arena.png',{type:'image/png'});
-  if(navigator.canShare&&navigator.canShare({files:[file]})){const s=document.createElement('button');s.className='btn';s.textContent='Teilen';s.onclick=()=>navigator.share({files:[file],title:'Brick Arena'}).catch(()=>{});bt.appendChild(s)}
-  try{const dl=await claude.use('downloads');if(dl){const s=document.createElement('button');s.className='btn';s.textContent='Speichern';s.onclick=()=>dl.save({filename:'brick-arena.png',data:cardBlob}).catch(()=>{});bt.appendChild(s)}}catch(e){}
+  const url=location.href.split('#')[0].split('?')[0],txt='Kannst du mich schlagen? Brick Arena: '+url;
+  const add=(t,fn,sec)=>{const s=document.createElement('button');s.className='btn'+(sec?' sec':'');s.textContent=t;s.onclick=fn;bt.appendChild(s)};
+  let canFile=false;try{canFile=!!(navigator.canShare&&navigator.canShare({files:[file]}))}catch(e){}
+  if(canFile)add('Teilen',()=>navigator.share({files:[file],title:'Brick Arena',text:txt}).catch(e=>{if(e&&e.name!=='AbortError')navigator.share({title:'Brick Arena',text:txt}).catch(()=>{})}));
+  else if(navigator.share)add('Link teilen',()=>navigator.share({title:'Brick Arena',text:txt}).catch(()=>{}));
+  add('Bild speichern',async()=>{try{const dl=await claude.use('downloads');if(dl){await dl.save({filename:'brick-arena.png',data:cardBlob});return}}catch(e){}
+    const a=document.createElement('a');a.href=URL.createObjectURL(cardBlob);a.download='brick-arena.png';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)},canFile||!!navigator.share);
+  add('Link kopieren',async()=>{try{await navigator.clipboard.writeText(txt);toast('Link kopiert')}catch(e){toast(url)}},true);
   $('shareov').classList.add('on')};
 $('shx').onclick=()=>$('shareov').classList.remove('on');
 function brickImg(b){const z=56,d=2,cv=document.createElement('canvas');cv.width=z*d;cv.height=Math.round(z*1.12*d);const c2=cv.getContext('2d');c2.scale(d,d);const oX=X,oS=S;X=c2;S=z;X.textAlign='center';X.textBaseline='middle';try{drawBrick(b,S*.04,S*.12,S-S*.08,1)}catch(e){}finally{X=oX;S=oS}return cv.toDataURL()}

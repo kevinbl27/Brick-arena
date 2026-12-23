@@ -86,7 +86,7 @@
     }
     async function top(name) {
       if (name === 'trophies') {
-        var q = await sb.from('players').select('user_id,name,trophies').order('trophies', { ascending: false }).limit(10);
+        var q = await sb.from('players').select('user_id,name,trophies').gte('trophies', 1500).order('trophies', { ascending: false }).limit(5);
         if (q.error) throw q.error;
         return q.data.map(function (r) { return { id: myId(c, r.user_id), data: function () { return { name: r.name, tro: r.trophies }; } }; });
       }
