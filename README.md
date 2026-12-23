@@ -13,6 +13,7 @@ Updates werden mit Claude gebaut und hier hochgeladen.
 
 | Version | Datum | Was ist neu |
 | --- | --- | --- |
+| 1.06 | 23.12.2026 | Neue Arena-Anzeige (Runde, Platz mit Krone, Punkte, Bestwert); neuer Arena-Endbildschirm mit Podest; Banner „… ist ausgeschieden“; neue Liga-Wappen überall (Stufe I/II/III als Abzeichen); Mutator-Bilder; Ligen-Karten mit Saison-Belohnung 20/40/80/150/250; langsamerer Aufstieg (Ruhm je Liga, stärkere Gegner); Saisonwechsel: eine Liga tiefer statt Ruhm halbieren; frühere Saisons im Profil; neues Link-Vorschaubild |
 | 1.05 | 23.12.2026 | „Was ist neu?“ und „Feedback“ im Menü als richtige Knöpfe |
 | 1.04 | 23.12.2026 | Feineres Zielen; Ghost-Spieler aus echten Arena-Läufen; Ruhm je Liga (Bronze schnell, ab Diamant Grind); Weiterspielen im Solo gegen Münzen; Shop auf 4 Hilfen; Münzen seltener, täglicher Bonus 5–50; Feedback senden; „Was ist neu?“; Beta-Abzeichen; Tutorial zeigt Menü und Shop klarer |
 | 1.03 | 23.12.2026 | Neue Versionen laden sich automatisch, ohne neuen Link (Prüfung über version.json) |
