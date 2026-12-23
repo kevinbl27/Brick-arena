@@ -88,7 +88,14 @@
       if (name === 'trophies') {
         var q = await sb.from('players').select('user_id,name,trophies').gte('trophies', 1500).order('trophies', { ascending: false }).limit(5);
         if (q.error) throw q.error;
-        return q.data.map(function (r) { return { id: myId(c, r.user_id), data: function () { return { name: r.name, tro: r.trophies }; } }; });
+        var all = q.data.map(function (r) { return { id: myId(c, r.user_id), tro: r.trophies, name: r.name }; });
+        // 1.20: Bots aus der Datenbank spielen mit und stehen auch in der Top 5
+        try {
+          var qb = await sb.from('bots').select('id,name,trophies').gte('trophies', 1500).order('trophies', { ascending: false }).limit(5);
+          if (!qb.error && qb.data) qb.data.forEach(function (r) { all.push({ id: 'bot:' + r.id, tro: r.trophies, name: r.name }); });
+        } catch (e) {}
+        all.sort(function (a, b) { return b.tro - a.tro; });
+        return all.slice(0, 5).map(function (r) { return { id: r.id, data: function () { return { name: r.name, tro: r.tro }; } }; });
       }
       var q2 = await sb.from('scores').select('user_id,name,score,round').eq('mode', name).order('score', { ascending: false }).limit(80);
       if (q2.error) throw q2.error;
@@ -120,7 +127,33 @@
 
 
   // 1.04: Ghosts und Feedback
+  function int(v) { return Math.max(0, Math.round(+v || 0)); }
   window.BA_NET = {
+    // 1.20: Bot-Stamm (spielt rund um die Uhr selbst) und öffentliche Profile
+    bots: async function (lo, hi) {
+      var c = await start(); if (!c) return [];
+      var q = await c.sb.from('bots').select('id,name,frame,trophies,skill').gte('trophies', lo).lte('trophies', hi).limit(60);
+      if (q.error) return [];
+      return (q.data || []).map(function (r) { return { id: r.id, name: clampName(r.name), fr: r.frame, tro: int(r.trophies), sk: +r.skill || 1 }; });
+    },
+    tick: async function () {
+      var c = await start(); if (!c) return;
+      try { await c.sb.rpc('ba_bot_tick'); } catch (e) {}
+    },
+    profile: async function (id) {
+      var c = await start(); if (!c) return null;
+      var q;
+      if (String(id).indexOf('bot:') === 0) q = await c.sb.from('bots').select('name,frame,trophies,peak,swins,wins,games,best_solo,max_round').eq('id', +String(id).slice(4)).maybeSingle();
+      else q = await c.sb.from('profiles').select('name,frame,trophies,peak,swins,wins,games,best_solo,max_round').eq('user_id', id).maybeSingle();
+      if (q.error || !q.data) return null;
+      var r = q.data;
+      return { name: clampName(r.name), fr: r.frame, tro: int(r.trophies), peak: int(r.peak), swins: int(r.swins), wins: int(r.wins), games: int(r.games), best: int(r.best_solo), round: int(r.max_round) };
+    },
+    saveProfile: async function (p) {
+      var c = await start(); if (!c) return;
+      var q = await c.sb.from('profiles').upsert({ user_id: c.uid, name: clampName(p.name), frame: String(p.fr || 'basic').slice(0, 12), trophies: int(p.tro), peak: int(p.peak), swins: int(p.swins), wins: int(p.wins), games: int(p.games), best_solo: int(p.best), max_round: int(p.round), updated_at: new Date().toISOString() });
+      if (q.error) throw q.error;
+    },
     ghosts: async function (lo, hi) {
       var c = await start(); if (!c) return [];
       var q = await c.sb.from('ghosts').select('user_id,name,tro,curve').gte('tro', lo).lte('tro', hi).order('created_at', { ascending: false }).limit(60);

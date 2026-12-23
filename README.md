@@ -13,6 +13,8 @@ Updates werden mit Claude gebaut und hier hochgeladen.
 
 | Version | Datum | Was ist neu |
 | --- | --- | --- |
+| 1.20 | 23.12.2026 | Spielerprofile zum Antippen (Solo-Bestenliste, Arena-Top-5); fester Bot-Stamm in Supabase (sql/bots-1.20.sql) – spielt selbst, lernt, steigt auf, erscheint in Top 5 und als Arena-Gegner |
+| 1.19 | 23.12.2026 | Ball-Designs je Welt (Arena zufällig), animierte Rahmen, Siege pro Saison, kleinere Profilkarte, Menü aufgeräumt, Solo-Speicherschutz |
 | 1.18.2 | 23.12.2026 | Ton-Fix 2 fürs iPhone (stilles Audio-Element schaltet den Ton auch bei Stummschalter frei), Ton-Status im Menü; Combo kompakt; Musik/Effekte als Knöpfe; Profilrahmen seltener (Frost 150 Spiele, Lava Runde 80, Drache 100 Siege, Krone Diamant, Kosmos Runde 120, Champion nur Meister), Bots fast immer Basic |
 | 1.18.1 | 23.12.2026 | Ton-Fix fürs iPhone: Ton wird auch bei touchend/Klick freigeschaltet und nach App-Wechsel (Zustand „interrupted“) wieder fortgesetzt; Steine ohne blauen Schimmer, Menü-Knöpfe kleiner, Ton-Regler im Knopf-Stil |
 | 1.18 | 23.12.2026 | Echte Sounds (Higgsfield, leise abgemischt) und Arena-Musik, Regler für Musik und Effekte, Combo-Stufen SUPER/MEGA/MONSTER/ULTRA mit eigenen Schriftzügen, untere Leiste mittig und immer sichtbar, Spielerliste klappt beim Arena-Start nicht mehr auf |
