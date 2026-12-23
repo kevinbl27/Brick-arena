@@ -2,8 +2,9 @@
 
 Ball-Shooter mit Zahlensteinen – Solo-Rekordjagd oder Arena gegen 9 Gegner.
 
-- `index.html` – das komplette Spiel (aktuell Version 1.02)
+- `index.html` – das komplette Spiel (aktuell Version 1.03)
 - `js/cloud.js` – automatisches Cloud-Speichern und Online-Ranglisten über Supabase
+- `version.json` – aktuelle Versionsnummer; bei jedem Update mit erhöhen
 - `thumb.jpg` – Vorschaubild für geteilte Links
 
 Updates werden mit Claude gebaut und hier hochgeladen.
@@ -12,6 +13,7 @@ Updates werden mit Claude gebaut und hier hochgeladen.
 
 | Version | Datum | Was ist neu |
 | --- | --- | --- |
+| 1.03 | 23.12.2026 | Neue Versionen laden sich automatisch, ohne neuen Link (Prüfung über version.json) |
 | 1.02 | 23.12.2026 | Liga-Wappen im Profil rechts neben dem Namen; Arena-Lobby kürzer (ca. 5 Sekunden, Bereit-Knopf bleibt); Menümusik auf dem iPhone auch bei Stummschalter |
 | 1.01 | 23.12.2026 | Arena-Rangliste nur noch für Meister (ab 1500 Ruhm), Top 5; Teilen überarbeitet: Bild teilen mit Link, Bild speichern, Link kopieren; Spiel-Adresse auf der Ergebnis-Karte |
 | 1.0 | 23.12.2026 | Start der Online-Version: eigene Adresse, automatisches Cloud-Speichern, Online-Ranglisten für alle Spieler |
