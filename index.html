@@ -340,6 +340,17 @@ body:has(#over.on) #snd{display:none}
 #hpv{white-space:nowrap}
 @media (max-width:360px){#app.arn header .big{font-size:20px}#app.arn header small{font-size:10px}#app.arn #ab{font-size:13px;padding:6px 8px}#app.arn .spw{display:none}#hpl{flex:1.4}}
 @media (max-height:640px){#over .rib{margin-top:20px;font-size:28px}#over .rtro{top:-40px}#over .rtro svg{width:36px;height:36px}#over.ae .score{font-size:40px}#over.ae .pd .blk{font-size:20px}}
+/* ===== 1.07 ===== */
+#app.arn #hpl.nc::after{display:none}
+#app.arn #ab.gm .spw{display:none}
+@media (max-width:360px){#app.arn #ac .gs{display:none}#app.arn #ac{padding:0 3px}}
+#app.arn #ac .gp,#app.arn #ac .gn{font-style:normal;font-weight:800;margin-left:2px}
+#app.arn #ac .gp{color:#5ef08a}#app.arn #ac .gn{color:#ff7a7a}
+#lbt .lbr{display:inline-flex;align-items:center;gap:6px;margin-left:6px;font-size:11px;font-weight:600;color:var(--mut);vertical-align:middle}
+#lbt .lbr button{all:unset;cursor:pointer;width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);font-size:13px;color:#fff}
+#lbt .lbr button.spin{animation:lbspin .8s linear infinite}@keyframes lbspin{to{transform:rotate(360deg)}}
+#updb{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top));transform:translate(-50%,-140%);z-index:60;display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:30px;background:linear-gradient(180deg,#ffe17a,#ffb01f);color:#3a1600;font-weight:800;font-size:14px;box-shadow:0 6px 18px rgba(0,0,0,.45),0 0 18px rgba(255,200,60,.5);border:2px solid #fff3b0;white-space:nowrap;cursor:pointer;transition:transform .35s cubic-bezier(.2,1.4,.4,1)}
+#updb.on{transform:translate(-50%,0)}
 </style>
 </head>
 <body>
@@ -359,8 +370,8 @@ body:has(#over.on) #snd{display:none}
   <div class="ov on" id="start">
     <button id="prof"><span class="pm"></span><span class="pt"><b id="pn">Spieler</b><small id="pl">Bronze I</small></span><span id="pc"></span></button><div id="logo"><h1>BRICK<br>ARENA</h1><span class="beta">BETA</span><i class="deb" style="left:2px;top:6px;background:#ffb13b"></i><i class="deb" style="right:4px;top:20px;background:#3ec4ff;animation-delay:-1s"></i><i class="deb" style="left:14px;bottom:10px;background:#4be08c;animation-delay:-2s"></i><i class="deb" style="right:12px;bottom:4px;background:#ff8a3d;animation-delay:-.5s"></i></div>
     <input id="nm" maxlength="14" placeholder="Dein Name" autocomplete="off">
-    <div class="tabs"><button class="seg" data-m="arena" id="segA">Arena</button><button class="seg" data-m="solo">Solo</button></div><div class="tabs" id="dtabs"><button class="seg" data-d="easy">Leicht</button><button class="seg" data-d="mid">Mittel</button><button class="seg" data-d="hard">Schwer</button></div><div id="hint" style="font-size:13px;color:var(--mut);max-width:300px"></div><button class="btn" id="resume" style="display:none"></button><button class="btn" id="go">Start</button><div id="cs" style="color:var(--mut);font-size:14px"></div><div id="cl" style="color:var(--mut);font-size:12px"></div><div style="color:var(--mut);font-size:11px;opacity:.75">Version 1.06 · <u id="newsl" style="cursor:pointer">Was ist neu?</u> · <u id="fbl" style="cursor:pointer">Feedback</u></div>
-    <div id="lbt">Rangliste</div><div id="lb"></div><div id="pquest"></div><div id="ptrop"></div><div class="tabs" id="snav"><button class="nv on" data-p="play">Spielen</button><button class="nv" data-p="quest">Belohnungen<i id="qdot"></i></button><button class="nv" data-p="trop">Ranked<i id="rdot"></i></button></div>
+    <div class="tabs"><button class="seg" data-m="arena" id="segA">Arena</button><button class="seg" data-m="solo">Solo</button></div><div class="tabs" id="dtabs"><button class="seg" data-d="easy">Leicht</button><button class="seg" data-d="mid">Mittel</button><button class="seg" data-d="hard">Schwer</button></div><div id="hint" style="font-size:13px;color:var(--mut);max-width:300px"></div><button class="btn" id="resume" style="display:none"></button><button class="btn" id="go">Start</button><div id="cs" style="color:var(--mut);font-size:14px"></div><div id="cl" style="color:var(--mut);font-size:12px"></div><div style="color:var(--mut);font-size:11px;opacity:.75">Version 1.07 · <u id="newsl" style="cursor:pointer">Was ist neu?</u> · <u id="fbl" style="cursor:pointer">Feedback</u></div>
+    <div id="lbt">Rangliste</div><div id="lb"></div><div id="pquest"></div><div id="ptrop"></div><div class="tabs" id="snav"><button class="nv on" data-p="play">Spielen</button><button class="nv" data-p="quest">Belohnungen<i id="qdot"></i></button><button class="nv" data-p="trop">Arena<i id="rdot"></i></button></div>
   </div>
   <div class="ov" id="over">
     <div id="nb" class="badge"></div><h2 id="gt">Spiel vorbei</h2>
@@ -374,8 +385,8 @@ body:has(#over.on) #snd{display:none}
   </div>
 </div>
 </div>
-<script>window.BA_VERSION="1.06";</script>
-<script src="js/cloud.js?v=1.06"></script>
+<script>window.BA_VERSION="1.07";</script>
+<script src="js/cloud.js?v=1.07"></script>
 <script>
 (()=>{
 const COLS=8,ROWS=11,C=document.getElementById('c');let X=C.getContext('2d');
@@ -403,13 +414,19 @@ function renderBoard(){
   const html=list.length?list.map((e,i)=>{const d=document.createElement('div');if(e.id===pid)d.className='me';
     d.innerHTML=rk(i+1)+'<span></span><em style="font-style:normal">'+nf(e.score)+'</em>';d.querySelector('span').textContent=e.name||'Spieler';return d.outerHTML}).join(''):(lmode()==='arena'?meisterEmpty():'<div style="color:var(--mut)">Noch keine Einträge. Sei der Erste!</div>');
   $('lb').innerHTML=html;if(!$('lb2').dataset.fin)$('lb2').innerHTML=html;
-  $('lbt').textContent=(lmode()==='arena'?'Arena · Meister · Top 5':'Solo · Punkte · Top 10')+(online&&!writeFail?' (alle Spieler)':online?' (deine Punkte nur auf diesem Ger\u00e4t)':' (nur dieses Ger\u00e4t)');if($('start').classList.contains('pt'))renderTrop();
+  $('lbt').innerHTML=((lmode()==='arena'?'Arena · Top 5 nach Ruhm':'Solo · Punkte · Top 10')+(online&&!writeFail?' (alle Spieler)':online?' (deine Punkte nur auf diesem Ger\u00e4t)':' (nur dieses Ger\u00e4t)'))+(online?'<span class="lbr"><span id="lbs">'+lbAge()+'</span><button id="lbrf" aria-label="Aktualisieren">\u21bb</button></span>':'');if($('start').classList.contains('pt'))renderTrop();
 }
+let boardT=0;
+function lbAge(){if(!boardT)return '';const d=Math.max(0,Math.round((Date.now()-boardT)/1000));return d<5?'Stand: gerade eben':d<60?'Stand: vor '+d+' Sek.':'Stand: vor '+Math.floor(d/60)+' Min.'}
+setInterval(()=>{const e=$('lbs');if(e)e.textContent=lbAge()},1000);
+$('lbt').addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#lbrf');if(!b)return;b.classList.add('spin');try{dispatchEvent(new Event('ba-board-refresh'))}catch(_){}setTimeout(()=>{const x=$('lbrf');if(x)x.classList.remove('spin')},900)});
+// 1.07: Rangliste schneller aktualisieren, solange sie zu sehen ist
+window.BA_BOARD_LIVE=()=>!document.hidden&&($('start').classList.contains('on')||$('over').classList.contains('on'));
 renderBoard();
 (async()=>{try{db=await claude.use('db');if(!db)return;
   
   let t=setTimeout(()=>{},10000);
-  ['solo','arena'].forEach(m=>{db.collection(m==='arena'?'trophies':'solo').orderBy(m==='arena'?'tro':'score','desc').limit(10).onSnapshot(s=>{online=true;boards[m]=s.docs.map(d=>{const v=d.data();return Object.assign({id:d.id},v,m==='arena'?{score:v.tro}:{})});renderBoard()},()=>{online=false})});
+  ['solo','arena'].forEach(m=>{db.collection(m==='arena'?'trophies':'solo').orderBy(m==='arena'?'tro':'score','desc').limit(10).onSnapshot(s=>{online=true;boardT=Date.now();boards[m]=s.docs.map(d=>{const v=d.data();return Object.assign({id:d.id},v,m==='arena'?{score:v.tro}:{})});renderBoard()},()=>{online=false})});
 }catch(e){db=null}})();
 async function submit(score,round){const m=lmode();if(m==='arena')return submitTro();
   if(score<=0)return;{const my=LS.get('bb_my_'+m,{});if(!my[pid]||score>my[pid].score){my[pid]={name:name||'Spieler',score,round,t:Date.now()};LS.set('bb_my_'+m,my)}}renderBoard();
@@ -659,7 +676,19 @@ async function ghostPrefetch(force){try{if(!window.BA_NET)return;const[lo,hi]=gh
 function ghostPick(n){const[lo,hi]=ghostRange(tro),seen={},out=[];const l=(ghostCache.list||[]).filter(g=>g.tro>=lo&&g.tro<=hi&&Array.isArray(g.curve)&&g.curve.length>=3).sort(()=>Math.random()-.5);
   for(const g of l){if(seen[g.u])continue;seen[g.u]=1;out.push(g);if(out.length>=n)break}return out}
 function ghostScore(b,t){const c=b.g,i=Math.floor(t/2);if(i>=c.length-1)return c[c.length-1];const f=t/2-i;return c[i]+(c[i+1]-c[i])*f}
-function startArena(){diff='mid';const nm=[...BOTN].sort(()=>Math.random()-.5).slice(0,9).map(n=>Math.random()<.3?n+(10+Math.floor(Math.random()*90)):n);
+// 1.07: viele verschiedene Gegnernamen, die zuletzt gesehenen werden gemieden
+const BOTN2=['Malte','Jule','Fiete','Karla','Bruno','Wilma','Henri','Mats','Pia','Lio','Emil','Lotte','Jannik','Merle','Tom','Lara','Ben','Kian','Amelie','Nick','Sina','Jona','Marie','Levi','Ella','Arne','Svea','Till','Enna','Bjarne','Alma','Jasper','Leni','Vincent','Mila','Hugo','Ronja','Nils','Fenja','Linus','Carla','Oskar','Tessa','Mattis','Liv','Kilian','Luisa','Yusuf','Elif','Deniz','Aylin','Can','Lejla','Matteo','Giulia','Diego','Lucia','Ivan','Mira','Sami','Noor','Rafael','Inès','Lukas','Anna','Jan','Sara','David','Nina','Erik','Jana','Kevin','Laura','Marco','Lisa','Dennis','Julia','Timo','Selin','Robin','Kim','Alex','Chris','Sam','Toni','Jo'];
+const NADJ=['Flink','Wild','Turbo','Mega','Super','Krass','Cool','Dark','Neon','Gold','Ice','Fire','Lucky','Speedy','Crazy','Happy','Sneaky','Epic','Mini','Big','Silent','Tiny','Hyper','Ultra','Royal','Pixel','Laser','Cosmic','Stone','Iron'];
+const NNOUN=['Fuchs','Tiger','Wolf','Hai','Falke','Brick','Ball','Blitz','Ninja','Panda','Drache','Pirat','Kicker','Shot','Rakete','Komet','King','Boss','Hero','Ace','Bear','Fox','Owl','Lynx','Viper','Storm','Bomber','Smash','Hammer','Joker'];
+function genNames(n){const R=a=>a[Math.floor(Math.random()*a.length)],D=()=>String(Math.floor(Math.random()*90)+10),pool=BOTN.concat(BOTN2);
+  let seen=LS.get('bb_rn',[]);if(!Array.isArray(seen))seen=[];const used=new Set(seen.map(x=>String(x).toLowerCase())),out=[],base=[];
+  try{const me=(name||'').toLowerCase();if(me)used.add(me)}catch(e){}
+  for(let k=0;out.length<n&&k<400;k++){const r=Math.random();let b,nm;
+    if(r<.34){b=R(pool);nm=b}else if(r<.56){b=R(pool);nm=b+D()}else if(r<.74){b=R(NADJ)+R(NNOUN);nm=b}else if(r<.84){b=R(NADJ)+R(NNOUN);nm=b+D()}else if(r<.93){b=R(pool);nm=b.toLowerCase()+'_'+D()}else{b=R(pool);nm=b+'_'+R(NNOUN).toLowerCase()}
+    if(nm.length>12||used.has(b.toLowerCase()))continue;used.add(b.toLowerCase());base.push(b);out.push(nm)}
+  while(out.length<n)out.push(R(pool)+D());
+  LS.set('bb_rn',seen.concat(base).slice(-45));return out}
+function startArena(){diff='mid';const nm=genNames(9);
   arena={t:0,tro0:tro,rec:[],next:FIRST,phase:'elim',finalEnd:0,meOut:0,meS:0,u:0,bots:nm.map(n=>{const t=Math.max(0,Math.round(tro+(Math.random()-.5)*300));return {n,t,df:botDF(t),s:0,sk:.95+Math.random()*.13,m:1,alive:1,ot:0,ty:['sprint','steady','late'][Math.floor(Math.random()*3)],b:6+Math.random()*8}})};
   ghostPick(9).forEach((g,i)=>{const b=arena.bots[i];b.n=g.name;b.t=g.tro;b.g=g.curve;b.ghost=1});
   arenaUI();showLobby()}
@@ -683,9 +712,11 @@ function arenaTick(dt){const a=arena;a.t+=dt;
 function arenaUI(){const a=arena,st=standings(),al=st.filter(p=>p.alive),i=Math.max(0,al.findIndex(p=>p.me));
   const m=Math.max(0,Math.ceil((a.phase==='elim'?a.next:a.finalEnd)-a.t));
   $('at').innerHTML=(mut?mutIc(mut,22):'')+(a.phase==='elim'?gi('timer',16):gi('flag',16))+' <b>'+Math.floor(m/60)+':'+String(m%60).padStart(2,'0')+'</b>';
-  $('hpv').textContent=(i+1)+' / '+al.length;
-  const last=al[al.length-1];
-  $('ac').innerHTML=a.phase!=='elim'?'<span class="fin">Finale</span>':last&&last.me?'<span class="dz">Du bist Letzter!</span>':last?'Raus: <b>'+esc(last.n)+'</b>':'';
+  $('hpv').textContent=(i+1)+' / '+al.length;$('hpl').classList.toggle('nc',i>2);
+  const last=al[al.length-1],me=al[i],nb=al[i+1]||(i>0?al[i-1]:null);
+  const info=a.phase!=='elim'?'<span class="fin">Finale</span>':last&&last.me?'<span class="dz">Du bist Letzter!</span>':last?'Raus: <b>'+esc(last.n)+'</b>':'';
+  let gap='';if(nb&&me){const j=al.indexOf(nb),d=Math.floor(me.s)-Math.floor(nb.s);const nn=nb.n.length>9?nb.n.slice(0,8)+'\u2026':nb.n;gap=(j+1)+'. <b>'+esc(nn)+'</b> <span class="gs">'+Math.floor(nb.s)+'</span> <em class="'+(j>i?'gp':'gn')+'">'+(j>i?'+'+d:'\u2212'+Math.max(0,-d))+'</em>'}
+  const sg=gap&&(!info||Math.floor(a.t/3)%2);$('ac').innerHTML=sg?gap:info;$('ab').classList.toggle('gm',!!sg);
   $('ar').innerHTML=gi('swords',15)+' '+al.length+'<span class="spw"> Spieler</span> <span class="car">\u25be</span>';
   $('ab').classList.toggle('danger',i===al.length-1&&a.phase==='elim'&&al.length>3);
   if($('ap').style.display==='block'){let k=0;$('ap').innerHTML=st.map(p=>'<div class="'+(p.me?'me ':'')+(p.alive?'':'out')+'"><b>'+(p.alive?++k:'–')+'</b><span>'+esc(p.n)+'</span><em>'+Math.floor(p.s)+'</em></div>').join('')}}
@@ -737,8 +768,8 @@ function showQN(){const el=$('qr');if(!qNew.length){el.textContent='';return}con
 const LG=[{n:'Bronze',a:0,b:200,c:'#d89558'},{n:'Silber',a:200,b:500,c:'#d5deef'},{n:'Gold',a:500,b:900,c:'#ffd23f'},{n:'Diamant',a:900,b:1500,c:'#6fd6ff'}];
 function league(t){if(t>=1500)return{name:'Meister',a:1500,b:1500,pc:100,c:'#ff7ad9'};const g=LG.find(x=>t<x.b),f=(t-g.a)/(g.b-g.a),s=Math.min(3,Math.floor(f*3)+1);return{name:g.n+' '+['I','II','III'][s-1],a:g.a,b:g.b,pc:Math.round(100*f),c:g.c}}
 const TG=[30,20,12,4,4,0,0,-3,-5,-8],TM={easy:.5,mid:1,hard:1.5};
-// 1.04: Ruhm je Liga - Bronze schnell und ohne Verlust, ab Diamant harter Grind
-const TGL=[[30,22,16,10,6,3,0,0,0,0],[26,18,12,7,3,0,-2,-4,-6,-8],[20,14,9,4,1,-2,-5,-8,-10,-12],[16,11,7,2,-2,-6,-9,-12,-15,-18],[14,9,5,1,-4,-8,-12,-15,-18,-20]],STK=[[5,10,15],[4,8,12],[3,6,9],[2,4,6],[2,4,6]];
+// 1.07: Ruhm je Liga - Bronze schnell, aber hintere Pl\u00e4tze kosten auch hier Ruhm; ab Diamant harter Grind
+const TGL=[[28,20,14,9,5,2,0,-2,-4,-6],[24,17,11,6,2,-1,-3,-5,-7,-9],[20,14,9,4,1,-2,-5,-8,-10,-12],[16,11,7,2,-2,-6,-9,-12,-15,-18],[14,9,5,1,-4,-8,-12,-15,-18,-20]],STK=[[5,10,15],[4,8,12],[3,6,9],[2,4,6],[2,4,6]];
 function tierNo(t){return t>=1500?4:t>=900?3:t>=500?2:t>=200?1:0}
 function troGain(place,d){const t=tro,tier=t>=1500?4:t>=900?3:t>=500?2:t>=200?1:0;return TGL[tier][Math.min(9,Math.max(0,place-1))]}
 function applyTro(place){let sb=0;if(place===1){stats.streak=(stats.streak||0)+1;sb=stats.streak>=2?STK[tierNo(tro)][Math.min(2,stats.streak-2)]:0}else stats.streak=0;stats.sbest=Math.max(stats.sbest||0,tro);stSave();const gain=troGain(place,'mid')+sb,old=tro;tro=Math.max(0,tro+gain);const real=tro-old;trlog.unshift({t:Date.now(),place,gain:real,m:mut?mut.id:''});stats.sbest=Math.max(stats.sbest||0,tro);trlog=trlog.slice(0,20);stats.peakAll=Math.max(stats.peakAll||0,tro);stSave();roadDot();LS.set('bb_tro',tro);LS.set('bb_trlog',trlog);submitTro();return{gain:real,old,new:tro,sb,st:stats.streak}}
@@ -746,7 +777,7 @@ function showTro(r){const el=$('trow');if(!r){el.style.display='none';el.innerHT
   const a=league(r.old),b=league(r.new),up=b.a>a.a,dn=b.a<a.a;el.style.display='block';
   el.innerHTML='<span class="temb">'+emblem(r.new,64)+'</span><div class="tg">'+(r.gain>=0?'+':'')+r.gain+' Ruhm · '+b.name+(up?' '+gi('up',16)+' Aufstieg!':dn?' '+gi('down',16)+' Abstieg':'')+'</div>'+(r.st>=2?'<div class="qn">'+gi('fire',16)+' '+r.st+'er-Siegesserie · +'+r.sb+' Bonus</div>':'')+(mut?'<small class="tmut">Mutator: '+mutIc(mut,22)+' '+mut.n+'</small>':'')+'<div class="bar"><i style="width:'+((up||dn)?b.pc:a.pc)+'%"></i></div><small style="color:var(--mut)">'+r.new+' Ruhm'+(r.new>=1500?'':' · nächste Liga ab '+b.b)+'</small>';
   const i=el.querySelector('i');if(i)setTimeout(()=>{i.style.width=b.pc+'%'},150);if(up)setTimeout(()=>lvShow(r.new),1900)}
-function meisterEmpty(){let t=0;try{t=tro}catch(e){}const f=Math.max(0,MEISTER-t);return '<div style="color:var(--mut)">Die Top 5 ist nur f\u00fcr Meister ('+MEISTER+' Ruhm). Noch hat es niemand geschafft'+(f>0?' \u2013 dir fehlen noch '+nf(f)+' Ruhm.':'.')+'</div>'}
+function meisterEmpty(){let t=0;try{t=tro}catch(e){}const f=Math.max(0,MEISTER-t);return '<div style="color:var(--mut)">In die Top 5 kommst du ab Meister ('+nf(MEISTER)+' Ruhm). Dann z\u00e4hlt nur noch der Ruhm: Wer am meisten hat, steht oben. Noch ist niemand dort'+(f>0?' \u2013 dir fehlen noch '+nf(f)+' Ruhm.':'.')+'</div>'}
 function listHTML(list){const l=boardList('arena');return l.length?l.map((e,i)=>'<div class="'+(e.id===pid?'me':'')+'">'+rk(i+1)+'<span>'+esc(e.name||'Spieler')+'</span><em>'+nf(e.score)+'</em></div>').join(''):meisterEmpty()}
 const S0=Date.UTC(2026,11,20,23),SL=28*864e5;
 function seasonNo(){return Math.max(1,Math.floor((Date.now()-S0)/SL)+1)}
@@ -768,7 +799,7 @@ function renderTrop(){const L=league(tro),el=$('ptrop'),MN={};MUTS.forEach(m=>MN
   +'<div class="ex">'+gi('bolt',26)+'<div><b>Mutator</b>Jede Arena hat eine zuf\u00e4llige Besonderheit:</div></div><div class="mlist">'+MUTS.map(m=>'<div class="mrow">'+mutIc(m,48)+'<div><b>'+m.n+'</b><small>'+m.d+'</small></div></div>').join('')+'</div><div class="ex" style="display:none"><div>Jede Arena hat eine Besonderheit, zum Beispiel mehr TNT oder schnellere B\u00e4lle.</div></div></div>'
   +'<div class="pf-card big"><div class="pf-h lgh">'+gi('trophy',22)+'Ligen und Saison-Belohnung</div><small class="lgsub">Saison-Fortschritt &amp; Belohnungen</small>'+SRW.map((g,k)=>{const a=[0,200,500,900,1500][k],pk=Math.max(stats.sbest||0,tro),on=pk>=a&&(k===4||pk<[200,500,900,1500][k]);return '<div class="lgc lg'+k+(on?' me':'')+'">'+emblem(a+(k<4?1:0),58,1)+'<div class="lgt"><b>'+g[0]+(on?' <span class="lgdu">Du</span>':'')+'</b><small>ab '+a+' Ruhm</small></div><em>'+(k>=3?'<i class="coin"></i><i class="coin c2"></i>':'<i class="coin"></i>')+'+'+g[1]+'</em></div>'}).join('')+'<div class="ex">'+gi('timer',26)+'<div><b>Saison</b>Eine Saison dauert 4 Wochen. Am Ende bekommst du M\u00fcnzen f\u00fcr deine beste Liga (rechts). Zur neuen Saison startest du eine Liga tiefer (Bronze beginnt wieder bei 0).</div></div></div>'
   +(trlog.length?'<div class="pf-card"><div class="pf-h">'+ico('hist')+'Letzte Arenen</div>'+trlog.slice(0,5).map(e=>'<div class="lr"><span class="pl'+(e.place<=3?' p'+e.place:'')+'">'+e.place+'</span>'+(MN[e.m]||'')+'<em>'+(e.gain>=0?'+':'')+e.gain+'</em></div>').join('')+'</div>':'')
-  +'<div class="pf-card"><div class="pf-h">'+ico('trophy')+'Meister-Top-5</div><div class="card" style="background:none;border:0;padding:0">'+listHTML(boards.arena)+'</div></div>'}
+  +'<div class="pf-card"><div class="pf-h">'+ico('trophy')+'Top 5 nach Ruhm</div><small style="display:block;color:var(--mut);margin:-4px 0 8px">Ab Meister ('+nf(MEISTER)+' Ruhm) z\u00e4hlt nur noch der Ruhm: Wer am meisten hat, steht oben \u2013 wie bei Clash Royale.</small><div class="card" style="background:none;border:0;padding:0">'+listHTML(boards.arena)+'</div></div>'}
 async function submitTro(){const entry={name:name||'Spieler',tro,t:Date.now()};{const my=LS.get('bb_my_arena',{});my[pid]={name:entry.name,score:tro,t:entry.t};LS.set('bb_my_arena',my)}renderBoard();
   if(db){try{await db.doc('trophies/'+pid).set(entry);writeFail=false;try{dispatchEvent(new Event('ba-board-refresh'))}catch(e){}return}catch(e){writeFail=true}}
   boards.arena=boards.arena.filter(e=>e.id!==pid).concat([{id:pid,name:entry.name,score:tro}]);LS.set('bb_local_arena',boards.arena);renderBoard()}
@@ -856,7 +887,8 @@ function openProf(){const L=league(tro),s=stats,nm2=($('nm').value||'').trim()||
   +(last.length?'<div class="pf-h" style="margin-top:10px">'+ico('hist')+'Letzte Arenen</div><div class="pf-last">'+last.map(e=>'<span class="pl'+(e.place<=3?' p'+e.place:'')+'">'+e.place+'</span>').join('')+'</div>':'')+'</div></div>';
   $('profov').scrollTop=0;$('profov').classList.add('on')}
 $('prof').onclick=openProf;$('sx2').onclick=()=>$('seasonov').classList.remove('on');$('px').onclick=()=>$('profov').classList.remove('on');$('nm').addEventListener('input',renderProf);
-function pane(p){const s=$('start');s.classList.toggle('pq',p==='quest');s.classList.toggle('pt',p==='trop');document.querySelectorAll('.nv').forEach(b=>b.classList.toggle('on',b.dataset.p===p));if(p==='quest')renderQuests();if(p==='trop')renderTrop()}
+function pane(p){const s=$('start');s.classList.toggle('pq',p==='quest');s.classList.toggle('pt',p==='trop');document.querySelectorAll('.nv').forEach(b=>b.classList.toggle('on',b.dataset.p===p));if(p==='quest')renderQuests();if(p==='trop')renderTrop();if(p!=='quest')boardFresh()}
+function boardFresh(){try{if(typeof boardT!=='undefined'&&Date.now()-boardT>3000)dispatchEvent(new Event('ba-board-refresh'))}catch(e){}}
 document.querySelectorAll('.nv').forEach(b=>b.onclick=()=>pane(b.dataset.p));
 function cloudSoon(){if(!cloudOK)return;clearTimeout(cloudT);cloudT=setTimeout(cloudPush,2500)}
 function pack(){return JSON.parse(JSON.stringify({v:1,upd:LS.get('bb_upd',0),name:($('nm').value||'').trim(),stats,coins,bs:LS.get('bb_best_solo',0),ba:LS.get('bb_best_arena',0),hist,save:LS.get('bb_save',null),qs,tro,trlog}))}
@@ -1028,7 +1060,7 @@ function openTut(){const row=(img,t,d)=>'<div class="tr"><img src="'+img+'" alt=
   +row(itemImg('rv'),'Rakete','Trifft eine ganze Reihe oder Spalte.')+'</div>'
   +'<div class="pf-card big"><div class="pf-h">Besondere Momente</div><div class="ex">'+gi('fire',26)+'<div><b>Fieber</b>Zerstörst du in einem Schuss 25 Steine schnell hintereinander, werden deine Bälle golden und machen doppelten Schaden.</div></div><div class="ex">'+gi('trophy',26)+'<div><b>Neuer Rekord</b>Überbietest du deinen Bestwert, wird das sofort gefeiert.</div></div><div class="ex">'+gi('flag',26)+'<div><b>Welten</b>Alle 10 Runden wechselst du in eine neue Welt mit eigenem Aussehen.</div></div></div>'+'<div class="pf-card big"><div class="pf-h">Die Spielmodi</div>'
   +'<div class="mode"><b>'+gi('ball',22)+' Solo</b><ul><li>Du spielst allein, so lange du kannst.</li><li>Dein Spiel wird automatisch gespeichert.</li><li>Mit M\u00fcnzen kaufst du im Shop Hilfen.</li></ul></div>'
-  +'<div class="mode"><b>'+gi('swords',22)+' Arena</b><ul><li>Du spielst gegen 9 andere Spieler.</li><li>Nach 30 Sekunden und dann alle 15 Sekunden scheidet der Spieler mit den wenigsten Punkten aus.</li><li>Die letzten 3 spielen 30 Sekunden Finale.</li><li>F\u00fcr gute Pl\u00e4tze bekommst du Ruhm und steigst in h\u00f6here Ligen auf. Mehr dazu im Reiter \u201eRanked\u201c.</li></ul></div></div>';
+  +'<div class="mode"><b>'+gi('swords',22)+' Arena</b><ul><li>Du spielst gegen 9 andere Spieler.</li><li>Nach 30 Sekunden und dann alle 15 Sekunden scheidet der Spieler mit den wenigsten Punkten aus.</li><li>Die letzten 3 spielen 30 Sekunden Finale.</li><li>F\u00fcr gute Pl\u00e4tze bekommst du Ruhm und steigst in h\u00f6here Ligen auf. Mehr dazu im Reiter \u201eArena\u201c unten.</li></ul></div></div>';
   $('tut').scrollTop=0;$('tut').classList.add('on')}
 $('gm-tut').onclick=()=>{$('gmenu').classList.remove('on');openTut()};
 $('tutx').onclick=()=>{$('tut').classList.remove('on');paused=lobbyOn||(!$('start').classList.contains('on')&&!over&&!arena&&false)};
@@ -1267,7 +1299,7 @@ $('go').onclick=()=>confirmNew($('go'),()=>begin());$('again').onclick=()=>begin
 $('nm').addEventListener('keydown',e=>{if(e.key==='Enter')begin()});
 // ---------- 1.04: Weiterspielen, Neuigkeiten, Feedback ----------
 $('cgo').onclick=contDo;$('cno').onclick=contGiveUp;
-const NEWS={'1.06':['Neue Arena-Anzeige oben: Runde, Platz, Punkte und Bestwert auf einen Blick','Neuer Arena-Endbildschirm mit Siegerpodest','Neues Banner, wenn ein Gegner ausscheidet','Neue Liga-Wappen \u00fcberall im Spiel','Mutatoren haben jetzt eigene Bilder','Ligen und Saison-Belohnungen als Karten: 20, 40, 80, 150 oder 250 M\u00fcnzen','Aufstieg dauert l\u00e4nger: Meister ist jetzt ein echtes Ziel f\u00fcr Wochen','Neue Saison: Du startest eine Liga tiefer','Im Profil siehst du deine fr\u00fcheren Saisons','Neues Vorschaubild beim Teilen des Links'],'1.04':['Feineres Zielen: nah am Werfer dreht die Ziellinie langsamer','Ghost-Spieler: In der Arena spielst du gegen aufgezeichnete L\u00e4ufe echter Spieler aus deiner Liga','Ruhm je Liga: Bronze geht schnell, ab Diamant wird es ein echter Grind','Weiterspielen im Solo: einmal pro Spiel gegen M\u00fcnzen','Shop aufger\u00e4umt und M\u00fcnzen wertvoller (weniger M\u00fcnzen, kleinerer t\u00e4glicher Bonus)','Feedback senden und \u201eWas ist neu?\u201c im Men\u00fc']};
+const NEWS={'1.07':['Die Krone \u00fcber deinem Platz zeigt sich nur auf Platz 1\u20133: dann bist du sicher','Unter der Anzeige siehst du im Wechsel, wer direkt hinter dir liegt und wie viele Punkte er hat','Viel mehr verschiedene Gegnernamen in der Arena','Der Reiter \u201eRanked\u201c hei\u00dft jetzt \u201eArena\u201c','Top 5 nach Ruhm: Ab Meister steht oben, wer am meisten Ruhm hat','Ruhm neu verteilt: auch in Bronze kosten die hinteren Pl\u00e4tze jetzt etwas Ruhm','Ranglisten sind frischer: alle 10 Sekunden, mit \u201eAktualisieren\u201c-Knopf und Zeitangabe','Neue Version? Oben erscheint ein Hinweis zum Antippen, kein Neustart mehr n\u00f6tig'],'1.06':['Neue Arena-Anzeige oben: Runde, Platz, Punkte und Bestwert auf einen Blick','Neuer Arena-Endbildschirm mit Siegerpodest','Neues Banner, wenn ein Gegner ausscheidet','Neue Liga-Wappen \u00fcberall im Spiel','Mutatoren haben jetzt eigene Bilder','Ligen und Saison-Belohnungen als Karten: 20, 40, 80, 150 oder 250 M\u00fcnzen','Aufstieg dauert l\u00e4nger: Meister ist jetzt ein echtes Ziel f\u00fcr Wochen','Neue Saison: Du startest eine Liga tiefer','Im Profil siehst du deine fr\u00fcheren Saisons','Neues Vorschaubild beim Teilen des Links'],'1.04':['Feineres Zielen: nah am Werfer dreht die Ziellinie langsamer','Ghost-Spieler: In der Arena spielst du gegen aufgezeichnete L\u00e4ufe echter Spieler aus deiner Liga','Ruhm je Liga: Bronze geht schnell, ab Diamant wird es ein echter Grind','Weiterspielen im Solo: einmal pro Spiel gegen M\u00fcnzen','Shop aufger\u00e4umt und M\u00fcnzen wertvoller (weniger M\u00fcnzen, kleinerer t\u00e4glicher Bonus)','Feedback senden und \u201eWas ist neu?\u201c im Men\u00fc']};
 function openNews(){const v=window.BA_VERSION||'',l=NEWS[v]||[];$('newsh').textContent='Was ist neu in '+v+'?';$('newsb').innerHTML=l.length?'<ul>'+l.map(x=>'<li>'+x+'</li>').join('')+'</ul>':'Kleine Verbesserungen und Fehlerbehebungen.';$('newsov').classList.add('on')}
 $('newsx').onclick=()=>{$('newsov').classList.remove('on');try{dailyCheck()}catch(e){}};$('newsl').onclick=openNews;$('gm-new').onclick=()=>{$('gmenu').classList.remove('on');openNews()};
 function newsCheck(){const v=window.BA_VERSION||'';if(!v)return false;const seen=LS.get('bb_seenv','');LS.set('bb_seenv',v);if(firstTime()||!seen&&!(stats.g_solo||stats.g_arena))return false;if(seen===v)return false;if(!NEWS[v])return false;openNews();return true}
@@ -1287,13 +1319,18 @@ new ResizeObserver(fit).observe($('wrap'));
 </script>
 
 <script>
-// Neue Version automatisch laden (nur auf eigener Seite, nur im Startmenü)
-(function(){if(location.protocol!=='https:'||/claude\.ai$/.test(location.hostname))return;var busy=false;
-function onStart(){var s=document.getElementById('start');return s&&s.classList.contains('on')}
-async function check(){if(busy)return;busy=true;try{var r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;var j=await r.json();
- if(j&&j.v&&j.v!==window.BA_VERSION){var tried='';try{tried=sessionStorage.getItem('ba_upd_try')||''}catch(e){}if(new URLSearchParams(location.search).get('v')===j.v&&tried===j.v)return;try{sessionStorage.setItem('ba_upd_try',j.v)}catch(e){}if(onStart()){var u=location.pathname+'?v='+encodeURIComponent(j.v)+location.hash;location.replace(u)}else window.BA_PENDING=j.v}}catch(e){}finally{busy=false}}
-setTimeout(check,1500);setInterval(check,5*60*1000);document.addEventListener('visibilitychange',function(){if(!document.hidden)check()});
-setInterval(function(){if(window.BA_PENDING&&onStart())check()},4000)})();
+// Neue Version: beim Öffnen direkt laden, sonst Hinweis zum Antippen (nie mitten in einer Runde)
+(function(){if(location.protocol!=='https:'||/claude\.ai$/.test(location.hostname))return;var busy=false,first=true,bn=null;
+function on(id){var s=document.getElementById(id);return s&&s.classList.contains('on')}
+function calm(){return on('start')||on('over')}
+function go(v){try{sessionStorage.setItem('ba_upd_try',v)}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(v)+location.hash)}
+function banner(v){if(!bn){bn=document.createElement('div');bn.id='updb';bn.setAttribute('role','button');bn.addEventListener('click',function(){go(window.BA_PENDING)});document.body.appendChild(bn)}
+ bn.textContent='\u2728 Neue Version '+v+' \u00b7 Tippen zum Laden';bn.classList.toggle('on',calm())}
+async function check(){if(busy)return;busy=true;var wasFirst=first;first=false;try{var r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;var j=await r.json();
+ if(j&&j.v&&j.v!==window.BA_VERSION){var tried='';try{tried=sessionStorage.getItem('ba_upd_try')||''}catch(e){}if(new URLSearchParams(location.search).get('v')===j.v&&tried===j.v)return;
+  window.BA_PENDING=j.v;if(wasFirst&&on('start'))go(j.v);else banner(j.v)}}catch(e){}finally{busy=false}}
+setTimeout(check,1500);setInterval(function(){if(!document.hidden)check()},60*1000);document.addEventListener('visibilitychange',function(){if(!document.hidden)check()});
+setInterval(function(){if(bn&&window.BA_PENDING)bn.classList.toggle('on',calm())},1000)})();
 </script>
 </body>
 </html>
