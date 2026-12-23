@@ -254,6 +254,13 @@ canvas{touch-action:none}
 .obb:active{transform:translateY(2px);box-shadow:none}
 .obk{flex:none;width:270px;max-width:88%;min-height:42px;font-size:14px;font-weight:600;background:rgba(255,179,90,.14);border-color:rgba(255,179,90,.6);color:#ffd9a8}
 body:has(#over.on) #snd{display:none}
+.beta{display:block;margin:4px auto 0;width:max-content;font-size:12px;font-weight:800;letter-spacing:3px;padding:3px 10px 2px 13px;border-radius:999px;color:#1a1340;background:linear-gradient(180deg,#9ff7ff,#4cc3ee);box-shadow:0 2px 0 #1b6f99,0 0 14px rgba(76,195,238,.55)}
+.tuthi{animation:tuthi 1s ease-in-out infinite;outline:3px solid #ffd23f;outline-offset:3px}
+@keyframes tuthi{0%,100%{box-shadow:0 0 0 0 rgba(255,210,63,.75)}50%{box-shadow:0 0 0 12px rgba(255,210,63,0)}}
+#fbt{width:100%;box-sizing:border-box;margin-top:10px;border-radius:14px;border:2px solid rgba(130,175,255,.45);background:rgba(4,8,40,.6);color:#fff;font:inherit;font-size:16px;padding:10px;resize:vertical}
+#fbk{margin-top:10px}#newsb ul{margin:0;padding-left:20px;text-align:left}#newsb li{margin:6px 0}
+#cgo:disabled{opacity:.5}
+#newsov,#fbov{z-index:9;justify-content:center}#contov{z-index:9;justify-content:center}
 </style>
 </head>
 <body>
@@ -266,11 +273,14 @@ body:has(#over.on) #snd{display:none}
 <div id="arena"><div id="ab"><span id="at"></span><span id="ar"></span><span id="ac"></span></div></div>
 <div id="wrap">
   <canvas id="c"></canvas><canvas id="cf"></canvas>
-  <button id="ff" aria-label="Schneller"></button><div id="ap" class="card"></div><div id="toast"></div><button id="snd" aria-label="Einstellungen"></button><button id="shopb" style="display:none"></button><div class="ov" id="gmenu"><h2 id="gmh">Menü</h2><button class="btn" id="gm-x">Weiter spielen</button><button class="btn" id="gm-snd"></button><button class="btn" id="gm-vib"></button><button class="btn" id="gm-tut">Anleitung</button><button class="btn" id="gm-bk">Spielstand sichern</button><button class="btn" id="gm-re">Neu starten</button><button class="btn" id="gm-lv">Spiel verlassen</button></div><button id="tskip">Anleitung überspringen</button><div class="ov" id="daily"><div class="dl-h" id="dlh">Täglicher Bonus</div><div class="dl-s" id="dls"></div><div class="dg" id="dg"></div><button class="btn" id="dlb">Abholen</button><div class="dl-n">Komm jeden Tag wieder! Verpasst du einen Tag, beginnt der Bonus wieder bei Tag 1.</div></div><div class="ov" id="welc"><div class="wl-ic" id="wlic"></div><h2>Willkommen bei Brick Arena!</h2><div class="ssub" style="font-size:16px">Wir zeigen dir in einer kurzen Runde, wie das Spiel funktioniert. Das dauert nur eine Minute.</div><button class="btn" id="wlgo">Los geht’s</button><button class="btn sec" id="wlx">Überspringen</button></div><div class="ov" id="lobby"><div class="lb-h">Arena-Lobby</div><div id="lbmut"></div><div id="lbl"></div><div id="lbc"></div><button class="btn" id="lbgo">Bereit</button></div><div class="ov" id="lvup"><div class="rays"></div><div id="lvb"></div><button class="btn" id="lvx">Weiter</button></div><div class="ov" id="shareov"><img id="shimg" alt="Ergebnis-Karte"><div id="shbtns" style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"></div><small style="color:var(--mut)">Tipp: Bild lange drücken, um es zu speichern</small><button class="btn sec" id="shx">Schließen</button></div><div class="ov" id="tut"><div id="tutb" style="width:100%;max-width:360px"></div><button class="btn" id="tutx">Verstanden</button></div><div class="ov" id="seasonov"><div id="sbody" style="width:100%;max-width:340px"></div><button class="btn" id="sx2">Weiter</button></div><div class="ov" id="bkov"><h2 id="bkh">Spielstand</h2><div class="pf-card big bk"><div class="pf-h">Sichern</div><small>Kopiere diesen Code und bewahre ihn gut auf, zum Beispiel in einer Notiz oder als Nachricht an dich selbst. Damit holst du deinen Spielstand auf jedem Gerät zurück.</small><textarea id="bkout" readonly autocapitalize="off" autocorrect="off" spellcheck="false"></textarea><div class="bkb"><button class="btn" id="bkcp">Code kopieren</button><button class="btn sec" id="bkdl">Als Datei speichern</button></div></div><div class="pf-card big bk"><div class="pf-h">Laden</div><small>Füge hier deinen gesicherten Code ein oder wähle die gespeicherte Datei. Dein Spielstand auf diesem Gerät wird dabei ersetzt.</small><textarea id="bkin" placeholder="BA1:… Code hier einfügen" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false"></textarea><div class="bkb"><button class="btn" id="bkld">Spielstand laden</button><label class="btn sec" for="bkfile">Datei wählen</label><input type="file" id="bkfile" accept=".txt,text/plain" hidden></div><div id="bkmsg" style="font-size:14px"></div></div><button class="btn sec" id="bkx">Schließen</button></div><div class="ov" id="profov"><div id="pbody" style="width:100%;max-width:340px"></div><button class="btn" id="px">Schließen</button></div><div class="ov" id="shop"><h2 id="shh">Shop</h2><div id="sc"></div><div class="ssub">Kaufe Hilfen für dein aktuelles Solo-Spiel. Die Münzen verdienst du mit Münz-Steinen, Glückssteinen und Belohnungen.</div><div id="si"></div><button class="btn" id="sx">Schließen</button></div>
+  <button id="ff" aria-label="Schneller"></button><div id="ap" class="card"></div><div id="toast"></div><button id="snd" aria-label="Einstellungen"></button><button id="shopb" style="display:none"></button><div class="ov" id="gmenu"><h2 id="gmh">Menü</h2><button class="btn" id="gm-x">Weiter spielen</button><button class="btn" id="gm-snd"></button><button class="btn" id="gm-vib"></button><button class="btn" id="gm-tut">Anleitung</button><button class="btn sec" id="gm-new">Was ist neu?</button><button class="btn sec" id="gm-fb">Feedback senden</button><button class="btn" id="gm-bk">Spielstand sichern</button><button class="btn" id="gm-re">Neu starten</button><button class="btn" id="gm-lv">Spiel verlassen</button></div><button id="tskip">Anleitung überspringen</button><div class="ov" id="contov"><h2>Fast geschafft!</h2><div class="pf-card big" style="text-align:center"><div id="ctxt" style="color:var(--mut)"></div></div><button class="btn" id="cgo"></button><small id="cmiss" style="color:var(--mut)"></small><button class="btn sec" id="cno">Aufgeben</button></div>
+<div class="ov" id="newsov"><h2 id="newsh">Was ist neu?</h2><div class="pf-card big" style="width:100%;max-width:360px"><div id="newsb"></div></div><button class="btn" id="newsx">Weiter</button></div>
+<div class="ov" id="fbov"><h2>Feedback</h2><div class="pf-card big fbc" style="width:100%;max-width:360px"><small style="color:var(--mut)">Fehler gefunden oder eine Idee? Schreib es hier rein. Version und Handy-Typ werden automatisch mitgeschickt.</small><div class="tabs" id="fbk"><button class="seg on" data-k="fehler">Fehler</button><button class="seg" data-k="idee">Idee</button><button class="seg" data-k="sonstiges">Sonstiges</button></div><textarea id="fbt" maxlength="2000" rows="5" placeholder="Was ist passiert? Was hast du gemacht?"></textarea><small id="fbm" style="min-height:18px"></small></div><button class="btn" id="fbs">Senden</button><button class="btn sec" id="fbx">Schließen</button></div>
+<div class="ov" id="daily"><div class="dl-h" id="dlh">Täglicher Bonus</div><div class="dl-s" id="dls"></div><div class="dg" id="dg"></div><button class="btn" id="dlb">Abholen</button><div class="dl-n">Komm jeden Tag wieder! Verpasst du einen Tag, beginnt der Bonus wieder bei Tag 1.</div></div><div class="ov" id="welc"><div class="wl-ic" id="wlic"></div><h2>Willkommen bei Brick Arena!</h2><div class="ssub" style="font-size:16px">Wir zeigen dir in einer kurzen Runde, wie das Spiel funktioniert. Das dauert nur eine Minute.</div><button class="btn" id="wlgo">Los geht’s</button><button class="btn sec" id="wlx">Überspringen</button></div><div class="ov" id="lobby"><div class="lb-h">Arena-Lobby</div><div id="lbmut"></div><div id="lbl"></div><div id="lbc"></div><button class="btn" id="lbgo">Bereit</button></div><div class="ov" id="lvup"><div class="rays"></div><div id="lvb"></div><button class="btn" id="lvx">Weiter</button></div><div class="ov" id="shareov"><img id="shimg" alt="Ergebnis-Karte"><div id="shbtns" style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"></div><small style="color:var(--mut)">Tipp: Bild lange drücken, um es zu speichern</small><button class="btn sec" id="shx">Schließen</button></div><div class="ov" id="tut"><div id="tutb" style="width:100%;max-width:360px"></div><button class="btn" id="tutx">Verstanden</button></div><div class="ov" id="seasonov"><div id="sbody" style="width:100%;max-width:340px"></div><button class="btn" id="sx2">Weiter</button></div><div class="ov" id="bkov"><h2 id="bkh">Spielstand</h2><div class="pf-card big bk"><div class="pf-h">Sichern</div><small>Kopiere diesen Code und bewahre ihn gut auf, zum Beispiel in einer Notiz oder als Nachricht an dich selbst. Damit holst du deinen Spielstand auf jedem Gerät zurück.</small><textarea id="bkout" readonly autocapitalize="off" autocorrect="off" spellcheck="false"></textarea><div class="bkb"><button class="btn" id="bkcp">Code kopieren</button><button class="btn sec" id="bkdl">Als Datei speichern</button></div></div><div class="pf-card big bk"><div class="pf-h">Laden</div><small>Füge hier deinen gesicherten Code ein oder wähle die gespeicherte Datei. Dein Spielstand auf diesem Gerät wird dabei ersetzt.</small><textarea id="bkin" placeholder="BA1:… Code hier einfügen" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false"></textarea><div class="bkb"><button class="btn" id="bkld">Spielstand laden</button><label class="btn sec" for="bkfile">Datei wählen</label><input type="file" id="bkfile" accept=".txt,text/plain" hidden></div><div id="bkmsg" style="font-size:14px"></div></div><button class="btn sec" id="bkx">Schließen</button></div><div class="ov" id="profov"><div id="pbody" style="width:100%;max-width:340px"></div><button class="btn" id="px">Schließen</button></div><div class="ov" id="shop"><h2 id="shh">Shop</h2><div id="sc"></div><div class="ssub">Kaufe Hilfen für dein aktuelles Solo-Spiel. Die Münzen verdienst du mit Münz-Steinen, Glückssteinen und Belohnungen.</div><div id="si"></div><button class="btn" id="sx">Schließen</button></div>
   <div class="ov on" id="start">
-    <button id="prof"><span class="pm"></span><span class="pt"><b id="pn">Spieler</b><small id="pl">Bronze I</small></span><span id="pc"></span></button><div id="logo"><h1>BRICK<br>ARENA</h1><i class="deb" style="left:2px;top:6px;background:#ffb13b"></i><i class="deb" style="right:4px;top:20px;background:#3ec4ff;animation-delay:-1s"></i><i class="deb" style="left:14px;bottom:10px;background:#4be08c;animation-delay:-2s"></i><i class="deb" style="right:12px;bottom:4px;background:#ff8a3d;animation-delay:-.5s"></i></div>
+    <button id="prof"><span class="pm"></span><span class="pt"><b id="pn">Spieler</b><small id="pl">Bronze I</small></span><span id="pc"></span></button><div id="logo"><h1>BRICK<br>ARENA</h1><span class="beta">BETA</span><i class="deb" style="left:2px;top:6px;background:#ffb13b"></i><i class="deb" style="right:4px;top:20px;background:#3ec4ff;animation-delay:-1s"></i><i class="deb" style="left:14px;bottom:10px;background:#4be08c;animation-delay:-2s"></i><i class="deb" style="right:12px;bottom:4px;background:#ff8a3d;animation-delay:-.5s"></i></div>
     <input id="nm" maxlength="14" placeholder="Dein Name" autocomplete="off">
-    <div class="tabs"><button class="seg" data-m="arena" id="segA">Arena</button><button class="seg" data-m="solo">Solo</button></div><div class="tabs" id="dtabs"><button class="seg" data-d="easy">Leicht</button><button class="seg" data-d="mid">Mittel</button><button class="seg" data-d="hard">Schwer</button></div><div id="hint" style="font-size:13px;color:var(--mut);max-width:300px"></div><button class="btn" id="resume" style="display:none"></button><button class="btn" id="go">Start</button><div id="cs" style="color:var(--mut);font-size:14px"></div><div id="cl" style="color:var(--mut);font-size:12px"></div><div style="color:var(--mut);font-size:11px;opacity:.7">Version 1.03</div>
+    <div class="tabs"><button class="seg" data-m="arena" id="segA">Arena</button><button class="seg" data-m="solo">Solo</button></div><div class="tabs" id="dtabs"><button class="seg" data-d="easy">Leicht</button><button class="seg" data-d="mid">Mittel</button><button class="seg" data-d="hard">Schwer</button></div><div id="hint" style="font-size:13px;color:var(--mut);max-width:300px"></div><button class="btn" id="resume" style="display:none"></button><button class="btn" id="go">Start</button><div id="cs" style="color:var(--mut);font-size:14px"></div><div id="cl" style="color:var(--mut);font-size:12px"></div><div style="color:var(--mut);font-size:11px;opacity:.75">Version 1.04 · <u id="newsl" style="cursor:pointer">Was ist neu?</u> · <u id="fbl" style="cursor:pointer">Feedback</u></div>
     <div id="lbt">Rangliste</div><div id="lb"></div><div id="pquest"></div><div id="ptrop"></div><div class="tabs" id="snav"><button class="nv on" data-p="play">Spielen</button><button class="nv" data-p="quest">Belohnungen<i id="qdot"></i></button><button class="nv" data-p="trop">Ranked<i id="rdot"></i></button></div>
   </div>
   <div class="ov" id="over">
@@ -285,8 +295,8 @@ body:has(#over.on) #snd{display:none}
   </div>
 </div>
 </div>
-<script>window.BA_VERSION="1.03";</script>
-<script src="js/cloud.js?v=1.03"></script>
+<script>window.BA_VERSION="1.04";</script>
+<script src="js/cloud.js?v=1.04"></script>
 <script>
 (()=>{
 const COLS=8,ROWS=11,C=document.getElementById('c');let X=C.getContext('2d');
@@ -345,7 +355,7 @@ const COLORS=[[60,'#4cc3ee','#2a8fc0','#1a6a94'],[100,'#58cc4e','#349a2c','#1f6e
 const col=hp=>COLORS.find(c=>hp<c[0]);
 let feverNext=false,shield=false,fever=false,recShown=false,amb={w:-1,p:[]},lastRes=null,mut=null,grid,balls,items,parts,pops,state,round,score,nBalls,launchX,aim,queue,fireT,landed,firstLand,tScale,turnT,shake,over;
 function reset(){fever=false;feverNext=false;shield=false;recShown=false;SP=mut&&mut.id==='turbo'?16.5:13;grid=[];for(let r=0;r<ROWS;r++)grid.push(new Array(COLS).fill(null));balls=[];items=[];parts=[];pops=[];
-  state='aim';round=1;score=0;nBalls=1;launchX=COLS/2;aim=null;queue=0;landed=0;firstLand=null;tScale=1;turnT=0;shake=0;over=false;slideY=0;rings=[];combo=0;lastKill=-9;comboShow=null;banner=null;themeIdx=0;flash=0;beams=[];freeze=0;dry=0;if(mut&&mut.id==='big')nBalls=5;applyTheme();
+  contUsed=false;state='aim';round=1;score=0;nBalls=1;launchX=COLS/2;aim=null;queue=0;landed=0;firstLand=null;tScale=1;turnT=0;shake=0;over=false;slideY=0;rings=[];combo=0;lastKill=-9;comboShow=null;banner=null;themeIdx=0;flash=0;beams=[];freeze=0;dry=0;if(mut&&mut.id==='big')nBalls=5;applyTheme();
   spawnRow(0);for(let i=0;i<2;i++)advance(true);$('ff').classList.remove('on');hud()}
 let hudD=false;function hudSoon(){hudD=true}
 function hud(){hudD=false;if(!recShown&&best>0&&score>best&&!over){recShown=true;banner={t:0,txt:'NEUER REKORD!'};sfx('record');try{confetti()}catch(e){}}$('hr').textContent=round;$('hs').textContent=score;$('hb').textContent=Math.max(best,score);if(mode==='solo'&&qs)qMax('sscore',score)}
@@ -356,8 +366,8 @@ function spawnRow(r){
   for(let i=0;i<n;i++){const c=free[i];let f=.6+Math.random()*1.1;const solo=mode==='solo';if(round>=12&&Math.random()<(solo?Math.min(.3,.12+round*.002):Math.min(.4,.12+round*.005)))f*=2.5;if(round>=25&&Math.random()<(solo?.06:Math.min(.25,.06+round*.004)))f*=4;
     {const mt=mut&&mut.id,pT=mt==='tnt2'?.2:mt==='rocket'?0:.1,pR=mt==='rocket'?.2:mt==='tnt2'?.03:.08,v=Math.max(1,Math.round(base*f*(mt==='big'?1.5:1))),o={hp:v,max:v},q=Math.random();
      if(round>=3&&q<pT)o.t='tnt';else if(round>=3&&q<pT+pR)o.t=Math.random()<.5?'rv':'rh';else if(round>=6&&q<pT+pR+.09)o.ch=4+Math.floor(round/4);
-     if(mode==='solo'&&Math.random()<.14)o.coin=1;
-     if(mode==='solo'&&round>=5&&!o.t&&!o.ch&&Math.random()<.025){o.gold=1;o.coin=undefined}
+     if(mode==='solo'&&Math.random()<.06)o.coin=1;
+     if(mode==='solo'&&round>=5&&!o.t&&!o.ch&&Math.random()<.015){o.gold=1;o.coin=undefined}
      row[c]=o}}
   if(Math.random()<.9){const c=free[n];if(c!=null)items.push({c,r,k:'plus'})}
   if(Math.random()<.55){const c3=free[n+2];if(c3!=null)items.push({c:c3,r,k:'plus'})}
@@ -376,9 +386,16 @@ function advance(silent){
 }
 // ---------- Eingabe ----------
 function pt(e){const r=C.getBoundingClientRect();const t=e.touches?e.touches[0]:e;return{x:(t.clientX-r.left-ox)/S,y:(t.clientY-r.top-oy)/S}}
-function setAim(e){const p=pt(e);let dx=p.x-launchX,dy=p.y-(ROWS+.9);if(dy>-.35){aim=null;return}let a=Math.atan2(dy,dx);
-  const m=.14;if(a>-m&&a<=Math.PI/2)a=-m;else if(a<-Math.PI+m||a>Math.PI/2)a=-Math.PI+m;aim=a}
-C.addEventListener('pointerdown',e=>{if(state!=='aim'||paused)return;try{C.setPointerCapture(e.pointerId)}catch(_){}setAim(e)});
+// 1.04: feineres Zielen. Nah am Werfer dreht der Winkel langsamer, kleine Zitterbewegungen werden ignoriert.
+const AIM_M=.14;let aimRaw=null,aimPx=null;
+function aimClamp(a){const m=AIM_M;if(a>-m&&a<=Math.PI/2)a=-m;else if(a<-Math.PI+m||a>Math.PI/2)a=-Math.PI+m;return a}
+function setAim(e,init){const p=pt(e);let dx=p.x-launchX,dy=p.y-(ROWS+.9);if(dy>-.35){aim=null;aimRaw=null;return}const raw=Math.atan2(dy,dx);
+  const t=e.touches?e.touches[0]:e,px={x:t.clientX,y:t.clientY};
+  if(init||aim==null||aimRaw==null){aim=aimClamp(raw);aimRaw=raw;aimPx=px;return}
+  if(aimPx&&Math.abs(px.x-aimPx.x)+Math.abs(px.y-aimPx.y)<1.2)return;aimPx=px;
+  let d=raw-aimRaw;if(d>Math.PI)d-=2*Math.PI;if(d<-Math.PI)d+=2*Math.PI;aimRaw=raw;
+  const dist=Math.hypot(dx,dy),f=Math.max(.32,Math.min(1,(dist-.4)/2.6));aim=aimClamp(aim+d*f)}
+C.addEventListener('pointerdown',e=>{if(state!=='aim'||paused)return;try{C.setPointerCapture(e.pointerId)}catch(_){}setAim(e,true)});
 C.addEventListener('pointermove',e=>{if(state==='aim'&&aim!=null&&dragging)setAim(e)});
 let dragging=false;
 C.addEventListener('pointerdown',()=>{dragging=state==='aim'&&!paused});
@@ -388,7 +405,7 @@ function fire(){tutEv('fire');if(feverNext){feverNext=false;fever=true;banner={t
 $('ff').addEventListener('click',()=>{if(arena)return;tScale=tScale>1?1:2.6;$('ff').style.background=tScale>1?'rgba(255,210,63,.5)':''});
 // ---------- Physik ----------
 const R=.15;let SP=13;let slideY=0,rings=[],combo=0,lastKill=-9,comboShow=null,banner=null,themeIdx=0,flash=0,cfp=[],beams=[],freeze=0,dry=0,coins=LS.get('bb_coins',0);
-function hitBrick(c,r,b,q){if(!q)sfx('hit');if(b.ch>0){b.ch--;b.flash=1;if(!q)burst(c+.5,r+.5,'#b8c2d8',3);if(b.ch===0)pops.push({x:c+.5,y:r+.5,t:0,v:'Frei!'});return}b.hp-=Math.ceil(nBalls/300)*(fever?2:1);score++;b.flash=1;if(!q&&parts.length<160)burst(c+.5,r+.5,col(b.hp+1)[1],2);if(b.hp<=0){const k=col(b.hp+1)[1];score+=Math.round(5+round);burst(c+.5,r+.5,k,6);shards(c+.5,r+.5,k);sfx('kill');if(rings.length<10)rings.push({x:c+.5,y:r+.5,t:0,k});if(turnT-lastKill<.5)combo++;else combo=1;lastKill=turnT;if(combo>=25&&!fever&&state==='fly'){fever=true;banner={t:0,txt:'FIEBER! Doppelter Schaden'};flash=.5;sfx('fever')}if(combo>=3){comboShow={t:0,n:combo};score+=combo;sfx('combo')}grid[r][c]=null;if(b.coin)addCoin(2,c+.5,r+.5);if(b.gold){addCoin(15,c+.5,r+.5);for(let i=0;i<24;i++){const a=Math.random()*6.283,s=2+Math.random()*6;parts.push({x:c+.5,y:r+.5,vx:Math.cos(a)*s,vy:Math.sin(a)*s-3,l:.9+Math.random()*.5,k:'#ffd23f',sq:1,ro:0,vr:(Math.random()-.5)*12,sz:.12})}rings.push({x:c+.5,y:r+.5,t:0,k:'#ffd23f'});sfx('jackpot');toast(gi('gift',18)+' Glücksstein: +15 Münzen')}if(b.t)trig({k:b.t,c,r});qAdd('bricks',1);shake=Math.min(shake+.25,.6);
+function hitBrick(c,r,b,q){if(!q)sfx('hit');if(b.ch>0){b.ch--;b.flash=1;if(!q)burst(c+.5,r+.5,'#b8c2d8',3);if(b.ch===0)pops.push({x:c+.5,y:r+.5,t:0,v:'Frei!'});return}b.hp-=Math.ceil(nBalls/300)*(fever?2:1);score++;b.flash=1;if(!q&&parts.length<160)burst(c+.5,r+.5,col(b.hp+1)[1],2);if(b.hp<=0){const k=col(b.hp+1)[1];score+=Math.round(5+round);burst(c+.5,r+.5,k,6);shards(c+.5,r+.5,k);sfx('kill');if(rings.length<10)rings.push({x:c+.5,y:r+.5,t:0,k});if(turnT-lastKill<.5)combo++;else combo=1;lastKill=turnT;if(combo>=25&&!fever&&state==='fly'){fever=true;banner={t:0,txt:'FIEBER! Doppelter Schaden'};flash=.5;sfx('fever')}if(combo>=3){comboShow={t:0,n:combo};score+=combo;sfx('combo')}grid[r][c]=null;if(b.coin)addCoin(1,c+.5,r+.5);if(b.gold){addCoin(10,c+.5,r+.5);for(let i=0;i<24;i++){const a=Math.random()*6.283,s=2+Math.random()*6;parts.push({x:c+.5,y:r+.5,vx:Math.cos(a)*s,vy:Math.sin(a)*s-3,l:.9+Math.random()*.5,k:'#ffd23f',sq:1,ro:0,vr:(Math.random()-.5)*12,sz:.12})}rings.push({x:c+.5,y:r+.5,t:0,k:'#ffd23f'});sfx('jackpot');toast(gi('gift',18)+' Glücksstein: +15 Münzen')}if(b.t)trig({k:b.t,c,r});qAdd('bricks',1);shake=Math.min(shake+.25,.6);
   pops.push({x:c+.5,y:r+.5,t:0,v:'+'+Math.round(5+round)})}hudSoon()}
 function burst(x,y,k,n){if(parts.length>320)return;for(let i=0;i<n;i++){const a=Math.random()*6.283,s=2+Math.random()*5;parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:.5+Math.random()*.4,k})}}
 const BI=.04,BB=.07,BK=.16;
@@ -437,6 +454,7 @@ function endTurn(){fever=false;
   score+=round*2;
   const ok=freeze?(freeze=0,toast(gi('snow',18)+' Eis: keine neue Reihe'),true):advance();hud();if(mode==='solo')qMax('round',round);
   if(!ok&&shield&&!arena){shield=false;for(const r of [ROWS-1,ROWS-2,ROWS-3])for(let c=0;c<COLS;c++)if(grid[r][c]){burst(c+.5,r+.5,'#6df2a0',6);grid[r][c]=null}banner={t:0,txt:'SCHUTZSCHILD!'};flash=.6;sfx('record');state='aim';aim=null;saveSolo();return}
+  if(!ok&&!arena&&mode==='solo'&&!contUsed&&!TUT){contOffer();return}
   if(!ok){if(arena){const pl=standings().filter(p=>p.alive).length;arena.meOut=1;arena.meS=score;arenaEnd(pl,'Steine am Boden')}else gameOver();return}
   state='aim';aim=null;saveSolo();tutEv('turn');
 }
@@ -457,7 +475,7 @@ function gameOver(res){
   try{$('obk').style.display=cloudOK?'none':'flex'}catch(e){}
   vib([40,60,80]);if(TUT)tutEnd(true);$('arena').style.display='none';$('ap').style.display='none';$('toast').classList.remove('on');lastRes={mode,score,round,place:res&&res.place,tro,name:($('nm').value||'').trim()||'Spieler',mut:mut?mut.n:''};state='over';over=true;stats['g_'+mode]=(stats['g_'+mode]||0)+1;stSave();$('pod').style.display='none';sfx(res&&res.win?'win':'lose');LS.set('bb_save',null);$('shopb').style.display='none';$('shop').classList.remove('on');
   const nb=score>best;if(nb){best=score;LS.set('bb_best_'+mode,best)}
-  countUp(score);$('fr').textContent='Runde '+round+' · '+(hist.length+1)+'. Spiel'+(()=>{if(mode!=='solo')return '';const pb=((boardList('solo').find(e=>e.id===pid))||{}).score||0;return pb>score?' · Dein Bestwert '+nf(pb):''})();$('nb').innerHTML=nb?gi('trophy',18)+' Neuer Bestwert!':'';$('nb').style.display=nb?'inline-block':'none';if(nb)setTimeout(confetti,500);$('gt').innerHTML=res?res.title:'Spiel vorbei';if(res){$('fr').textContent=res.sub;if(res.win)setTimeout(confetti,300)};document.querySelector('.tab').textContent=arena?'Endstand':'Rangliste';if(arena)showArenaEnd();if(mode==='solo')qMax('sscore',score);showTro(res&&res.tr);showQN();const bonus=res&&res.place<=3?[100,60,40][res.place-1]:0;if(bonus>0){addCoin(bonus);$('fr').textContent+=' · +'+bonus+' Münzen'}grid.forEach((row,r)=>row.forEach((b,c)=>{if(b)burst(c+.5,r+.5,col(b.hp)[1],4)}));shake=1;
+  countUp(score);$('fr').textContent='Runde '+round+' · '+(hist.length+1)+'. Spiel'+(()=>{if(mode!=='solo')return '';const pb=((boardList('solo').find(e=>e.id===pid))||{}).score||0;return pb>score?' · Dein Bestwert '+nf(pb):''})();$('nb').innerHTML=nb?gi('trophy',18)+' Neuer Bestwert!':'';$('nb').style.display=nb?'inline-block':'none';if(nb)setTimeout(confetti,500);$('gt').innerHTML=res?res.title:'Spiel vorbei';if(res){$('fr').textContent=res.sub;if(res.win)setTimeout(confetti,300)};document.querySelector('.tab').textContent=arena?'Endstand':'Rangliste';if(arena)showArenaEnd();if(mode==='solo')qMax('sscore',score);showTro(res&&res.tr);showQN();const bonus=res&&res.place<=3?[25,15,10][res.place-1]:0;if(bonus>0){addCoin(bonus);$('fr').textContent+=' · +'+bonus+' Münzen'}grid.forEach((row,r)=>row.forEach((b,c)=>{if(b)burst(c+.5,r+.5,col(b.hp)[1],4)}));shake=1;
   const stamp=Date.now();hist.push({score,round,t:stamp,m:mode});hist=hist.slice(-100);LS.set('bb_hist',hist);renderHist(stamp);
   submit(score,round);document.querySelector('.tab').click();setTimeout(()=>$('over').classList.add('on'),800);hud();
 }
@@ -551,13 +569,22 @@ const MUTS=[{id:'tnt2',i:'bomb',n:'Doppel-TNT',d:'Viel mehr TNT im Feld'},{id:'t
 function curLg(){try{return league(tro).name}catch(e){return 'Bronze I'}}
 function leagueDF(){return botDF(tro)}
 // 1.21.2: jeder Bot spielt so stark wie seine Liga
-function botDF(t){const tier=t>=1500?4:t>=900?3:t>=500?2:t>=200?1:0;return .55+.55*Math.min(1,t/1500)+.06*tier}
+function botDF(t){const tier=t>=1500?4:t>=900?3:t>=500?2:t>=200?1:0;return .55+.5*Math.min(1,t/1500)+[0,.04,.1,.22,.35][tier]}
+// 1.04: Ghosts = aufgezeichnete Läufe echter Spieler aus ähnlicher Liga
+let ghostCache={lo:-1,hi:-1,list:[],at:0};
+function ghostRange(t){if(t>=1500)return[1300,100000];const g=LG.find(x=>t<x.b)||LG[0],w=(g.b-g.a)/3;return[Math.max(0,Math.round(t-w*1.5)),Math.round(t+w*1.5)]}
+async function ghostPrefetch(force){try{if(!window.BA_NET)return;const[lo,hi]=ghostRange(tro);if(!force&&ghostCache.lo===lo&&ghostCache.hi===hi&&Date.now()-ghostCache.at<180000)return;
+  const l=await window.BA_NET.ghosts(lo,hi);if(Array.isArray(l))ghostCache={lo,hi,list:l,at:Date.now()}}catch(e){}}
+function ghostPick(n){const[lo,hi]=ghostRange(tro),seen={},out=[];const l=(ghostCache.list||[]).filter(g=>g.tro>=lo&&g.tro<=hi&&Array.isArray(g.curve)&&g.curve.length>=3).sort(()=>Math.random()-.5);
+  for(const g of l){if(seen[g.u])continue;seen[g.u]=1;out.push(g);if(out.length>=n)break}return out}
+function ghostScore(b,t){const c=b.g,i=Math.floor(t/2);if(i>=c.length-1)return c[c.length-1];const f=t/2-i;return c[i]+(c[i+1]-c[i])*f}
 function startArena(){diff='mid';const nm=[...BOTN].sort(()=>Math.random()-.5).slice(0,9).map(n=>Math.random()<.3?n+(10+Math.floor(Math.random()*90)):n);
-  arena={t:0,next:FIRST,phase:'elim',finalEnd:0,meOut:0,meS:0,u:0,bots:nm.map(n=>{const t=Math.max(0,Math.round(tro+(Math.random()-.5)*300));return {n,t,df:botDF(t),s:0,sk:.95+Math.random()*.13,m:1,alive:1,ot:0,ty:['sprint','steady','late'][Math.floor(Math.random()*3)],b:6+Math.random()*8}})};
+  arena={t:0,tro0:tro,rec:[],next:FIRST,phase:'elim',finalEnd:0,meOut:0,meS:0,u:0,bots:nm.map(n=>{const t=Math.max(0,Math.round(tro+(Math.random()-.5)*300));return {n,t,df:botDF(t),s:0,sk:.95+Math.random()*.13,m:1,alive:1,ot:0,ty:['sprint','steady','late'][Math.floor(Math.random()*3)],b:6+Math.random()*8}})};
+  ghostPick(9).forEach((g,i)=>{const b=arena.bots[i];b.n=g.name;b.t=g.tro;b.g=g.curve;b.ghost=1});
   arenaUI();showLobby()}
 function standings(){const a=arena;const L=[{n:name||'Du',me:1,s:a.meOut?a.meS:score,alive:a.meOut?0:1,ot:a.meOut?a.t:0}].concat(a.bots.map(b=>({n:b.n,s:b.s,alive:b.alive,ot:b.ot})));
   return L.sort((x,y)=>(y.alive-x.alive)||(x.alive?y.s-x.s:y.ot-x.ot))}
-function arenaEnd(place,why){const win=place===1;if(place<=5)qAdd('top5',1);if(win)qAdd('win',1);const tr=applyTro(place);
+function arenaEnd(place,why){const win=place===1;try{const a=arena;if(a&&!a.sent&&a.rec&&a.rec.length>=5&&window.BA_NET){a.sent=1;if(a.rec[a.rec.length-1]!==score)a.rec.push(score);window.BA_NET.saveGhost({name:(($('nm').value||'').trim()||'Spieler').slice(0,16),tro:a.tro0||0,place,curve:a.rec.slice(0,200)}).catch(()=>{})}}catch(e){}setTimeout(()=>ghostPrefetch(true),4000);if(place<=5)qAdd('top5',1);if(win)qAdd('win',1);const tr=applyTro(place);
   gameOver({title:win?gi('trophy',30)+' Sieg!':place<=3?'Finale · Platz '+place:'Ausgeschieden',sub:'Platz '+place+' von 10 · Runde '+round+' · '+why,win,place,tr})}
 function eliminate(){const a=arena,al=standings().filter(p=>p.alive),low=al[al.length-1];
   if(low.me){a.meOut=1;a.meS=score;arenaEnd(al.length,'nach '+Math.floor(a.t)+' s ausgeschieden');return}
@@ -565,7 +592,8 @@ function eliminate(){const a=arena,al=standings().filter(p=>p.alive),low=al[al.l
   if(al.length-1<=3){a.phase='final';a.finalEnd=a.t+FINAL;qAdd('finale',1);toast(gi('flag',18)+' FINALE – nur noch 3 Spieler!');sfx('final')}else a.next+=ELIM}
 function arenaTick(dt){const a=arena;a.t+=dt;
   const mePts=a.meOut?a.meS:score;let mx=mePts;for(const x of a.bots)if(x.alive&&x.s>mx)mx=x.s;const lm=leagueDF();
-  for(const b of a.bots){if(!b.alive)continue;b.m=Math.max(.6,Math.min(1.5,b.m+(Math.random()-.5)*dt*.8));const tf=b.ty==='sprint'?1.45-.6*Math.min(1,a.t/120):b.ty==='late'?.65+.8*Math.min(1,a.t/150):1,rb=1+Math.min(.3,Math.max(0,(mx-b.s)/(mx+60)-.25));b.s+=(b.df||lm)*b.sk*tf*rb*(2.5+.07*a.t+.0004*a.t*a.t)*b.m*dt;b.b-=dt;if(b.b<=0){b.b=8+Math.random()*12;b.s+=(b.df||lm)*(15+a.t*.4)*Math.random()*2}}
+  if(!a.meOut){while(a.rec.length*2<=a.t&&a.rec.length<200)a.rec.push(score)}
+  for(const b of a.bots){if(!b.alive)continue;if(b.g){if(a.t/2>=b.g.length-1+.5&&b.g.length<200){b.s=b.g[b.g.length-1];b.alive=0;b.ot=a.t}else b.s=ghostScore(b,a.t);continue}b.m=Math.max(.6,Math.min(1.5,b.m+(Math.random()-.5)*dt*.8));const tf=b.ty==='sprint'?1.45-.6*Math.min(1,a.t/120):b.ty==='late'?.65+.8*Math.min(1,a.t/150):1,rb=1+Math.min(.3,Math.max(0,(mx-b.s)/(mx+60)-.25));b.s+=(b.df||lm)*b.sk*tf*rb*(2.5+.07*a.t+.0004*a.t*a.t)*b.m*dt;b.b-=dt;if(b.b<=0){b.b=8+Math.random()*12;b.s+=(b.df||lm)*(15+a.t*.4)*Math.random()*2}}
   {const sc=Math.ceil((a.phase==='elim'?a.next:a.finalEnd)-a.t);if(sc>=1&&sc<=5&&sc!==a.lb){a.lb=sc;sfx(sc===1?'beepL':'beep')}}
   if(a.phase==='elim'&&a.t>=a.next)eliminate();
   else if(a.phase==='final'&&a.t>=a.finalEnd){const r=standings().findIndex(p=>p.me)+1;arenaEnd(r,'Finale beendet')}
@@ -594,14 +622,14 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 function fmtT(ms){const s=Math.max(0,Math.ceil(ms/1000));return String(Math.floor(s/3600)).padStart(2,'0')+':'+String(Math.floor(s/60)%60).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
 const ARQ=['finale','top5','win'];
 const QDEF=[
- {k:'bricks',t:n=>'Zerstöre '+n+' Steine',v:[150,300,500],r:[25,40,60]},
- {k:'tnt',t:n=>'Zünde '+n+' TNT',v:[3,5,8],r:[25,40,60]},
- {k:'balls',t:n=>'Sammle '+n+' Extra-Bälle',v:[15,25,40],r:[25,40,60]},
- {k:'round',t:n=>'Erreiche im Solo-Modus Runde '+n,v:[15,25,40],r:[30,45,60]},
- {k:'sscore',t:n=>'Erreiche im Solo-Modus '+nf(n)+' Punkte',v:[1000,3000,6000],r:[25,40,60]},
- {k:'finale',t:()=>'Erreiche in der Arena das Finale',v:[1],r:[35]},
- {k:'top5',t:()=>'Komm in der Arena unter die Top 5',v:[1],r:[30]},
- {k:'win',t:()=>'Gewinne eine Arena',v:[1],r:[60]}];
+ {k:'bricks',t:n=>'Zerstöre '+n+' Steine',v:[150,300,500],r:[10,15,20]},
+ {k:'tnt',t:n=>'Zünde '+n+' TNT',v:[3,5,8],r:[10,15,20]},
+ {k:'balls',t:n=>'Sammle '+n+' Extra-Bälle',v:[15,25,40],r:[10,15,20]},
+ {k:'round',t:n=>'Erreiche im Solo-Modus Runde '+n,v:[15,25,40],r:[10,15,25]},
+ {k:'sscore',t:n=>'Erreiche im Solo-Modus '+nf(n)+' Punkte',v:[1000,3000,6000],r:[10,15,20]},
+ {k:'finale',t:()=>'Erreiche in der Arena das Finale',v:[1],r:[15]},
+ {k:'top5',t:()=>'Komm in der Arena unter die Top 5',v:[1],r:[10]},
+ {k:'win',t:()=>'Gewinne eine Arena',v:[1],r:[25]}];
 function qText(q){const d=QDEF.find(x=>x.k===q.k);return d?d.t(q.n):q.k}
 function mkQ(cat,used){const pool=QDEF.filter(d=>!used.includes(d.k)&&(cat==='x'||(cat==='a')===ARQ.includes(d.k)));const d=pool[Math.floor(Math.random()*pool.length)]||QDEF[0],i=Math.floor(Math.random()*d.v.length);return{k:d.k,n:d.v[i],r:d.r[i],p:0,st:0,ct:0,cat}}
 function qInit(){if(!Array.isArray(qs)||qs.length!==3){const u=[];qs=['s','x','a'].map(c=>{const q=mkQ(c,u);u.push(q.k);return q});qSave()}}
@@ -626,7 +654,9 @@ function showQN(){const el=$('qr');if(!qNew.length){el.textContent='';return}con
 const LG=[{n:'Bronze',a:0,b:200,c:'#d89558'},{n:'Silber',a:200,b:500,c:'#d5deef'},{n:'Gold',a:500,b:900,c:'#ffd23f'},{n:'Diamant',a:900,b:1500,c:'#6fd6ff'}];
 function league(t){if(t>=1500)return{name:'Meister',a:1500,b:1500,pc:100,c:'#ff7ad9'};const g=LG.find(x=>t<x.b),f=(t-g.a)/(g.b-g.a),s=Math.min(3,Math.floor(f*3)+1);return{name:g.n+' '+['I','II','III'][s-1],a:g.a,b:g.b,pc:Math.round(100*f),c:g.c}}
 const TG=[30,20,12,4,4,0,0,-3,-5,-8],TM={easy:.5,mid:1,hard:1.5};
-function troGain(place,d){const b=TG[Math.min(9,Math.max(0,place-1))];if(b>=0)return Math.round(b*TM[d]);return d==='easy'?0:b}
+// 1.04: Ruhm je Liga - Bronze schnell und ohne Verlust, ab Diamant harter Grind
+const TGL=[[30,22,16,10,6,3,0,0,0,0],[28,20,14,8,4,0,-2,-4,-6,-8],[25,18,12,6,2,-2,-5,-8,-10,-12],[22,15,10,4,0,-5,-9,-12,-15,-18],[20,12,8,2,-3,-8,-12,-15,-18,-20]];
+function troGain(place,d){const t=tro,tier=t>=1500?4:t>=900?3:t>=500?2:t>=200?1:0;return TGL[tier][Math.min(9,Math.max(0,place-1))]}
 function applyTro(place){let sb=0;if(place===1){stats.streak=(stats.streak||0)+1;sb=Math.min(15,5*(stats.streak-1))}else stats.streak=0;stats.sbest=Math.max(stats.sbest||0,tro);stSave();const gain=troGain(place,'mid')+sb,old=tro;tro=Math.max(0,tro+gain);const real=tro-old;trlog.unshift({t:Date.now(),place,gain:real,m:mut?mut.id:''});stats.sbest=Math.max(stats.sbest||0,tro);trlog=trlog.slice(0,20);stats.peakAll=Math.max(stats.peakAll||0,tro);stSave();roadDot();LS.set('bb_tro',tro);LS.set('bb_trlog',trlog);submitTro();return{gain:real,old,new:tro,sb,st:stats.streak}}
 function showTro(r){const el=$('trow');if(!r){el.style.display='none';el.innerHTML='';return}
   const a=league(r.old),b=league(r.new),up=b.a>a.a,dn=b.a<a.a;el.style.display='block';
@@ -637,7 +667,7 @@ function listHTML(list){const l=boardList('arena');return l.length?l.map((e,i)=>
 const S0=Date.UTC(2026,11,20,23),SL=28*864e5;
 function seasonNo(){return Math.max(1,Math.floor((Date.now()-S0)/SL)+1)}
 function seasonEnd(){return S0+seasonNo()*SL}
-const SRW=[['Bronze',50],['Silber',100],['Gold',200],['Diamant',350],['Meister',500]];
+const SRW=[['Bronze',20],['Silber',40],['Gold',80],['Diamant',150],['Meister',250]];
 function seasonReward(t){return t>=1500?500:t>=900?350:t>=500?200:t>=200?100:50}
 function seasonCheck(){stats.peakAll=Math.max(stats.peakAll||0,tro,stats.sbest||0);const n=seasonNo();if(!stats.season){stats.season=n;stats.sbest=tro;LS.set('bb_stats',stats);return}
   if(stats.season===n)return;const peak=Math.max(stats.sbest||0,tro),rw=seasonReward(peak),old=tro;if(tro>400)tro=400+Math.floor((tro-400)/2);
@@ -782,7 +812,7 @@ $('bkfile').onchange=e=>{const f=e.target.files&&e.target.files[0];if(!f)return;
 $('bkld').onclick=()=>{const m=$('bkmsg');let o;try{o=bkParse($('bkin').value)}catch(e){m.style.color='#ff8a8a';m.textContent=e.message;delete $('bkld').dataset.ok;$('bkld').textContent='Spielstand laden';return}
   const b=$('bkld');if(!b.dataset.ok){b.dataset.ok='1';b.textContent='Nochmal tippen: aktuellen Stand ersetzen';m.style.color='#ffd23f';m.textContent='Gefunden: '+(o.name||'Spieler')+' \u00b7 '+nf(o.coins)+' M\u00fcnzen \u00b7 '+(o.tro||0)+' Ruhm'+(o.save?' \u00b7 Solo Runde '+o.save.round:'');return}
   delete b.dataset.ok;b.textContent='Spielstand laden';o.upd=Date.now();if(o.name){$('nm').value=o.name;name=o.name;LS.set('bb_name',name);pid=keyOf(name)}applyMeta(o);localStorage.setItem('bb_upd',String(Date.now()));idbSave();try{cloudSoon()}catch(e){}renderBoard();m.style.color='#6df2a0';m.textContent='Spielstand geladen!';sfx('record')};
-idbRestore().then(()=>cloudInit()).finally(()=>{freshLoad=false;clStatus();idbSave();setTimeout(()=>{try{if(!welcome())dailyCheck()}catch(e){}},400)});
+idbRestore().then(()=>cloudInit()).finally(()=>{freshLoad=false;clStatus();idbSave();setTimeout(()=>{try{if(!welcome()&&!newsCheck())dailyCheck()}catch(e){}},400)});
 // ---------- 1.07: lebendige Welten, Rahmen ----------
 function drawAmb(tm){const w=themeIdx%6;if(amb.w!==w){amb.w=w;amb.p=Array.from({length:w===4?7:40},(_,i)=>({x:Math.random(),y:Math.random(),s:Math.random(),i}))}
   const P=amb.p;X.save();X.globalCompositeOperation='lighter';
@@ -849,7 +879,7 @@ function showLobby(){lobbyOn=true;paused=true;const o=$('lobby');
   go.onclick=begin;setTimeout(begin,2000)}
 function lvShow(t){const L=league(t);$('lvb').innerHTML='<div class="lv-t">Aufstieg!</div><div class="lv-e">'+emblem(t,160)+'</div><div class="lv-n" style="color:'+L.c+'">'+L.name.split(' ')[0]+'</div><small style="color:var(--mut)">Neue Liga erreicht \u00b7 '+t+' Ruhm</small>';$('lvup').style.setProperty('--c',L.c);$('lvup').classList.add('on');confetti();sfx('win')}
 $('lvx').onclick=()=>$('lvup').classList.remove('on');
-const ROAD=[];for(let m=50;m<=1500;m+=50)ROAD.push({m,r:m%250===0?100:25+(m>=500?10:0)+(m>=1000?15:0)});
+const ROAD=[];for(let m=50;m<=1500;m+=50)ROAD.push({m,r:m%250===0?40:10+(m>=500?3:0)+(m>=1000?5:0)});
 function roadReady(){const pk=stats.peakAll||0,cl=stats.road||0;return ROAD.filter(x=>x.m<=pk&&x.m>cl)}
 function roadDot(){try{const e=$('rdot');if(e)e.style.display=roadReady().length?'block':'none'}catch(e){}}
 function roadClaim(){const rd=roadReady();if(!rd.length)return;const sum=rd.reduce((a,x)=>a+x.r,0);stats.road=rd[rd.length-1].m;LS.set('bb_stats',stats);addCoin(sum);sfx('coin');toast(gi('gift',18)+' Ruhmesweg: +'+sum+' M\u00fcnzen');roadDot();renderTrop()}
@@ -916,26 +946,30 @@ $('tutx').onclick=()=>{$('tut').classList.remove('on');paused=lobbyOn||(!$('star
 [['gmh','gear','Men\u00fc',26],['bkh','cloud','Spielstand',26],['gm-bk','cloud','Spielstand sichern',22],['shh','cart','Shop',26],['segA','swords','Arena',18],['gm-tut','book','Anleitung',22],['shr','share','Teilen',20],['obk','cloud','Spielstand jetzt sichern',16],['ff','ff','',20]].forEach(([id,ic,tx,s])=>{const e=$(id);if(e)e.innerHTML=gi(ic,s)+(tx?' '+tx:'')});
 // ---------- Speichern / M\u00fcnzen / Shop ----------
 const BCOL=[['#ffffff','#f1f5ff','#aebbd6','255,255,255'],['#d9ffe9','#4be08c','#168a50','75,224,140'],['#dff4ff','#4cc3ee','#1b7fb0','76,195,238'],['#ffe0f3','#ff6fc1','#b32a7c','255,111,193'],['#ffe3cc','#ff9a3d','#b8511a','255,154,61'],['#fff3c4','#ffd23f','#c08a0b','255,210,63'],['#efe0ff','#a65cf0','#6a2fb0','166,92,240']];
-function saveSolo(){if(mode!=='solo'||arena||over)return;LS.set('bb_save',{grid:grid.map(r=>r.map(b=>b?{hp:b.hp,max:b.max,t:b.t,ch:b.ch,coin:b.coin,gold:b.gold}:null)),items:items.filter(i=>!i.got).map(i=>({c:i.c,r:i.r,k:i.k})),round,score,nBalls,launchX,shield,feverNext,freeze})}
-function loadSolo(s){try{if(!s)return;grid=s.grid.map(r=>r.map(b=>b?Object.assign({},b,{max:b.max||b.hp}):null));items=s.items||[];round=s.round;score=s.score;nBalls=s.nBalls;shield=!!s.shield;feverNext=!!s.feverNext;freeze=s.freeze||0;launchX=s.launchX||COLS/2;themeIdx=Math.floor((round-1)/10);applyTheme();hud()}catch(e){}}
+let contUsed=false;
+function contPrice(){return Math.max(30,Math.round((20+round*1.5)/5)*5)}
+function contOffer(){state='cont';aim=null;const pr=contPrice(),can=coins>=pr;
+  $('ctxt').innerHTML='Runde '+round+' \u00b7 '+nf(score)+' Punkte<br>Die untersten 3 Reihen verschwinden und du spielst weiter. Geht nur einmal pro Spiel.';
+  const b=$('cgo');b.disabled=!can;b.innerHTML='Weiterspielen \u00b7 <i class="coin"></i>'+pr;$('cmiss').textContent=can?'Du hast '+nf(coins)+' M\u00fcnzen.':'Dir fehlen noch '+nf(pr-coins)+' M\u00fcnzen.';$('contov').classList.add('on');sfx('lose')}
+function contDo(){const pr=contPrice();if(coins<pr||state!=='cont')return;coins-=pr;LS.set('bb_coins',coins);coinUI();contUsed=true;$('contov').classList.remove('on');
+  for(const r of [ROWS-1,ROWS-2,ROWS-3])for(let c=0;c<COLS;c++)if(grid[r][c]){burst(c+.5,r+.5,'#ffd23f',6);grid[r][c]=null}banner={t:0,txt:'WEITER GEHT\u2019S!'};flash=.6;sfx('record');state='aim';aim=null;saveSolo();hud()}
+function contGiveUp(){$('contov').classList.remove('on');if(state==='cont')gameOver()}
+function saveSolo(){if(mode!=='solo'||arena||over)return;LS.set('bb_save',{cu:contUsed?1:0,grid:grid.map(r=>r.map(b=>b?{hp:b.hp,max:b.max,t:b.t,ch:b.ch,coin:b.coin,gold:b.gold}:null)),items:items.filter(i=>!i.got).map(i=>({c:i.c,r:i.r,k:i.k})),round,score,nBalls,launchX,shield,feverNext,freeze})}
+function loadSolo(s){try{if(!s)return;grid=s.grid.map(r=>r.map(b=>b?Object.assign({},b,{max:b.max||b.hp}):null));items=s.items||[];round=s.round;score=s.score;nBalls=s.nBalls;shield=!!s.shield;feverNext=!!s.feverNext;freeze=s.freeze||0;launchX=s.launchX||COLS/2;contUsed=!!s.cu;themeIdx=Math.floor((round-1)/10);applyTheme();hud()}catch(e){}}
 function coinUI(){$('shopb').innerHTML='<i class="coin"></i>'+coins+' '+gi('cart',17);$('cs').innerHTML='<i class="coin"></i>'+coins+' Münzen'}
 function addCoin(n,x,y){coins+=n;LS.set('bb_coins',coins);coinUI();if(x!=null)pops.push({x,y,t:0,v:'+'+n,coin:1})}
 const SHOP=[
- {id:'bomb',i:'bomb',c:'#ff7a5a',n:'R\u00e4umbombe',d:'Sprengt die untersten 2 Reihen weg.',p:50},
- {id:'ice',i:'snow',c:'#6fd6ff',n:'Eis',d:'Beim n\u00e4chsten Zug kommt keine neue Reihe.',p:60},
- {id:'chain',i:'unlock',c:'#c9d3ff',n:'Kettenbrecher',d:'Alle Ketten-Steine werden befreit.',p:40},
- {id:'balls',i:'ball',c:'#ffffff',n:'+10 B\u00e4lle',d:'Du hast sofort 10 B\u00e4lle mehr.',p:80},
- {id:'bolt',i:'bolt',c:'#ffd23f',n:'Blitzschlag',d:'Die 5 st\u00e4rksten Steine verlieren die H\u00e4lfte.',p:70},
- {id:'fever',i:'fire',c:'#ff9a3d',n:'Fieber-Start',d:'Dein n\u00e4chster Schuss macht doppelten Schaden.',p:90},
- {id:'meteor',i:'meteor',c:'#ffb35a',n:'Meteor',d:'Alle Steine verlieren die H\u00e4lfte.',p:100},
- {id:'shield',i:'shield',c:'#6df2a0',n:'Schutzschild',d:'Rettet dich einmal vor dem Spielende.',p:150}];
+ {id:'balls',i:'ball',c:'#ffffff',n:'+10 B\u00e4lle',d:'Du hast sofort 10 B\u00e4lle mehr.',p:60},
+ {id:'bomb',i:'bomb',c:'#ff7a5a',n:'Reihe weg',d:'Die unterste, gef\u00e4hrlichste Reihe verschwindet.',p:80},
+ {id:'ice',i:'snow',c:'#6fd6ff',n:'Eis',d:'Beim n\u00e4chsten Zug kommt keine neue Reihe.',p:90},
+ {id:'bolt',i:'bolt',c:'#ffd23f',n:'Blitzschlag',d:'Die 5 st\u00e4rksten Steine verlieren die H\u00e4lfte.',p:120}];
 function shopActive(id){return id==='ice'?freeze>0:id==='fever'?feverNext:id==='shield'?shield:false}
 function renderShop(){const ok=state==='aim';$('sc').innerHTML='<span class="sbal"><i class="coin"></i>'+nf(coins)+'</span>'+(ok?'':'<small class="snote">Hilfen kannst du nur vor einem Schuss kaufen.</small>');
   $('si').innerHTML=SHOP.map(s=>{const act=shopActive(s.id),can=ok&&coins>=s.p&&!act;return '<div class="shc'+(act?' act':'')+(can?'':' off')+'" style="--k:'+s.c+'"><span class="sic">'+gi(s.i,34)+'</span><b>'+s.n+'</b><small>'+s.d+'</small><button data-id="'+s.id+'"'+(can?'':' disabled')+'>'+(act?'Aktiv':'<i class="coin"></i>'+s.p)+'</button></div>'}).join('');
   $('si').querySelectorAll('button').forEach(b=>b.onclick=()=>buy(b.dataset.id))}
 function buy(id){const s=SHOP.find(x=>x.id===id);if(!s||coins<s.p||state!=='aim'||shopActive(id))return;
   coins-=s.p;LS.set('bb_coins',coins);coinUI();
-  if(id==='bomb'){let k=0;for(let r=ROWS-1;r>=0&&k<2;r--){if(grid[r].some(Boolean)){for(let c=0;c<COLS;c++)if(grid[r][c]){burst(c+.5,r+.5,col(grid[r][c].hp)[1],8);grid[r][c]=null}k++}}shake=.8;sfx('tnt')}
+  if(id==='bomb'){let k=0;for(let r=ROWS-1;r>=0&&k<1;r--){if(grid[r].some(Boolean)){for(let c=0;c<COLS;c++)if(grid[r][c]){burst(c+.5,r+.5,col(grid[r][c].hp)[1],8);grid[r][c]=null}k++}}shake=.8;sfx('tnt')}
   else if(id==='ice'){freeze=1;sfx('pick')}
   else if(id==='chain'){grid.forEach((row,r)=>row.forEach((b,c)=>{if(b&&b.ch>0){b.ch=0;burst(c+.5,r+.5,'#c9d3ff',6)}}));sfx('pick')}
   else if(id==='balls'){nBalls+=10;sfx('pick')}
@@ -1071,7 +1105,7 @@ function drawCf(dt){XC.setTransform(dpr,0,0,dpr,0,0);XC.clearRect(0,0,W,H);for(c
 function countUp(n){const t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1100);$('fs').textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b));$('lb2').style.display=b.dataset.t==='lb2'?'':'none';$('hist').style.display=b.dataset.t==='hist'?'':'none'});
 // ---------- 1.2: Täglicher Bonus ----------
-const DREW=[20,30,40,60,80,100,200];
+const DREW=[5,10,15,20,25,30,50];
 function dayNo(t){const d=t?new Date(t):new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)}
 function dailyNext(){const L=stats.login||{d:0,s:0},t=dayNo();if(L.d===t)return null;return{day:L.d===t-1?(L.s%7)+1:1,missed:L.d>0&&L.d<t-1}}
 function anyOv(){return [...document.querySelectorAll('.ov.on')].some(o=>o.id!=='start')}
@@ -1095,17 +1129,18 @@ const TSTEP=[
  {t:'Triff die grünen Kreise mit +1. Dann hast du ab jetzt mehr Bälle!',w:'turn',ring:'plus'},
  {t:'Achtung: Nach jedem Schuss rutschen die Steine eine Reihe tiefer. Erreichen sie die Flammen, ist das Spiel vorbei.',w:'tap',fl:1},
  {t:'Triff das rote TNT! Es sprengt alle Steine drumherum.',w:'turn',ring:'tnt'},
- {t:'Geschafft! Unten links ist das Menü, unten rechts der Shop mit Hilfen. Viel Spaß!',w:'tap',corners:1}];
+ {t:'Geschafft! Unten links (Zahnrad) ist das Menü, unten rechts (Münzen) der Shop mit Hilfen. Viel Spaß!',w:'tap',corners:1}];
 function firstTime(){return !stats.tutDone&&!(stats.g_solo||stats.g_arena)&&!hist.length&&!LS.get('bb_save',null)}
 function tutStart(){stats.tutDone=1;LS.set('bb_stats',stats);mode='solo';LS.set('bb_mode','solo');syncSeg();begin();
   grid=grid.map(()=>new Array(COLS).fill(null));const mk=v=>({hp:v,max:v});
   [[2,2,null,3,3,null,2,2],[null,1,2,null,null,2,1,null],[1,null,null,1,1,null,null,1]].forEach((row,r)=>row.forEach((v,c)=>{if(v)grid[r][c]=mk(v)}));
   items=[{c:3,r:1,k:'plus'},{c:4,r:1,k:'plus'},{c:0,r:1,k:'plus'}];nBalls=3;launchX=COLS/2;hud();saveSolo();
   TUT={i:0,t:0};$('tskip').style.display='block'}
-function tutEnd(skip){if(!TUT)return;TUT=null;$('tskip').style.display='none';if(!skip){addCoin(50);toast(gi('gift',18)+' Startgeschenk: +50 Münzen');sfx('record');confetti()}}
+function tutEnd(skip){if(!TUT)return;TUT=null;$('tskip').style.display='none';tutCorners(false);if(!skip){addCoin(25);toast(gi('gift',18)+' Startgeschenk: +25 Münzen');sfx('record');confetti()}}
 function tutNext(){if(!TUT)return;TUT.i++;TUT.t=0;if(TUT.i>=TSTEP.length){tutEnd(false);return}
   const st=TSTEP[TUT.i];if(st.ring==='tnt'&&!items.some(i=>i.k==='tnt')){let best=null;for(let r=0;r<ROWS-3&&!best;r++)for(let c=0;c<COLS;c++){if(grid[r][c]||items.some(i=>i.c===c&&i.r===r))continue;const nb=[[0,1],[0,-1],[1,0],[-1,0]].some(([a,b])=>grid[r+a]&&grid[r+a][c+b]);if(nb){best={c,r};break}}if(!best)best={c:3,r:2};items.push({c:best.c,r:best.r,k:'tnt'})}
-  if(st.ring==='plus'&&!items.some(i=>i.k==='plus'))items.push({c:2,r:2,k:'plus'});sfx('pick')}
+  if(st.ring==='plus'&&!items.some(i=>i.k==='plus'))items.push({c:2,r:2,k:'plus'});tutCorners(!!st.corners);sfx('pick')}
+function tutCorners(on){try{$('tskip').style.display=on?'none':(TUT?'block':'none');['snd','shopb'].forEach(id=>$(id).classList.toggle('tuthi',on))}catch(e){}}
 function tutEv(e){if(!TUT)return;const st=TSTEP[TUT.i];if(st&&st.w===e&&TUT.t>.4)setTimeout(tutNext,e==='turn'?350:500)}
 addEventListener('pointerdown',e=>{if(!TUT||e.target!==C)return;const st=TSTEP[TUT.i];if(st&&st.w==='tap'){e.stopPropagation();if(TUT.t>.3)tutNext()}},true);
 $('tskip').onclick=()=>tutEnd(true);
@@ -1141,6 +1176,22 @@ function begin(res){
 function confirmNew(btn,fn){const sv=LS.get('bb_save',null);if(mode!=='solo'||!sv||btn.dataset.ok){delete btn.dataset.ok;fn();return}btn.dataset.ok='1';const old=btn.textContent;btn.textContent='Nochmal tippen: Runde '+sv.round+' wird gelöscht';setTimeout(()=>{if(btn.dataset.ok){delete btn.dataset.ok;btn.textContent=old}},3500)}
 $('go').onclick=()=>confirmNew($('go'),()=>begin());$('again').onclick=()=>begin();
 $('nm').addEventListener('keydown',e=>{if(e.key==='Enter')begin()});
+// ---------- 1.04: Weiterspielen, Neuigkeiten, Feedback ----------
+$('cgo').onclick=contDo;$('cno').onclick=contGiveUp;
+const NEWS={'1.04':['Feineres Zielen: nah am Werfer dreht die Ziellinie langsamer','Ghost-Spieler: In der Arena spielst du gegen aufgezeichnete L\u00e4ufe echter Spieler aus deiner Liga','Ruhm je Liga: Bronze geht schnell, ab Diamant wird es ein echter Grind','Weiterspielen im Solo: einmal pro Spiel gegen M\u00fcnzen','Shop aufger\u00e4umt und M\u00fcnzen wertvoller (weniger M\u00fcnzen, kleinerer t\u00e4glicher Bonus)','Feedback senden und \u201eWas ist neu?\u201c im Men\u00fc']};
+function openNews(){const v=window.BA_VERSION||'',l=NEWS[v]||[];$('newsh').textContent='Was ist neu in '+v+'?';$('newsb').innerHTML=l.length?'<ul>'+l.map(x=>'<li>'+x+'</li>').join('')+'</ul>':'Kleine Verbesserungen und Fehlerbehebungen.';$('newsov').classList.add('on')}
+$('newsx').onclick=()=>{$('newsov').classList.remove('on');try{dailyCheck()}catch(e){}};$('newsl').onclick=openNews;$('gm-new').onclick=()=>{$('gmenu').classList.remove('on');openNews()};
+function newsCheck(){const v=window.BA_VERSION||'';if(!v)return false;const seen=LS.get('bb_seenv','');LS.set('bb_seenv',v);if(firstTime()||!seen&&!(stats.g_solo||stats.g_arena))return false;if(seen===v)return false;if(!NEWS[v])return false;openNews();return true}
+let fbKind='fehler';document.querySelectorAll('#fbk .seg').forEach(b=>b.onclick=()=>{fbKind=b.dataset.k;document.querySelectorAll('#fbk .seg').forEach(x=>x.classList.toggle('on',x===b))});
+function openFb(){$('fbm').textContent='';$('fbm').style.color='';$('fbs').disabled=false;$('fbov').classList.add('on')}
+$('fbl').onclick=openFb;$('gm-fb').onclick=()=>{$('gmenu').classList.remove('on');openFb()};$('fbx').onclick=()=>$('fbov').classList.remove('on');
+$('fbs').onclick=async()=>{const t=($('fbt').value||'').trim(),m=$('fbm');if(t.length<3){m.style.color='#ff8a8a';m.textContent='Bitte schreib ein paar Worte.';return}
+  if(!window.BA_NET){m.style.color='#ff8a8a';m.textContent='Feedback geht nur in der Online-Version.';return}
+  $('fbs').disabled=true;m.style.color='';m.textContent='Wird gesendet \u2026';
+  try{await window.BA_NET.feedback({kind:fbKind,text:t.slice(0,2000),version:window.BA_VERSION||'',device:(navigator.userAgent||'').slice(0,300)+' \u00b7 '+innerWidth+'x'+innerHeight,mode:(arena?'arena':mode)+(state?' \u00b7 '+state:'')+' \u00b7 Runde '+round});
+    $('fbt').value='';m.style.color='#6df2a0';m.textContent='Danke! Dein Feedback ist angekommen.';setTimeout(()=>$('fbov').classList.remove('on'),1600)}
+  catch(e){m.style.color='#ff8a8a';m.textContent='Senden hat nicht geklappt. Bitte sp\u00e4ter nochmal versuchen.';$('fbs').disabled=false}};
+setTimeout(()=>ghostPrefetch(false),3000);document.querySelectorAll('.seg[data-m=arena]').forEach(b=>b.addEventListener('click',()=>ghostPrefetch(false)));
 fit();reset();state='aim';requestAnimationFrame(loop);
 new ResizeObserver(fit).observe($('wrap'));
 })();

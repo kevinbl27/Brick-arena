@@ -115,6 +115,27 @@
     return { doc: doc, collection: collection };
   }
 
+
+  // 1.04: Ghosts und Feedback
+  window.BA_NET = {
+    ghosts: async function (lo, hi) {
+      var c = await start(); if (!c) return [];
+      var q = await c.sb.from('ghosts').select('user_id,name,tro,curve').gte('tro', lo).lte('tro', hi).order('created_at', { ascending: false }).limit(60);
+      if (q.error) throw q.error;
+      return (q.data || []).filter(function (r) { return r.user_id !== c.uid; }).map(function (r) { return { u: r.user_id, name: clampName(r.name), tro: r.tro, curve: (r.curve || []).map(function (v) { return Math.max(0, +v || 0); }) }; });
+    },
+    saveGhost: async function (g) {
+      var c = await start(); if (!c) return;
+      var curve = (g.curve || []).slice(0, 200).map(function (v) { return Math.max(0, Math.round(+v || 0)); });
+      var q = await c.sb.from('ghosts').insert({ name: clampName(g.name), tro: Math.max(0, Math.round(g.tro || 0)), place: Math.min(10, Math.max(1, g.place | 0)), curve: curve });
+      if (q.error) throw q.error;
+    },
+    feedback: async function (f) {
+      var c = await start(); if (!c) throw new Error('offline');
+      var q = await c.sb.from('feedback').insert({ kind: f.kind, text: String(f.text || '').slice(0, 2000), version: String(f.version || '').slice(0, 20), device: String(f.device || '').slice(0, 300), mode: String(f.mode || '').slice(0, 100) });
+      if (q.error) throw q.error;
+    }
+  };
   window.claude = {
     use: async function (name) {
       if (name !== 'db' && name !== 'user') return null;
