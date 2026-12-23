@@ -291,10 +291,12 @@ body:has(#over.on) #snd{display:none}
 #lb.a10>div.t2 em{color:#e6eeff}#lb.a10>div.t3 em{color:#ffc79a}
 .tro10{width:11px;height:11px;background:linear-gradient(#ffe27a,#e2a21a);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 3h10v5a5 5 0 01-10 0zM4 4h3v3a3 3 0 01-3-3zm16 0h-3v3a3 3 0 003-3zM11 13h2v4h3v3H8v-3h3z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 3h10v5a5 5 0 01-10 0zM4 4h3v3a3 3 0 01-3-3zm16 0h-3v3a3 3 0 003-3zM11 13h2v4h3v3H8v-3h3z'/%3E%3C/svg%3E") center/contain no-repeat}
 #lb.a10>div.me{box-shadow:inset 0 0 0 1.5px #6df2a0}
-#lb.a10 .mv{flex:none;font-style:normal;font-size:10px;font-weight:900;min-width:24px;text-align:right;letter-spacing:-.3px}
-#lb.a10 .mv.up{color:#5ef08a}#lb.a10 .mv.dn{color:#ff7a7a}#lb.a10 .mv.eq{color:rgba(255,255,255,.3)}
-#lb.a10 .mv.nw{color:#1a1240;background:#ffd23f;border-radius:6px;padding:1px 4px;font-size:8.5px;min-width:0}
+.tro10.st{-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.6L12 17.2l-5.9 3.2 1.3-6.6-4.9-4.5 6.6-.8z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.6L12 17.2l-5.9 3.2 1.3-6.6-4.9-4.5 6.6-.8z'/%3E%3C/svg%3E") center/contain no-repeat}
+#lb.a10 .mv,#lb2 .mv{flex:none;font-style:normal;font-size:10px;font-weight:900;min-width:24px;text-align:right;letter-spacing:-.3px}
+#lb .mv.up,#lb2 .mv.up{color:#5ef08a}#lb .mv.dn,#lb2 .mv.dn{color:#ff7a7a}#lb .mv.eq,#lb2 .mv.eq{color:rgba(255,255,255,.3)}
+#lb .mv.nw,#lb2 .mv.nw{color:#1a1240;background:#ffd23f;border-radius:6px;padding:1px 4px;font-size:8.5px;min-width:0}
 #lb.a10>div.me span{color:#6df2a0}
+#lb2 .t10i,#lb2 .t10i img{width:24px;height:24px}#lb2 em{display:flex;align-items:center;gap:4px}#lb2 .t10n{width:28px!important}
 .rkw{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:2px 0 0}
 .rkb{display:inline-flex;flex-direction:column;align-items:center;gap:1px;animation:rkin .5s cubic-bezier(.2,1.5,.4,1) both}
 .rki{position:relative;width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--rc) 85%,#fff),color-mix(in srgb,var(--rc) 60%,#000));box-shadow:0 0 0 2px rgba(255,255,255,.5),0 0 14px var(--rc)}
@@ -864,19 +866,19 @@ async function openProfile(id,nm,sc){const o=$('pvov'),b=$('pvb');if(!o||!b)retu
 document.addEventListener('click',e=>{const r=e.target.closest&&e.target.closest('#lb [data-pid],#lb2 [data-pid],#ptrop [data-pid]');if(!r)return;openProfile(r.dataset.pid,r.dataset.n||'Spieler',r.dataset.sc)});
 $('pvx').onclick=()=>$('pvov').classList.remove('on');$('pvov').addEventListener('click',e=>{if(e.target.id==='pvov')$('pvov').classList.remove('on')});
 function renderBoard(){
-  const list=boardList(lmode()).slice(0,10),A10=lmode()==='arena';
+  const list=boardList(lmode()).slice(0,10),A10=true,SOLO=lmode()!=='arena';
   // 1.22: Arena-Top-10 im Prunk-Design (Higgsfield-Kopf, Wappen f\u00fcr Platz 1\u20133)
   $('lb').classList.toggle('a10',A10);$('lbt').classList.toggle('a10',A10);
   // 1.22: Auf-/Abstieg seit gestern (Vergleich mit dem Stand von vor mindestens 24 Std. auf diesem Ger\u00e4t)
   let mv={};if(A10&&list.length&&online){const now=Date.now(),cur={t:now,r:{}};list.forEach((e,i)=>cur.r[String(e.name||'').toLowerCase()]=i+1);
-    let H=LS.get('bb_t10h',null);if(!H||!H.base){H={base:cur,last:cur}}else{if(now-H.last.t>6e4)H.last=cur;if(now-H.base.t>=864e5&&H.prev&&now-H.prev.t>=864e5)H.base=H.prev;if(!H.prev||now-H.prev.t>=864e5)H.prev=cur}
-    LS.set('bb_t10h',H);if(now-H.base.t>36e5)list.forEach((e,i)=>{const k=String(e.name||'').toLowerCase(),o=H.base.r[k];mv[k]=o==null?'n':o-(i+1)})}
+    const HK=SOLO?'bb_t10hs':'bb_t10h';let H=LS.get(HK,null);if(!H||!H.base){H={base:cur,last:cur}}else{if(now-H.last.t>6e4)H.last=cur;if(now-H.base.t>=864e5&&H.prev&&now-H.prev.t>=864e5)H.base=H.prev;if(!H.prev||now-H.prev.t>=864e5)H.prev=cur}
+    LS.set(HK,H);if(now-H.base.t>36e5)list.forEach((e,i)=>{const k=String(e.name||'').toLowerCase(),o=H.base.r[k];mv[k]=o==null?'n':o-(i+1)})}
   const mvH=e=>{const v=mv[String(e.name||'').toLowerCase()];return v==null?'':v==='n'?'<i class="mv nw">NEU</i>':v>0?'<i class="mv up">\u25b2'+v+'</i>':v<0?'<i class="mv dn">\u25bc'+(-v)+'</i>':'<i class="mv eq">\u2013</i>'};
   const html=list.length?list.map((e,i)=>{const d=document.createElement('div');d.className=(e.id===pid?'me ':'')+(A10&&i<3?'t'+(i+1):'');d.dataset.pid=e.id||'';d.dataset.sc=e.score||0;d.dataset.n=e.name||'Spieler';
-    d.innerHTML=(A10&&i<3?'<i class="t10i"><img src="img/rk_'+(i+1)+'.webp" alt="'+(i+1)+'"></i>':A10?'<b class="t10n">'+(i+1)+'</b>':rk(i+1))+'<span></span>'+(A10?mvH(e):'')+'<em style="font-style:normal">'+(A10?'<i class="tro10"></i>':'')+nf(e.score)+'</em>';d.querySelector('span').textContent=e.name||'Spieler';return d.outerHTML}).join(''):(lmode()==='arena'?meisterEmpty():'<div style="color:var(--mut)">Noch keine Einträge. Sei der Erste!</div>');
+    d.innerHTML=(A10&&i<3?'<i class="t10i"><img src="img/rk_'+(i+1)+'.webp" alt="'+(i+1)+'"></i>':A10?'<b class="t10n">'+(i+1)+'</b>':rk(i+1))+'<span></span>'+(A10?mvH(e):'')+'<em style="font-style:normal">'+(A10?(SOLO?'<i class="tro10 st"></i>':'<i class="tro10"></i>'):'')+nf(e.score)+'</em>';d.querySelector('span').textContent=e.name||'Spieler';return d.outerHTML}).join(''):(lmode()==='arena'?meisterEmpty():'<div style="color:var(--mut)">Noch keine Einträge. Sei der Erste!</div>');
   $('lb').innerHTML=html;if(!$('lb2').dataset.fin)$('lb2').innerHTML=html;
   const st=(online&&!writeFail?'alle Spieler':online?'deine Punkte nur auf diesem Ger\u00e4t':'nur dieses Ger\u00e4t');
-  $('lbt').innerHTML=A10?'<div class="t10h"><img src="img/t10_head.webp" alt=""><b>TOP 10</b><i class="sp s1"></i><i class="sp s2"></i><i class="sp s3"></i></div><small>Arena \u00b7 Weltrangliste nach Ruhm \u00b7 '+st+'</small>':('Solo · Punkte · Top 10 ('+st+')');if($('start').classList.contains('pt'))renderTrop();
+  $('lbt').innerHTML=A10?'<div class="t10h"><img src="img/t10_head.webp" alt=""><b>TOP 10</b><i class="sp s1"></i><i class="sp s2"></i><i class="sp s3"></i></div><small>'+(SOLO?'Solo \u00b7 Bestenliste nach Punkten':'Arena \u00b7 Weltrangliste nach Ruhm')+' \u00b7 '+st+'</small>':'';if($('start').classList.contains('pt'))renderTrop();
 }
 let boardT=0;
 function lbAge(){if(!boardT)return '';const d=Math.max(0,Math.round((Date.now()-boardT)/1000));return d<5?'Stand: gerade eben':d<60?'Stand: vor '+d+' Sek.':'Stand: vor '+Math.floor(d/60)+' Min.'}
