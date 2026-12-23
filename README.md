@@ -13,7 +13,7 @@ Updates werden mit Claude gebaut und hier hochgeladen.
 
 | Version | Datum | Was ist neu |
 | --- | --- | --- |
-| 1.17 | 23.12.2026 | Neues Startmenü, Gegnersuche, dunkle Arena-Lobby mit Rahmen und Ruhm-Leiste, 6 Profilrahmen zum Freischalten, neue Liga-Wappen, Stein-Designs je Welt (Arena gemischt) mit Rissen, neue Sonderteile, Kanone immer mittig, Siege statt Serie, mehr Münzen je Liga (Arena-Plätze 1–5, Saison bis 800), leiserer Sound; alle Bilder liegen jetzt im Repo |
+| 1.17 | 23.12.2026 | Neues Startmenü, Gegnersuche, dunkle Arena-Lobby mit Rahmen und Ruhm-Leiste, 6 Profilrahmen zum Freischalten, neue Liga-Wappen, Stein-Designs je Welt (Arena gemischt) mit Rissen, neue Sonderteile, Kanone mittig und ein Stück verschiebbar, Siege statt Serie, mehr Münzen je Liga (Arena-Plätze 1–5, Saison bis 800), leiserer Sound; alle Bilder liegen jetzt im Repo |
 | 1.16 | 23.12.2026 | Arena: zweite Map „Frost-Kolosseum“ dazu, pro Match zufällig eine der beiden (gleiche Animation) |
 | 1.15 | 23.12.2026 | Neue Solo-Welten (Higgsfield): Winterwald 1–20, Vulkan 21–40, Dschungel 41–60, Unterwasser 61–80, Neon 81–100, Schatzkammer/Thronsaal ab 101 – je Welt 2 Bilder à 10 Runden, jede animiert; neue Arena-Map „Winter-Champions-Arena“ mit Polarlicht, Feuerwerk und Schnee; Combo kleiner, Punktzahl am Arena-Ende ohne Schatten, Arena-Knopf ohne Schwerter |
 | 1.14 | 23.12.2026 | Arena immer mit der Winter-Map (ganzjährig); Solo: Welt 1 (Runde 1–10) mit der Winter-Map, andere Welten vorerst unverändert |
