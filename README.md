@@ -13,6 +13,7 @@ Updates werden mit Claude gebaut und hier hochgeladen.
 
 | Version | Datum | Was ist neu |
 | --- | --- | --- |
+| 1.14 | 23.12.2026 | Arena immer mit der Winter-Map (ganzjährig); Solo: Welt 1 (Runde 1–10) mit der Winter-Map, andere Welten vorerst unverändert |
 | 1.13 | 23.12.2026 | Winter-Maps von Kevin für Arena und Solo (Dezember–Februar) mit Animation: Schnee in zwei Schichten, Polarlicht, flackernde Feuer/Laternen, Funkeln; Kevins Designs: Flammen-Streifen mit Goldschiene, Glaskolben-Kanone, Combo-Anzeige (Zahl live), Pokale für Platz 1–3 auf dem Arena-Podest;  Ruhmesweg in den Reiter „Belohnungen“ (roter Punkt dort), „So bekommst du Ruhm“ ins Fenster „Wie funktioniert die Arena?“; Arena-Reiter deutlich kürzer |
 | 1.12 | 23.12.2026 | Flammen neu im Cartoon-Stil (große runde Zungen mit dunklem Rand, gelb-weißer Kern); Shop-Knopf nur noch als runder Einkaufswagen; Ballanzahl weicht den Knöpfen aus; „Wie funktioniert die Arena?“ ganz unten; Zeitanzeige und ↻-Knopf an der Rangliste entfernt (aktualisiert weiter alle 10 s von selbst) |
 | 1.11 | 23.12.2026 | Neues Design unten: gemalte, flackernde Flammen über einer Goldschiene, Glaskolben-Kanone auf Goldsockel; Arena-Reiter: Ligen und Saison-Belohnung vor Ruhmesweg, „Letzte Arenen“ entfernt, großer Knopf „Wie funktioniert die Arena?“, Regeln beim ersten Arena-Spiel einmal automatisch |
