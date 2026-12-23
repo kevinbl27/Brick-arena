@@ -13,6 +13,7 @@ Updates werden mit Claude gebaut und hier hochgeladen.
 
 | Version | Datum | Was ist neu |
 | --- | --- | --- |
+| 1.21.1 | 23.12.2026 | Arena-Top-10 auf der Startseite war im Arena-Modus ausgeblendet – jetzt sichtbar |
 | 1.21 | 23.12.2026 | Rang-Abzeichen (Platz 1–3, Top 10/50/100/250, 2000 Ruhm; sql/rang-1.21.sql), Arena-Top-10 auf der Startseite, Profile mit Ruhm aus der Rangliste, Namens-Bug behoben (Feld verschwand nach 1. Buchstaben), Combo kompakter, Bälle schneller ohne Steine, Ruhm-Tabelle je Liga, Info & Regeln aufgeräumt |
 | 1.20 | 23.12.2026 | Spielerprofile zum Antippen (Solo-Bestenliste, Arena-Top-5); fester Bot-Stamm in Supabase (sql/bots-1.20.sql) – spielt selbst, lernt, steigt auf, erscheint in Top 5 und als Arena-Gegner |
 | 1.19 | 23.12.2026 | Ball-Designs je Welt (Arena zufällig), animierte Rahmen, Siege pro Saison, kleinere Profilkarte, Menü aufgeräumt, Solo-Speicherschutz |
