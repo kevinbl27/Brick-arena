@@ -2,8 +2,16 @@
 
 Ball-Shooter mit Zahlensteinen – Solo-Rekordjagd oder Arena gegen 9 Gegner.
 
-- `index.html` – das komplette Spiel (aktuell Version 1.21.2)
+- `index.html` – das komplette Spiel (aktuell Version 1.0)
 - `js/cloud.js` – automatisches Cloud-Speichern und Online-Ranglisten über Supabase
 - `thumb.jpg` – Vorschaubild für geteilte Links
 
 Updates werden mit Claude gebaut und hier hochgeladen.
+
+## Versionen
+
+| Version | Datum | Was ist neu |
+| --- | --- | --- |
+| 1.0 | 23.12.2026 | Start der Online-Version: eigene Adresse, automatisches Cloud-Speichern, Online-Ranglisten für alle Spieler |
+
+Vorgeschichte: Die Versionen 1.0 bis 1.21.2 liefen als claude.ai-Artefakt. Mit dem Umzug auf die eigene Online-Version beginnt die Zählung neu bei 1.0.
