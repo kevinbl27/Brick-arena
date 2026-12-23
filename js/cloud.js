@@ -132,15 +132,30 @@
     // 1.20: Bot-Stamm (spielt rund um die Uhr selbst) und öffentliche Profile
     bots: async function (lo, hi) {
       var c = await start(); if (!c) return [];
-      var q = await c.sb.from('bots').select('id,name,frame,trophies,skill').gte('trophies', lo).lte('trophies', hi).limit(60);
+      var q = await c.sb.from('bots').select('id,name,frame,trophies,skill').gte('trophies', lo).lte('trophies', hi).is('pause_until', null).limit(60);
+      if (q.error) q = await c.sb.from('bots').select('id,name,frame,trophies,skill').gte('trophies', lo).lte('trophies', hi).limit(60);
       if (q.error) return [];
       return (q.data || []).map(function (r) { return { id: r.id, name: clampName(r.name), fr: r.frame, tro: int(r.trophies), sk: +r.skill || 1 }; });
     },
-    rank: async function (t) {
+    rank: async function (t, nm) {
       var c = await start(); if (!c) return 0;
-      var q = await c.sb.rpc('ba_rank', { t: Math.max(0, Math.round(+t || 0)) });
+      t = Math.max(0, Math.round(+t || 0));
+      var q = await c.sb.rpc('ba_rank2', { t: t, nm: String(nm || '') });
+      if (q.error) q = await c.sb.rpc('ba_rank', { t: t });
       if (q.error) return 0;
       return Math.max(0, +q.data || 0);
+    },
+    // 1.22: Namen ändern über die Datenbank ('ok' | 'taken' | 'wait:<s>' | 'bad'); ohne Datenbank-Update immer 'ok'
+    rename: async function (n) {
+      var c = await start(); if (!c) return 'offline';
+      var q = await c.sb.rpc('ba_rename', { nm: clampName(n) });
+      if (q.error) return /ba_rename/.test(q.error.message || '') || q.error.code === 'PGRST202' ? 'ok' : 'offline';
+      return String(q.data || 'ok');
+    },
+    // 1.22: Ergebnis eines Arena-Matches für die Bots aus der Lobby melden
+    report: async function (ids, places) {
+      var c = await start(); if (!c) return 0;
+      try { var q = await c.sb.rpc('ba_match_report', { ids: ids, places: places }); return q.error ? 0 : (+q.data || 0); } catch (e) { return 0; }
     },
     tick: async function () {
       var c = await start(); if (!c) return;
@@ -149,16 +164,17 @@
     profile: async function (id) {
       var c = await start(); if (!c) return null;
       var q;
-      if (String(id).indexOf('bot:') === 0) q = await c.sb.from('bots').select('name,frame,trophies,peak,swins,wins,games,best_solo,max_round').eq('id', +String(id).slice(4)).maybeSingle();
+      if (String(id).indexOf('bot:') === 0) { q = await c.sb.from('bots').select('name,frame,trophies,peak,swins,wins,games,best_solo,max_round,last_active').eq('id', +String(id).slice(4)).maybeSingle(); if (q.error) q = await c.sb.from('bots').select('name,frame,trophies,peak,swins,wins,games,best_solo,max_round').eq('id', +String(id).slice(4)).maybeSingle(); }
       else {
         // 1.21: Ruhm und Solo-Rekord kommen immer aus den Ranglisten-Tabellen (gibt es für jeden Spieler, auch ohne neues Profil)
         var rs = await Promise.all([
-          c.sb.from('profiles').select('name,frame,trophies,peak,swins,wins,games,best_solo,max_round').eq('user_id', id).maybeSingle(),
+          c.sb.from('profiles').select('name,frame,trophies,peak,swins,wins,games,best_solo,max_round,updated_at').eq('user_id', id).maybeSingle(),
           c.sb.from('players').select('name,trophies').eq('user_id', id).maybeSingle(),
           c.sb.from('scores').select('name,score,round').eq('user_id', id).eq('mode', 'solo').order('score', { ascending: false }).limit(1)
         ]);
         var pr = rs[0].data || null, pl = rs[1].data || null, sc = rs[2].data && rs[2].data[0] || null;
         if (!pr && !pl && !sc) return null;
+        if (pr && pr.name === 'Spieler' && (pl || sc)) pr.name = (pl && pl.name) || sc.name;
         var r0 = pr || { name: (pl && pl.name) || (sc && sc.name) || 'Spieler', frame: 'basic', trophies: 0, peak: 0, swins: 0, wins: 0, games: 0, best_solo: 0, max_round: 0 };
         if (pl) { r0.trophies = pl.trophies; r0.peak = Math.max(r0.peak || 0, pl.trophies || 0); }
         if (sc) { r0.best_solo = Math.max(r0.best_solo || 0, sc.score || 0); r0.max_round = Math.max(r0.max_round || 0, sc.round || 0); }
@@ -166,7 +182,7 @@
       }
       if (q.error || !q.data) return null;
       var r = q.data;
-      return { part: !!q.part, name: clampName(r.name), fr: r.frame, tro: int(r.trophies), peak: int(r.peak), swins: int(r.swins), wins: int(r.wins), games: int(r.games), best: int(r.best_solo), round: int(r.max_round) };
+      return { part: !!q.part, la: r.last_active || r.updated_at || null, name: clampName(r.name), fr: r.frame, tro: int(r.trophies), peak: int(r.peak), swins: int(r.swins), wins: int(r.wins), games: int(r.games), best: int(r.best_solo), round: int(r.max_round) };
     },
     saveProfile: async function (p) {
       var c = await start(); if (!c) return;

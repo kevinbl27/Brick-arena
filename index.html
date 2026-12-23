@@ -263,40 +263,42 @@ body:has(#over.on) #snd{display:none}
 #newsov,#fbov{z-index:9;justify-content:center}
 #pvov{z-index:10;justify-content:center;gap:12px}
 /* 1.22: Arena-Top-10 */
-#lbt.a10{width:100%;max-width:330px;text-align:center;margin-top:6px}
-#lbt.a10 small{display:block;font-size:10.5px;color:var(--mut);margin-top:-2px}
-.t10h{position:relative;width:100%;max-width:300px;margin:0 auto;line-height:0;overflow:hidden;-webkit-mask:linear-gradient(#000,#000)}
+#lbt.a10{width:100%;max-width:270px;text-align:center;margin-top:4px}
+#lbt.a10 small{display:block;font-size:9.5px;color:var(--mut);margin-top:-2px}
+.t10h{position:relative;width:100%;max-width:220px;margin:0 auto;line-height:0;overflow:hidden;-webkit-mask:linear-gradient(#000,#000)}
 .t10h img{width:100%;height:auto;filter:drop-shadow(0 4px 10px rgba(0,0,0,.45))}
-.t10h b{position:absolute;left:0;right:0;top:53%;transform:translateY(-50%);line-height:1;font-size:21px;font-weight:900;letter-spacing:3px;background:linear-gradient(180deg,#fff7d0,#ffd23f 55%,#e8a215);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 rgba(60,30,0,.7)) drop-shadow(0 0 6px rgba(255,200,60,.55))}
+.t10h b{position:absolute;left:0;right:0;top:53%;transform:translateY(-50%);line-height:1;font-size:15px;font-weight:900;letter-spacing:2px;background:linear-gradient(180deg,#fff7d0,#ffd23f 55%,#e8a215);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 rgba(60,30,0,.7)) drop-shadow(0 0 6px rgba(255,200,60,.55))}
 .t10h::after{content:'';position:absolute;top:0;bottom:0;width:30%;left:-40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:t10sh 3.6s ease-in-out infinite;mix-blend-mode:overlay;pointer-events:none}
 @keyframes t10sh{0%,55%{left:-40%}100%{left:130%}}
 .t10h .sp{position:absolute;width:7px;height:7px;background:radial-gradient(circle,#fff 0,#ffe9a0 35%,transparent 70%);border-radius:50%;animation:t10tw 2.4s ease-in-out infinite;pointer-events:none}
 .t10h .s1{left:49%;top:6%}.t10h .s2{left:17%;top:30%;animation-delay:.8s}.t10h .s3{left:81%;top:34%;animation-delay:1.6s}
 @keyframes t10tw{0%,100%{transform:scale(.2);opacity:0}50%{transform:scale(1.6);opacity:1}}
-#start #lb.a10,#lb.a10{max-width:310px;padding:5px 6px;margin-top:-4px;border-radius:14px;background:radial-gradient(120% 60% at 50% 0%,rgba(255,196,60,.22),transparent 60%),repeating-linear-gradient(45deg,rgba(255,215,120,.045) 0 1px,transparent 1px 12px),repeating-linear-gradient(-45deg,rgba(255,215,120,.045) 0 1px,transparent 1px 12px),linear-gradient(180deg,#1a1240 0%,#0d0b2a 55%,#07061a 100%);border:1.5px solid rgba(255,206,90,.55);box-shadow:0 0 0 1px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.08)}
-#lb.a10>div{align-items:center;gap:7px;padding:3px 6px;font-size:13.5px;border-radius:9px;border-bottom:1px solid rgba(255,255,255,.05)}
+#start #lb.a10,#lb.a10{max-width:262px;padding:3px 5px;margin-top:-2px;border-radius:12px;background:radial-gradient(120% 60% at 50% 0%,rgba(255,196,60,.22),transparent 60%),repeating-linear-gradient(45deg,rgba(255,215,120,.045) 0 1px,transparent 1px 12px),repeating-linear-gradient(-45deg,rgba(255,215,120,.045) 0 1px,transparent 1px 12px),linear-gradient(180deg,#1a1240 0%,#0d0b2a 55%,#07061a 100%);border:1.5px solid rgba(255,206,90,.55);box-shadow:0 0 0 1px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.08)}
+#lb.a10>div{align-items:center;gap:6px;padding:2px 5px;font-size:12px;line-height:1.25;border-radius:7px;border-bottom:1px solid rgba(255,255,255,.05)}
 #lb.a10>div:last-child{border-bottom:0}
-#lb.a10>div.t1,#lb.a10>div.t2,#lb.a10>div.t3{position:relative;overflow:hidden;font-weight:800;margin:2px 0;border:0;padding:4px 6px}
-#lb.a10>div.t1{font-size:15px;background:linear-gradient(90deg,rgba(255,210,63,.32),rgba(255,210,63,.06));box-shadow:inset 0 0 0 1px rgba(255,210,63,.45)}
+#lb.a10>div.t1,#lb.a10>div.t2,#lb.a10>div.t3{position:relative;overflow:hidden;font-weight:800;margin:2px 0;border:0;padding:2px 5px}
+#lb.a10>div.t1{font-size:12.5px;background:linear-gradient(90deg,rgba(255,210,63,.32),rgba(255,210,63,.06));box-shadow:inset 0 0 0 1px rgba(255,210,63,.45)}
 #lb.a10>div.t2{background:linear-gradient(90deg,rgba(220,232,255,.24),rgba(220,232,255,.04));box-shadow:inset 0 0 0 1px rgba(220,232,255,.3)}
 #lb.a10>div.t3{background:linear-gradient(90deg,rgba(240,164,106,.24),rgba(240,164,106,.04));box-shadow:inset 0 0 0 1px rgba(240,164,106,.3)}
 #lb.a10>div.t1::after{content:'';position:absolute;top:0;bottom:0;width:35%;left:-50%;background:linear-gradient(100deg,transparent,rgba(255,240,180,.35),transparent);transform:skewX(-20deg);animation:t10sh 3.6s ease-in-out .6s infinite;pointer-events:none}
-.t10i{flex:none;width:26px;height:26px;display:grid;place-items:center}
-.t10i img{width:26px;height:26px;object-fit:contain;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}
-#lb.a10>div.t1 .t10i,#lb.a10>div.t1 .t10i img{width:30px;height:30px}
+.t10i{flex:none;width:20px;height:20px;display:grid;place-items:center}
+.t10i img{width:20px;height:20px;object-fit:contain;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}
+#lb.a10>div.t1 .t10i,#lb.a10>div.t1 .t10i img{width:22px;height:22px}
 #lb.a10>div.t1 .t10i img{animation:t10gl 2.4s ease-in-out infinite}
 @keyframes t10gl{50%{filter:drop-shadow(0 0 6px rgba(255,210,63,.9)) brightness(1.15)}}
-.t10n{flex:none;width:26px!important;text-align:center;font-size:12.5px;color:#9fb0e8!important}
+.t10n{flex:none;width:20px!important;text-align:center;font-size:11px;color:#9fb0e8!important}
 #lb.a10 em{display:flex;align-items:center;gap:4px;font-weight:800;color:#ffe08a;font-variant-numeric:tabular-nums}
 #lb.a10>div.t2 em{color:#e6eeff}#lb.a10>div.t3 em{color:#ffc79a}
-.tro10{width:11px;height:11px;background:linear-gradient(#ffe27a,#e2a21a);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 3h10v5a5 5 0 01-10 0zM4 4h3v3a3 3 0 01-3-3zm16 0h-3v3a3 3 0 003-3zM11 13h2v4h3v3H8v-3h3z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 3h10v5a5 5 0 01-10 0zM4 4h3v3a3 3 0 01-3-3zm16 0h-3v3a3 3 0 003-3zM11 13h2v4h3v3H8v-3h3z'/%3E%3C/svg%3E") center/contain no-repeat}
+.tro10{width:9px;height:9px;background:linear-gradient(#ffe27a,#e2a21a);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 3h10v5a5 5 0 01-10 0zM4 4h3v3a3 3 0 01-3-3zm16 0h-3v3a3 3 0 003-3zM11 13h2v4h3v3H8v-3h3z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 3h10v5a5 5 0 01-10 0zM4 4h3v3a3 3 0 01-3-3zm16 0h-3v3a3 3 0 003-3zM11 13h2v4h3v3H8v-3h3z'/%3E%3C/svg%3E") center/contain no-repeat}
 #lb.a10>div.me{box-shadow:inset 0 0 0 1.5px #6df2a0}
 .tro10.st{-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.6L12 17.2l-5.9 3.2 1.3-6.6-4.9-4.5 6.6-.8z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.6L12 17.2l-5.9 3.2 1.3-6.6-4.9-4.5 6.6-.8z'/%3E%3C/svg%3E") center/contain no-repeat}
-#lb.a10 .mv,#lb2 .mv{flex:none;font-style:normal;font-size:10px;font-weight:900;min-width:24px;text-align:right;letter-spacing:-.3px}
+#lb.a10 .mv,#lb2 .mv{flex:none;font-style:normal;font-size:9px;font-weight:900;min-width:24px;text-align:right;letter-spacing:-.3px}
 #lb .mv.up,#lb2 .mv.up{color:#5ef08a}#lb .mv.dn,#lb2 .mv.dn{color:#ff7a7a}#lb .mv.eq,#lb2 .mv.eq{color:rgba(255,255,255,.3)}
 #lb .mv.nw,#lb2 .mv.nw{color:#1a1240;background:#ffd23f;border-radius:6px;padding:1px 4px;font-size:8.5px;min-width:0}
 #lb.a10>div.me span{color:#6df2a0}
-#lb2 .t10i,#lb2 .t10i img{width:24px;height:24px}#lb2 em{display:flex;align-items:center;gap:4px}#lb2 .t10n{width:28px!important}
+#lb2 .t10i,#lb2 .t10i img{width:22px;height:22px}
+/* 1.22: Emblem-Platz am Avatar ausgeblendet, bis es echte Embleme gibt */
+.av .avm{display:none!important}#lb2 em{display:flex;align-items:center;gap:4px}#lb2 .t10n{width:28px!important}
 .rkw{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:2px 0 0}
 .rkb{display:inline-flex;flex-direction:column;align-items:center;gap:1px;animation:rkin .5s cubic-bezier(.2,1.5,.4,1) both}
 .rki{position:relative;width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--rc) 85%,#fff),color-mix(in srgb,var(--rc) 60%,#000));box-shadow:0 0 0 2px rgba(255,255,255,.5),0 0 14px var(--rc)}
@@ -790,8 +792,8 @@ body:has(#over.on) #elb{display:none!important}
   </div>
 </div>
 </div>
-<script>window.BA_VERSION="1.21.1";</script>
-<script src="js/cloud.js?v=1.21.1"></script>
+<script>window.BA_VERSION="1.22";</script>
+<script src="js/cloud.js?v=1.22"></script>
 <script>
 (()=>{
 const COLS=8,ROWS=11,C=document.getElementById('c');let X=C.getContext('2d');
@@ -848,15 +850,17 @@ function rkHTML(rank,peak){let h='';const t=rkTier(rank);
   if(t){const top=t[0]>3;h+='<span class="rkb'+(top?' top':' p'+t[0])+'" style="--rc:'+t[3]+'"><span class="rki"><img src="img/'+t[2]+'.webp" alt="" onerror="this.remove()">'+(top?'<em>'+t[0]+'</em>':'')+'</span><b>'+t[1]+'</b></span>'}
   if((peak||0)>=2000)h+='<span class="rkb pr" style="--rc:#ffb347"><span class="rki"><img src="img/rk_2000.webp" alt="" onerror="this.remove()"></span><b>2000 Ruhm</b></span>';
   return h?'<div class="rkw">'+h+'</div>':''}
-const rkCache={};async function rkGet(t){t=Math.max(0,Math.round(t||0));if(t<=0)return 0;const k=t,c=rkCache[k];if(c&&Date.now()-c.at<60000)return c.r;let r=0;try{if(window.BA_NET&&window.BA_NET.rank)r=await window.BA_NET.rank(t)}catch(e){}rkCache[k]={r,at:Date.now()};return r}
+// 1.22: Rang nur f\u00fcr Arena-Spieler und genau wie die Top-10-Liste gez\u00e4hlt (jeder Name einmal)
+const rkCache={};async function rkGet(t,nm,ga){t=Math.max(0,Math.round(t||0));if(t<=0||!ga)return 0;const k=t+'|'+String(nm||'').toLowerCase(),c=rkCache[k];if(c&&Date.now()-c.at<60000)return c.r;let r=0;try{if(window.BA_NET&&window.BA_NET.rank)r=await window.BA_NET.rank(t,nm)}catch(e){}rkCache[k]={r,at:Date.now()};return r}
 // 1.20: Profile anderer Spieler – Namen in Solo-Bestenliste und Arena-Top-5 antippen
 function myBest(){const v=(LS.get('bb_my_solo',{})||{})[pid];return Math.max(v&&v.score||0,(boards.solo.find(e=>e.id===pid)||{}).score||0)}
 function myProfData(){return {name:(($('nm').value||'').trim()||'Spieler'),fr:myFrame(),tro,peak:peakR(),swins:sWins(),wins:stats.win||0,games:stats.g_arena||0,best:myBest(),round:stats.max_round||0}}
 let profT=0;function profSync(){clearTimeout(profT);profT=setTimeout(()=>{try{if(window.BA_NET&&window.BA_NET.saveProfile)window.BA_NET.saveProfile(myProfData()).catch(()=>{})}catch(e){}},2500)}
 function profHTML(d,pending){const L=league(d.tro||0),st=(v,l)=>'<div><b>'+v+'</b><small>'+l+'</small></div>';
-  return '<div class="pvh" style="--c:'+L.c+'">'+avatar(d.name,d.fr||'basic',92)+'<div class="pvrk" data-t="'+(d.tro||0)+'" data-pk="'+(d.peak||0)+'">'+rkHTML(d.rank||0,d.peak||0)+'</div><div class="pvn">'+esc(d.name||'Spieler')+'</div><div class="pvl">'+emblem(d.tro||0,26,1)+'<span>'+L.name+' \u00b7 '+nf(d.tro||0)+' Ruhm</span></div><div class="pvf">Rahmen: '+esc(frameOf(d.fr).n)+'</div></div>'
+  return '<div class="pvh" style="--c:'+L.c+'">'+avatar(d.name,d.fr||'basic',92)+'<div class="pvrk" data-t="'+(d.tro||0)+'" data-pk="'+(d.peak||0)+'" data-n="'+esc(d.name||'').replace(/"/g,'&quot;')+'" data-ga="'+((d.games||d.part)?1:0)+'">'+rkHTML(d.rank||0,d.peak||0)+'</div><div class="pvn">'+esc(d.name||'Spieler')+'</div><div class="pvl">'+emblem(d.tro||0,26,1)+'<span>'+L.name+' \u00b7 '+nf(d.tro||0)+' Ruhm</span></div><div class="pvf">Rahmen: '+esc(frameOf(d.fr).n)+(d.la?' \u00b7 '+laTxt(d.la):'')+'</div></div>'
   +(pending?'<div class="pvm">'+pending+'</div>':(d.part?'<div class="pvm" style="margin:10px 0 -4px">Noch nicht alle Werte \u2013 kommen, sobald der Spieler die neue Version spielt.</div>':'')+'<div class="pvs">'+st(nf(d.peak||0),'H\u00f6chster Ruhm')+st(kfmt(d.swins||0),'Siege \u00b7 Saison')+st(kfmt(d.wins||0),'Siege gesamt')+st(kfmt(d.games||0),'Arena-Spiele')+st(nf(d.best||0),'Solo-Rekord')+st(d.round||0,'Beste Runde')+'</div>')}
-function pvFit(){fitText(document.querySelector('#pvb .pvn'),22,12);const e=document.querySelector('#pvb .pvrk');if(e&&!e.dataset.done){e.dataset.done=1;const t=+e.dataset.t,pk=+e.dataset.pk;rkGet(t).then(r=>{if(e.isConnected)e.innerHTML=rkHTML(r,pk)})}}
+function laTxt(v){const m=Math.max(0,Math.round((Date.now()-new Date(v).getTime())/6e4));if(!isFinite(m))return '';return m<3?'gerade aktiv':m<60?'aktiv vor '+m+' Min.':m<1440?'aktiv vor '+Math.round(m/60)+' Std.':'aktiv vor '+Math.round(m/1440)+' Tg.'}
+function pvFit(){fitText(document.querySelector('#pvb .pvn'),22,12);const e=document.querySelector('#pvb .pvrk');if(e&&!e.dataset.done){e.dataset.done=1;const t=+e.dataset.t,pk=+e.dataset.pk;rkGet(t,e.dataset.n,+e.dataset.ga).then(r=>{if(e.isConnected)e.innerHTML=rkHTML(r,pk)})}}
 async function openProfile(id,nm,sc){const o=$('pvov'),b=$('pvb');if(!o||!b)return;o.classList.add('on');setTimeout(pvFit,0);
   if(!id||id===pid){b.innerHTML=profHTML(myProfData());return}
   const tmp={name:nm,fr:'basic',tro:lmode()==='arena'?(+sc||0):0};b.innerHTML=profHTML(tmp,'Profil wird geladen \u2026');
@@ -1248,7 +1252,7 @@ function draw(){
   X.globalAlpha=1;if(TUT)tutDraw(tm);
 }
 // ---------- Arena (Bots) ----------
-const FIRST=30,ELIM=15,FINAL=30,DF={easy:.42,mid:.75,hard:1.15},BOTN=['Nova','Blitz','Luna','Max','Kira','Rex','Mika','Zed','Juno','Pixel','Tilo','Ayla','Finn','Lotta','Ben','Emma','Noah','Mia','Leon','Sofie','Paul','Hanna','Luca','Lea','Jonas','Nele','Tim','Clara','Elias','Maja','Anton','Ida','Felix','Greta','Theo','Lina','Moritz','Zoe','Jakob','Frieda','Ole','Romy','Cem','Yara','Aiden','Milo','Nia','Kai','Ruby','Otto','Selma','Dario','Vega','Echo','Turbo','Bolt','Comet','Ninja','Rocket','Shadow','Jinx','Ziggy','Panda','Mango','Taco'];
+const FIRST=25,ELIM=15,FINAL=25,DF={easy:.42,mid:.75,hard:1.15},BOTN=['Nova','Blitz','Luna','Max','Kira','Rex','Mika','Zed','Juno','Pixel','Tilo','Ayla','Finn','Lotta','Ben','Emma','Noah','Mia','Leon','Sofie','Paul','Hanna','Luca','Lea','Jonas','Nele','Tim','Clara','Elias','Maja','Anton','Ida','Felix','Greta','Theo','Lina','Moritz','Zoe','Jakob','Frieda','Ole','Romy','Cem','Yara','Aiden','Milo','Nia','Kai','Ruby','Otto','Selma','Dario','Vega','Echo','Turbo','Bolt','Comet','Ninja','Rocket','Shadow','Jinx','Ziggy','Panda','Mango','Taco'];
 let mode=LS.get('bb_mode','arena'),diff=LS.get('bb_diff','mid'),arena=null;
 const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 function toast(m){if(over&&!$('start').classList.contains('on'))return;const t=$('toast');t.innerHTML=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2800)}
@@ -1272,6 +1276,12 @@ function ghostPick(n){const[lo,hi]=ghostRange(tro),seen={},out=[],me=String(name
   const fresh=l.filter(g=>!recS.has(g.u)&&!recS.has('n:'+String(g.name).toLowerCase())),cap=Math.min(n,Math.max(2,Math.ceil(fresh.length/2)));
   for(const g of fresh){const k='n:'+String(g.name).toLowerCase();if(seen[g.u]||seen[k])continue;seen[g.u]=seen[k]=1;out.push(g);if(out.length>=cap)break}
   LS.set('bb_rg',out.flatMap(g=>[g.u,'n:'+String(g.name).toLowerCase()]));return out}
+// 1.22: Spielstile der Bots (im Schnitt gleich stark, simuliert): Sprinter, Konstante, Aufholjagd, Zocker, Nervenstark
+const BSTY=['steady','sprint','late','zocker','clutch','steady','late'];
+// Form eines echten Spielverlaufs: Zuwachs je 2 s, auf Mittelwert 1 normiert (St\u00e4rke bleibt gleich, nur der Verlauf ist menschlich)
+function ghostShape(t){const l=(ghostCache.list||[]).filter(g=>Array.isArray(g.curve)&&g.curve.length>=30&&Math.abs((g.tro||0)-t)<500);if(!l.length)return null;
+  const c=l[Math.floor(Math.random()*l.length)].curve,d=[];for(let i=1;i<c.length;i++)d.push(Math.max(0,c[i]-c[i-1]));const sm=d.map((v,i)=>(v+(d[i-1]??v)+(d[i+1]??v))/3),m=sm.reduce((x,y)=>x+y,0)/sm.length||1;
+  return sm.map(v=>Math.max(.35,Math.min(2.2,v/m)))}
 function ghostScore(b,t){const c=b.g,i=Math.floor(t/2);if(i>=c.length-1)return c[c.length-1];const f=t/2-i;return c[i]+(c[i+1]-c[i])*f}
 // 1.07: viele verschiedene Gegnernamen, die zuletzt gesehenen werden gemieden
 const BOTN2=['Malte','Jule','Fiete','Karla','Bruno','Wilma','Henri','Mats','Pia','Lio','Emil','Lotte','Jannik','Merle','Tom','Lara','Ben','Kian','Amelie','Nick','Sina','Jona','Marie','Levi','Ella','Arne','Svea','Till','Enna','Bjarne','Alma','Jasper','Leni','Vincent','Mila','Hugo','Ronja','Nils','Fenja','Linus','Carla','Oskar','Tessa','Mattis','Liv','Kilian','Luisa','Yusuf','Elif','Deniz','Aylin','Can','Lejla','Matteo','Giulia','Diego','Lucia','Ivan','Mira','Sami','Noor','Rafael','Inès','Lukas','Anna','Jan','Sara','David','Nina','Erik','Jana','Kevin','Laura','Marco','Lisa','Dennis','Julia','Timo','Selin','Robin','Kim','Alex','Chris','Sam','Toni','Jo'];
@@ -1292,14 +1302,18 @@ function startArena(){diff='mid';arenaMapI=Math.floor(Math.random()*ARENA_URLS.l
   // 1.20: echte Bots aus der Datenbank (mit eigenem Ruhm, Rahmen und Können) füllen die übrigen Plätze
   {const me=String(name||'').trim().toLowerCase(),used=new Set(arena.bots.map(b=>String(b.n).toLowerCase())),pool=(botPool.list||[]).filter(p=>String(p.name).toLowerCase()!==me).sort(()=>Math.random()-.5);let k=0;
    arena.bots.forEach(b=>{if(b.ghost)return;while(k<pool.length&&used.has(String(pool[k].name).toLowerCase()))k++;const p=pool[k++];if(!p)return;used.add(String(p.name).toLowerCase());
-     b.n=p.name;b.t=p.tro;b.fr=FRAMES.some(f=>f.id===p.fr)?p.fr:'basic';const d0=botDF(p.tro);b.df=d0*Math.min(1.12,Math.max(.9,(p.sk||d0)/d0));b.pb=1})}
+     b.n=p.name;b.t=p.tro;b.fr=FRAMES.some(f=>f.id===p.fr)?p.fr:'basic';const d0=botDF(p.tro);b.df=d0*Math.min(1.12,Math.max(.9,(p.sk||d0)/d0));b.pb=1;b.bid=p.id;
+     // 1.22: jeder Bot hat seinen festen Spielstil; manche spielen nach dem Verlauf eines echten Spielers (Ghost-Kurve als Vorlage)
+     const hh=Math.imul(p.id,2654435761)>>>0;b.ty=BSTY[hh%BSTY.length];const gs=ghostShape(p.tro);if(gs&&(hh>>>8)%10<4){b.gs=gs;b.ty='ghost'}})}
   arenaUI();matchmake()}
 function arenaIntro(){// 1.17: Liste mit Ruhm pro Platz zum Start kurz aufklappen, dann Hinweis aufs Antippen
   // 1.18: Liste klappt nicht mehr automatisch auf (Ruhm steht schon in der Lobby) \u2013 nur kurzer Hinweis aufs Antippen
   if(!arena)return;try{toast(mutIc(mut,26)+' '+mut.n)}catch(e){}const r=$('ar');if(r){r.classList.add('hint');setTimeout(()=>r.classList.remove('hint'),3600)}}
-function standings(){const a=arena;const L=[{n:name||'Du',me:1,fr:myFrame(),s:a.meOut?a.meS:score,alive:a.meOut?0:1,ot:a.meOut?a.t:0}].concat(a.bots.map(b=>({n:b.n,fr:b.fr,s:b.s,alive:b.alive,ot:b.ot})));
+function standings(){const a=arena;const L=[{n:name||'Du',me:1,fr:myFrame(),s:a.meOut?a.meS:score,alive:a.meOut?0:1,ot:a.meOut?a.t:0}].concat(a.bots.map(b=>({n:b.n,fr:b.fr,s:b.s,alive:b.alive,ot:b.ot,bid:b.bid})));
   return L.sort((x,y)=>(y.alive-x.alive)||(x.alive?y.s-x.s:y.ot-x.ot))}
-function arenaEnd(place,why){const win=place===1;try{const a=arena;if(a&&!a.sent&&a.rec&&a.rec.length>=5&&window.BA_NET){a.sent=1;if(a.rec[a.rec.length-1]!==score)a.rec.push(score);window.BA_NET.saveGhost({name:(($('nm').value||'').trim()||'Spieler').slice(0,16),tro:a.tro0||0,place,curve:a.rec.slice(0,200)}).catch(()=>{})}}catch(e){}setTimeout(()=>ghostPrefetch(true),4000);if(place<=5)qAdd('top5',1);if(win){qAdd('win',1);stats.swin=sWins()+1;stSave()}const tr=applyTro(place);profSync();
+function arenaEnd(place,why){const win=place===1;try{const a=arena;if(a&&!a.sent&&a.rec&&a.rec.length>=5&&window.BA_NET){a.sent=1;if(a.rec[a.rec.length-1]!==score)a.rec.push(score);window.BA_NET.saveGhost({name:(($('nm').value||'').trim()||'Spieler').slice(0,16),tro:a.tro0||0,place,curve:a.rec.slice(0,200)}).catch(()=>{})}}catch(e){}// 1.22: Ergebnis f\u00fcr die echten Bots aus der Lobby melden (sie gewinnen/verlieren Ruhm wie echte Spieler)
+  try{if(arena&&!arena.rep&&window.BA_NET&&window.BA_NET.report){arena.rep=1;const st=standings(),ids=[],pl=[];st.forEach((p,i)=>{if(p.bid){ids.push(p.bid);pl.push(i+1)}});if(ids.length)window.BA_NET.report(ids,pl).then(()=>{botPool.at=0})}}catch(e){}
+  setTimeout(()=>ghostPrefetch(true),4000);if(place<=5)qAdd('top5',1);if(win){qAdd('win',1);stats.swin=sWins()+1;stSave()}const tr=applyTro(place);profSync();
   gameOver({title:win?gi('trophy',30)+' Sieg!':place<=3?'Finale · Platz '+place:'Ausgeschieden',sub:'Platz '+place+' von 10 · Runde '+round+' · '+why,win,place,tr})}
 function outBanner(n,fin){const e=$('elb');if(!e)return;e.className=fin?'fin':'';e.innerHTML=fin?'<span class="bx">'+gi('flag',22)+'</span><b>FINALE \u2013 nur noch 3!</b>':'<span class="bx">\u2715</span><b>'+esc(n)+' ist ausgeschieden</b>';void e.offsetWidth;e.classList.add('on');clearTimeout(outBanner.t);outBanner.t=setTimeout(()=>e.classList.remove('on'),2200)}
 function eliminate(){const a=arena,al=standings().filter(p=>p.alive),low=al[al.length-1];
@@ -1309,7 +1323,8 @@ function eliminate(){const a=arena,al=standings().filter(p=>p.alive),low=al[al.l
 function arenaTick(dt){const a=arena;a.t+=dt;
   const mePts=a.meOut?a.meS:score;let mx=mePts;for(const x of a.bots)if(x.alive&&x.s>mx)mx=x.s;const lm=leagueDF();
   if(!a.meOut){while(a.rec.length*2<=a.t&&a.rec.length<200)a.rec.push(score)}
-  for(const b of a.bots){if(!b.alive)continue;if(b.g){if(a.t/2>=b.g.length-1+.5&&b.g.length<200){b.s=b.g[b.g.length-1];b.alive=0;b.ot=a.t;outBanner(b.n)}else b.s=ghostScore(b,a.t);continue}b.m=Math.max(.6,Math.min(1.5,b.m+(Math.random()-.5)*dt*.8));const tf=b.ty==='sprint'?1.45-.6*Math.min(1,a.t/120):b.ty==='late'?.65+.8*Math.min(1,a.t/150):1,rb=1+Math.min(.3,Math.max(0,(mx-b.s)/(mx+60)-.25));b.s+=(b.df||lm)*b.sk*tf*rb*(2.5+.07*a.t+.0004*a.t*a.t)*b.m*dt;b.b-=dt;if(b.b<=0){b.b=8+Math.random()*12;b.s+=(b.df||lm)*(15+a.t*.4)*Math.random()*2}}
+  for(const b of a.bots){if(!b.alive)continue;if(b.g){if(a.t/2>=b.g.length-1+.5&&b.g.length<200){b.s=b.g[b.g.length-1];b.alive=0;b.ot=a.t;outBanner(b.n)}else b.s=ghostScore(b,a.t);continue}b.m=Math.max(.6,Math.min(1.5,b.m+(Math.random()-.5)*dt*.8));const fin=a.phase!=='elim',dz=b.ty==='clutch'&&!fin&&a.next-a.t<5&&a.bots.filter(x=>x.alive).sort((x,y)=>x.s-y.s).indexOf(b)<2;
+    const tf=b.ty==='sprint'?1.45-.6*Math.min(1,a.t/120):b.ty==='late'?.62+.74*Math.min(1,a.t/150):b.ty==='zocker'?.62:b.ty==='clutch'?.92*(dz?1.35:1)*(fin?1.08:1):b.ty==='ghost'?b.gs[Math.min(b.gs.length-1,Math.floor(a.t/2))]:1,rb=1+Math.min(.3,Math.max(0,(mx-b.s)/(mx+60)-.25));b.s+=(b.df||lm)*b.sk*tf*rb*(2.5+.07*a.t+.0004*a.t*a.t)*b.m*dt;b.b-=dt;if(b.b<=0){const z=b.ty==='zocker';b.b=z?4+Math.random()*8:8+Math.random()*12;b.s+=(b.df||lm)*(15+a.t*.4)*Math.random()*2*(z?1.3:1)}}
   {const sc=Math.ceil((a.phase==='elim'?a.next:a.finalEnd)-a.t);if(sc>=1&&sc<=5&&sc!==a.lb){a.lb=sc;sfx(sc===1?'beepL':'beep')}}
   if(a.phase==='elim'&&a.t>=a.next)eliminate();
   else if(a.phase==='final'&&a.t>=a.finalEnd){const r=standings().findIndex(p=>p.me)+1;arenaEnd(r,'Finale beendet')}
@@ -1493,7 +1508,7 @@ function openProf(){const L=league(tro),s=stats,nm2=($('nm').value||'').trim()||
   let li=0;for(let k=0;k<LGS.length;k++)if(tro>=LGS[k][1])li=k;const nx=LGS[li+1],frac=nx?(tro-LGS[li][1])/(nx[1]-LGS[li][1]):0,f=Math.min(1,(li+frac)/4);
   const hl=[['star','Solo-Bestwert',kfmt(LS.get('bb_best_solo',0)),'g'],['flag','H\u00f6chste Runde',kfmt(s.max_round||0),'c'],['crown','Siege \u00b7 Saison',kfmt(sWins()),'g'],['pct','Siegquote',wr+'%','g']];
   const last=trlog.slice(0,10);
-  setTimeout(()=>{rkGet(tro).then(r=>{const e=$('myrk');if(e)e.innerHTML=rkHTML(r,peakR())});fitText(document.querySelector('#pbody .pf-name'),27,14)},0);
+  setTimeout(()=>{rkGet(tro,name,stats.g_arena||0).then(r=>{const e=$('myrk');if(e)e.innerHTML=rkHTML(r,peakR())});fitText(document.querySelector('#pbody .pf-name'),27,14)},0);
   $('pbody').innerHTML='<div class="pf" style="--c:'+L.c+'">'
   +'<div class="pf-hero"><div class="pf-av2">'+avatar(nm2,myFrame(),112,{emb:1})+'<div id="myrk">'+rkHTML(0,peakR())+'</div></div>'+'<div class="pf-id"><div class="pf-nrow"><div class="pf-name">'+esc(nm2)+'</div><span class="pf-emb2">'+emblem(tro,46)+'</span></div><div class="pf-lg">'+L.name+'</div><div class="pf-chips"><span class="chip">'+ico('trophy')+tro+'</span><span class="chip"><i class="coin"></i>'+coins+'</span><button class="chip pf-ed" id="pfed">\u270e Name</button></div></div></div>'
   +'<div class="pf-hl st8">'+hl.map(d=>'<div class="hs8"><img src="img/st_'+d[0]+'.webp" alt=""><b class="'+d[3]+'">'+d[2]+'</b><small>'+d[1]+'</small></div>').join('')+'</div>'
@@ -1659,7 +1674,7 @@ function openTut(){const row=(img,t,d)=>'<div class="tr"><img src="'+img+'" alt=
   +row(itemImg('rv'),'Rakete','Trifft eine ganze Reihe oder Spalte.')+'</div>'
   +'<div class="pf-card big"><div class="pf-h">Besondere Momente</div><div class="ex">'+gi('fire',26)+'<div><b>Fieber</b>Zerstörst du in einem Schuss 25 Steine schnell hintereinander, werden deine Bälle golden und machen doppelten Schaden.</div></div><div class="ex">'+gi('trophy',26)+'<div><b>Neuer Rekord</b>Überbietest du deinen Bestwert, wird das sofort gefeiert.</div></div><div class="ex">'+gi('flag',26)+'<div><b>Welten</b>Alle 10 Runden wechselst du in eine neue Welt mit eigenem Aussehen.</div></div></div>'+'<div class="pf-card big"><div class="pf-h">Die Spielmodi</div>'
   +'<div class="mode"><b>'+gi('ball',22)+' Solo</b><ul><li>Du spielst allein, so lange du kannst.</li><li>Dein Spiel wird automatisch gespeichert.</li><li>Mit M\u00fcnzen kaufst du im Shop Hilfen.</li></ul></div>'
-  +'<div class="mode"><b>'+gi('swords',22)+' Arena</b><ul><li>Du spielst gegen 9 andere Spieler.</li><li>Nach 30 Sekunden und dann alle 15 Sekunden scheidet der Spieler mit den wenigsten Punkten aus.</li><li>Die letzten 3 spielen 30 Sekunden Finale.</li><li>F\u00fcr gute Pl\u00e4tze bekommst du Ruhm und steigst in h\u00f6here Ligen auf. Mehr dazu im Reiter \u201eArena\u201c unten.</li></ul></div></div>';
+  +'<div class="mode"><b>'+gi('swords',22)+' Arena</b><ul><li>Du spielst gegen 9 andere Spieler.</li><li>Nach 25 Sekunden und dann alle 15 Sekunden scheidet der Spieler mit den wenigsten Punkten aus.</li><li>Die letzten 3 spielen 25 Sekunden Finale.</li><li>F\u00fcr gute Pl\u00e4tze bekommst du Ruhm und steigst in h\u00f6here Ligen auf. Mehr dazu im Reiter \u201eArena\u201c unten.</li></ul></div></div>';
   $('tut').scrollTop=0;$('tut').classList.add('on')}
 $('gm-tut').onclick=()=>{$('gmenu').classList.remove('on');openTut()};
 $('tutx').onclick=()=>{$('tut').classList.remove('on');paused=lobbyOn||(!$('start').classList.contains('on')&&!over&&!arena&&false)};
@@ -2028,11 +2043,29 @@ $('go').onclick=()=>startFlow($('go'));$('again').onclick=()=>startFlow();
 $('nm').addEventListener('keydown',e=>{if(e.key==='Enter')$('nm').blur()});
 // 1.17: Name wird im Profil ge\u00e4ndert (Stift), das Feld erscheint nur ohne Namen oder beim Bearbeiten
 $('nm').addEventListener('focus',()=>$('start').classList.add('nmedit'));
-$('nm').addEventListener('blur',()=>{const v=($('nm').value||'').replace(/\s+/g,' ').trim().slice(0,16);if(v){name=v;$('nm').value=v;LS.set('bb_name',v);$('start').classList.remove('nmedit')}else{$('nm').value=name||''}renderProf();profSync()});
+// 1.22: Name \u00e4ndern l\u00e4uft \u00fcber die Datenbank: jeder Name nur einmal, h\u00f6chstens 1\u00d7 pro Tag, alle Eintr\u00e4ge wandern mit
+function nmApply(v){name=v;$('nm').value=v;LS.set('bb_name',v);LS.set('bb_nmok',v);$('start').classList.remove('nmedit');renderProf();profSync();try{renderBoard()}catch(e){}}
+function nmHrs(s){const h=Math.ceil(s/3600);return h<=1?'in unter 1 Std.':'in '+h+' Std.'}
+let nmBusy=false;
+$('nm').addEventListener('blur',async()=>{const v=($('nm').value||'').replace(/\s+/g,' ').trim().slice(0,16);
+  if(!v||v===name){$('nm').value=name||'';if(name)$('start').classList.remove('nmedit');renderProf();return}
+  if(v.toLowerCase()==='spieler'){toast('Bitte w\u00e4hle einen eigenen Namen');$('nm').value=name||'';renderProf();return}
+  if(nmBusy)return;nmBusy=true;let r='offline';try{if(window.BA_NET&&window.BA_NET.rename)r=await window.BA_NET.rename(v)}catch(e){}nmBusy=false;
+  if(r==='ok'){nmApply(v);if(name)toast('Name ge\u00e4ndert: '+esc(v))}
+  else if(r==='taken'){toast('\u201e'+esc(v)+'\u201c ist schon vergeben \u2013 bitte w\u00e4hle einen anderen Namen');$('nm').value=name||'';if(!name)$('start').classList.add('nmedit');renderProf()}
+  else if(/^wait:/.test(r)){toast('Den Namen kannst du nur 1\u00d7 pro Tag \u00e4ndern \u2013 wieder '+nmHrs(+r.slice(5)));$('nm').value=name||'';$('start').classList.remove('nmedit');renderProf()}
+  else if(r==='bad'){$('nm').value=name||'';renderProf()}
+  else{// offline: erster Name geht immer, sonst 1\u00d7 pro Tag auf diesem Ger\u00e4t
+    const t=LS.get('bb_nmT',0);if(name&&Date.now()-t<864e5){toast('Den Namen kannst du nur 1\u00d7 pro Tag \u00e4ndern \u2013 wieder '+nmHrs((t+864e5-Date.now())/1e3));$('nm').value=name;renderProf();return}
+    if(name)LS.set('bb_nmT',Date.now());nmApply(v)}});
+// beim Start einmal pr\u00fcfen, ob der eigene Name in der Datenbank eingetragen ist (und nicht vergeben)
+async function nmCheck(){try{if(!name||LS.get('bb_nmok','')===name||!window.BA_NET||!window.BA_NET.rename)return;const r=await window.BA_NET.rename(name);
+  if(r==='ok')LS.set('bb_nmok',name);else if(r==='taken'){toast('Dein Name \u201e'+esc(name)+'\u201c ist schon vergeben \u2013 bitte w\u00e4hle einen neuen',4);$('start').classList.add('nmedit')}}catch(e){}}
 document.addEventListener('click',e=>{if(e.target&&e.target.id==='pfed'){$('profov').classList.remove('on');$('start').classList.add('nmedit');pane('play');setTimeout(()=>{try{$('nm').focus();$('nm').select()}catch(x){}},60)}});
 // ---------- 1.04: Weiterspielen, Neuigkeiten, Feedback ----------
 $('cgo').onclick=contDo;$('cno').onclick=contGiveUp;
-const NEWS={'1.21.1':['Arena-Top-10 nach Ruhm jetzt wirklich auf der Startseite sichtbar (unter Spielen nach unten scrollen)'],
+const NEWS={'1.22':['Neue Top-10-Ranglisten f\u00fcr Arena und Solo: goldenes Schild, Wappen f\u00fcr Platz 1\u20133 und Pfeile, wer seit gestern auf- oder abgestiegen ist','Gegner wie echte Spieler: jeder hat seinen eigenen Spielstil \u2013 Sprinter, Aufholjagd im Finale, Zocker mit Combos, Nervenstarke \u2013 manche spielen nach echten Spielverl\u00e4ufen','Deine Matches z\u00e4hlen: wen du schl\u00e4gst, der verliert Ruhm und f\u00e4llt in der Rangliste','Profile zeigen, wann jemand zuletzt aktiv war','Namen: jeder Name nur einmal, \u00e4ndern 1\u00d7 pro Tag \u2013 deine Punkte wandern immer mit','Rang-Abzeichen gibt es nur f\u00fcr die Arena','Arena schneller: erste Runde und Finale jetzt je 25 statt 30 Sekunden'],
+'1.21.1':['Arena-Top-10 nach Ruhm jetzt wirklich auf der Startseite sichtbar (unter Spielen nach unten scrollen)'],
 '1.21':['Rang-Abzeichen: Platz 1, 2, 3 und Top 10/50/100/250 der Weltrangliste stehen jetzt im Profil unter dem Rahmen \u2013 dazu ein Phönix-Abzeichen ab 2000 Ruhm','Arena-Top-10 nach Ruhm jetzt auf der Startseite','Profile zeigen bei allen Spielern Ruhm und Solo-Rekord','Fehler behoben: Beim ersten Namen verschwand das Feld nach dem ersten Buchstaben \u2013 Namen jetzt bis 16 Zeichen, lange Namen passen rein','Combo-Anzeige kompakter','B\u00e4lle ziehen schneller nach unten, wenn keine Steine mehr im Weg sind','\u201eSo bekommst du Ruhm\u201c: Tabelle f\u00fcr jede Liga zum Antippen'],
 '1.20':['Spielerprofile: Tipp auf einen Namen in der Solo-Bestenliste oder der Arena-Top-5 und sieh Rahmen, Liga, Siege und Rekorde','Neue Gegner: ein fester Stamm von Spielern, die rund um die Uhr selbst Arena spielen, besser werden und in den Ligen aufsteigen – manche schaffen es bis in die Top 5','In der Arena triffst du diese Gegner jetzt mit ihrem echten Ruhm und Rahmen'],
 '1.19':['Neue Bälle: jede Solo-Welt hat ihr eigenes Balldesign, in der Arena wird es jedes Match neu gemischt','Profilrahmen sind jetzt animiert','Siege · Saison: zählt nur die Siege der laufenden Saison und startet jede Saison bei 0','Profilkarte im Startmenü kleiner, Menü aufgeräumt','Solo-Spielstand wird besser geschützt: ein älterer Stand aus der Cloud überschreibt nie mehr einen neueren'],
@@ -2049,7 +2082,7 @@ $('fbs').onclick=async()=>{const t=($('fbt').value||'').trim(),m=$('fbm');if(t.l
   try{await window.BA_NET.feedback({kind:fbKind,text:t.slice(0,2000),version:window.BA_VERSION||'',device:(navigator.userAgent||'').slice(0,300)+' \u00b7 '+innerWidth+'x'+innerHeight,mode:(arena?'arena':mode)+(state?' \u00b7 '+state:'')+' \u00b7 Runde '+round});
     $('fbt').value='';m.style.color='#6df2a0';m.textContent='Danke! Dein Feedback ist angekommen.';setTimeout(()=>$('fbov').classList.remove('on'),1600)}
   catch(e){m.style.color='#ff8a8a';m.textContent='Senden hat nicht geklappt. Bitte sp\u00e4ter nochmal versuchen.';$('fbs').disabled=false}};
-try{$('verl').textContent=window.BA_VERSION||''}catch(e){}skLoad();setTimeout(()=>ghostPrefetch(false),3000);setTimeout(()=>{try{if(window.BA_NET&&window.BA_NET.tick)window.BA_NET.tick().then(()=>botPrefetch())}catch(e){}profSync()},6000);document.querySelectorAll('.seg[data-m=arena]').forEach(b=>b.addEventListener('click',()=>ghostPrefetch(false)));
+try{$('verl').textContent=window.BA_VERSION||''}catch(e){}skLoad();setTimeout(()=>ghostPrefetch(false),3000);setTimeout(()=>{try{if(window.BA_NET&&window.BA_NET.tick)window.BA_NET.tick().then(()=>botPrefetch())}catch(e){}profSync();nmCheck()},6000);document.querySelectorAll('.seg[data-m=arena]').forEach(b=>b.addEventListener('click',()=>ghostPrefetch(false)));
 fit();reset();state='aim';requestAnimationFrame(loop);
 new ResizeObserver(fit).observe($('wrap'));
 })();
