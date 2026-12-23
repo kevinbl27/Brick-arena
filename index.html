@@ -262,6 +262,36 @@ body:has(#over.on) #snd{display:none}
 #cgo:disabled{opacity:.5}
 #newsov,#fbov{z-index:9;justify-content:center}
 #pvov{z-index:10;justify-content:center;gap:12px}
+/* 1.22: Arena-Top-10 */
+#lbt.a10{width:100%;max-width:330px;text-align:center;margin-top:6px}
+#lbt.a10 small{display:block;font-size:10.5px;color:var(--mut);margin-top:-2px}
+.t10h{position:relative;width:100%;max-width:300px;margin:0 auto;line-height:0;overflow:hidden;-webkit-mask:linear-gradient(#000,#000)}
+.t10h img{width:100%;height:auto;filter:drop-shadow(0 4px 10px rgba(0,0,0,.45))}
+.t10h b{position:absolute;left:0;right:0;top:53%;transform:translateY(-50%);line-height:1;font-size:21px;font-weight:900;letter-spacing:3px;background:linear-gradient(180deg,#fff7d0,#ffd23f 55%,#e8a215);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 rgba(60,30,0,.7)) drop-shadow(0 0 6px rgba(255,200,60,.55))}
+.t10h::after{content:'';position:absolute;top:0;bottom:0;width:30%;left:-40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:t10sh 3.6s ease-in-out infinite;mix-blend-mode:overlay;pointer-events:none}
+@keyframes t10sh{0%,55%{left:-40%}100%{left:130%}}
+.t10h .sp{position:absolute;width:7px;height:7px;background:radial-gradient(circle,#fff 0,#ffe9a0 35%,transparent 70%);border-radius:50%;animation:t10tw 2.4s ease-in-out infinite;pointer-events:none}
+.t10h .s1{left:49%;top:6%}.t10h .s2{left:17%;top:30%;animation-delay:.8s}.t10h .s3{left:81%;top:34%;animation-delay:1.6s}
+@keyframes t10tw{0%,100%{transform:scale(.2);opacity:0}50%{transform:scale(1.6);opacity:1}}
+#lb.a10{max-width:310px;padding:4px 6px;margin-top:-4px;border-radius:14px;background:linear-gradient(180deg,rgba(14,24,92,.92),rgba(10,16,64,.95));border:1px solid rgba(255,210,63,.35);box-shadow:0 0 0 1px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.08)}
+#lb.a10>div{align-items:center;gap:7px;padding:3px 6px;font-size:13.5px;border-radius:9px;border-bottom:1px solid rgba(255,255,255,.05)}
+#lb.a10>div:last-child{border-bottom:0}
+#lb.a10>div.t1,#lb.a10>div.t2,#lb.a10>div.t3{position:relative;overflow:hidden;font-weight:800;margin:2px 0;border:0;padding:4px 6px}
+#lb.a10>div.t1{font-size:15px;background:linear-gradient(90deg,rgba(255,210,63,.32),rgba(255,210,63,.06));box-shadow:inset 0 0 0 1px rgba(255,210,63,.45)}
+#lb.a10>div.t2{background:linear-gradient(90deg,rgba(220,232,255,.24),rgba(220,232,255,.04));box-shadow:inset 0 0 0 1px rgba(220,232,255,.3)}
+#lb.a10>div.t3{background:linear-gradient(90deg,rgba(240,164,106,.24),rgba(240,164,106,.04));box-shadow:inset 0 0 0 1px rgba(240,164,106,.3)}
+#lb.a10>div.t1::after{content:'';position:absolute;top:0;bottom:0;width:35%;left:-50%;background:linear-gradient(100deg,transparent,rgba(255,240,180,.35),transparent);transform:skewX(-20deg);animation:t10sh 3.6s ease-in-out .6s infinite;pointer-events:none}
+.t10i{flex:none;width:26px;height:26px;display:grid;place-items:center}
+.t10i img{width:26px;height:26px;object-fit:contain;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}
+#lb.a10>div.t1 .t10i,#lb.a10>div.t1 .t10i img{width:30px;height:30px}
+#lb.a10>div.t1 .t10i img{animation:t10gl 2.4s ease-in-out infinite}
+@keyframes t10gl{50%{filter:drop-shadow(0 0 6px rgba(255,210,63,.9)) brightness(1.15)}}
+.t10n{flex:none;width:26px!important;text-align:center;font-size:12.5px;color:#9fb0e8!important}
+#lb.a10 em{display:flex;align-items:center;gap:4px;font-weight:800;color:#ffe08a;font-variant-numeric:tabular-nums}
+#lb.a10>div.t2 em{color:#e6eeff}#lb.a10>div.t3 em{color:#ffc79a}
+.tro10{width:11px;height:11px;background:linear-gradient(#ffe27a,#e2a21a);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 3h10v5a5 5 0 01-10 0zM4 4h3v3a3 3 0 01-3-3zm16 0h-3v3a3 3 0 003-3zM11 13h2v4h3v3H8v-3h3z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 3h10v5a5 5 0 01-10 0zM4 4h3v3a3 3 0 01-3-3zm16 0h-3v3a3 3 0 003-3zM11 13h2v4h3v3H8v-3h3z'/%3E%3C/svg%3E") center/contain no-repeat}
+#lb.a10>div.me{box-shadow:inset 0 0 0 1.5px #6df2a0}
+#lb.a10>div.me span{color:#6df2a0}
 .rkw{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:2px 0 0}
 .rkb{display:inline-flex;flex-direction:column;align-items:center;gap:1px;animation:rkin .5s cubic-bezier(.2,1.5,.4,1) both}
 .rki{position:relative;width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--rc) 85%,#fff),color-mix(in srgb,var(--rc) 60%,#000));box-shadow:0 0 0 2px rgba(255,255,255,.5),0 0 14px var(--rc)}
@@ -831,11 +861,14 @@ async function openProfile(id,nm,sc){const o=$('pvov'),b=$('pvb');if(!o||!b)retu
 document.addEventListener('click',e=>{const r=e.target.closest&&e.target.closest('#lb [data-pid],#lb2 [data-pid],#ptrop [data-pid]');if(!r)return;openProfile(r.dataset.pid,r.dataset.n||'Spieler',r.dataset.sc)});
 $('pvx').onclick=()=>$('pvov').classList.remove('on');$('pvov').addEventListener('click',e=>{if(e.target.id==='pvov')$('pvov').classList.remove('on')});
 function renderBoard(){
-  const list=boardList(lmode()).slice(0,10);
-  const html=list.length?list.map((e,i)=>{const d=document.createElement('div');if(e.id===pid)d.className='me';d.dataset.pid=e.id||'';d.dataset.sc=e.score||0;d.dataset.n=e.name||'Spieler';
-    d.innerHTML=rk(i+1)+'<span></span><em style="font-style:normal">'+nf(e.score)+'</em>';d.querySelector('span').textContent=e.name||'Spieler';return d.outerHTML}).join(''):(lmode()==='arena'?meisterEmpty():'<div style="color:var(--mut)">Noch keine Einträge. Sei der Erste!</div>');
+  const list=boardList(lmode()).slice(0,10),A10=lmode()==='arena';
+  // 1.22: Arena-Top-10 im Prunk-Design (Higgsfield-Kopf, Wappen f\u00fcr Platz 1\u20133)
+  $('lb').classList.toggle('a10',A10);$('lbt').classList.toggle('a10',A10);
+  const html=list.length?list.map((e,i)=>{const d=document.createElement('div');d.className=(e.id===pid?'me ':'')+(A10&&i<3?'t'+(i+1):'');d.dataset.pid=e.id||'';d.dataset.sc=e.score||0;d.dataset.n=e.name||'Spieler';
+    d.innerHTML=(A10&&i<3?'<i class="t10i"><img src="img/rk_'+(i+1)+'.webp" alt="'+(i+1)+'"></i>':A10?'<b class="t10n">'+(i+1)+'</b>':rk(i+1))+'<span></span><em style="font-style:normal">'+(A10?'<i class="tro10"></i>':'')+nf(e.score)+'</em>';d.querySelector('span').textContent=e.name||'Spieler';return d.outerHTML}).join(''):(lmode()==='arena'?meisterEmpty():'<div style="color:var(--mut)">Noch keine Einträge. Sei der Erste!</div>');
   $('lb').innerHTML=html;if(!$('lb2').dataset.fin)$('lb2').innerHTML=html;
-  $('lbt').innerHTML=((lmode()==='arena'?'Arena · Top 10 nach Ruhm':'Solo · Punkte · Top 10')+(online&&!writeFail?' (alle Spieler)':online?' (deine Punkte nur auf diesem Ger\u00e4t)':' (nur dieses Ger\u00e4t)'));if($('start').classList.contains('pt'))renderTrop();
+  const st=(online&&!writeFail?'alle Spieler':online?'deine Punkte nur auf diesem Ger\u00e4t':'nur dieses Ger\u00e4t');
+  $('lbt').innerHTML=A10?'<div class="t10h"><img src="img/t10_head.webp" alt=""><b>TOP 10</b><i class="sp s1"></i><i class="sp s2"></i><i class="sp s3"></i></div><small>Arena \u00b7 Weltrangliste nach Ruhm \u00b7 '+st+'</small>':('Solo · Punkte · Top 10 ('+st+')');if($('start').classList.contains('pt'))renderTrop();
 }
 let boardT=0;
 function lbAge(){if(!boardT)return '';const d=Math.max(0,Math.round((Date.now()-boardT)/1000));return d<5?'Stand: gerade eben':d<60?'Stand: vor '+d+' Sek.':'Stand: vor '+Math.floor(d/60)+' Min.'}
