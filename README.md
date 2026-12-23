@@ -13,6 +13,7 @@ Updates werden mit Claude gebaut und hier hochgeladen.
 
 | Version | Datum | Was ist neu |
 | --- | --- | --- |
+| 1.12 | 23.12.2026 | Flammen neu im Cartoon-Stil (große runde Zungen mit dunklem Rand, gelb-weißer Kern); Shop-Knopf nur noch als runder Einkaufswagen; Ballanzahl weicht den Knöpfen aus; „Wie funktioniert die Arena?“ ganz unten; Zeitanzeige und ↻-Knopf an der Rangliste entfernt (aktualisiert weiter alle 10 s von selbst) |
 | 1.11 | 23.12.2026 | Neues Design unten: gemalte, flackernde Flammen über einer Goldschiene, Glaskolben-Kanone auf Goldsockel; Arena-Reiter: Ligen und Saison-Belohnung vor Ruhmesweg, „Letzte Arenen“ entfernt, großer Knopf „Wie funktioniert die Arena?“, Regeln beim ersten Arena-Spiel einmal automatisch |
 | 1.10 | 23.12.2026 | Arena-Reiter: Top 5 ganz oben, Info & Regeln hinter „ⓘ Regeln“; Zielen bricht unter der Linie nicht mehr ab (nur weit unten); Solo-Anfang sanfter (bis Runde 15 ca. 20 % leichter, dicke Steine ab 18/35, Obergrenze ×5, mehr +1-Bälle) – Bot-Simulation: Median Runde 31 → 36; Arena-Bronze 15 % leichter; Schneeflocken im Startmenü bis 6. Januar; Ausgeschieden-Banner kleiner; keine echten Spielernamen mehr in der Lobby (Ghost-Läufe bekommen erfundene Namen) |
 | 1.09 | 23.12.2026 | Ranglisten: jeder Name nur einmal (doppelte Einträge vom alten Gerät oder der alten Adresse werden zusammengefasst, der beste Wert zählt) |
