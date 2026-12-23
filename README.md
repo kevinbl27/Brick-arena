@@ -13,6 +13,7 @@ Updates werden mit Claude gebaut und hier hochgeladen.
 
 | Version | Datum | Was ist neu |
 | --- | --- | --- |
+| 1.18.2 | 23.12.2026 | Ton-Fix 2 fürs iPhone (stilles Audio-Element schaltet den Ton auch bei Stummschalter frei), Ton-Status im Menü |
 | 1.18.1 | 23.12.2026 | Ton-Fix fürs iPhone: Ton wird auch bei touchend/Klick freigeschaltet und nach App-Wechsel (Zustand „interrupted“) wieder fortgesetzt; Steine ohne blauen Schimmer, Menü-Knöpfe kleiner, Ton-Regler im Knopf-Stil |
 | 1.18 | 23.12.2026 | Echte Sounds (Higgsfield, leise abgemischt) und Arena-Musik, Regler für Musik und Effekte, Combo-Stufen SUPER/MEGA/MONSTER/ULTRA mit eigenen Schriftzügen, untere Leiste mittig und immer sichtbar, Spielerliste klappt beim Arena-Start nicht mehr auf |
 | 1.17 | 23.12.2026 | Neues Startmenü, Gegnersuche, dunkle Arena-Lobby mit Rahmen und Ruhm-Leiste, 6 Profilrahmen zum Freischalten, neue Liga-Wappen, Stein-Designs je Welt (Arena gemischt) mit Rissen, neue Sonderteile, Kanone mittig und ein Stück verschiebbar, Siege statt Serie, mehr Münzen je Liga (Arena-Plätze 1–5, Saison bis 800), leiserer Sound; alle Bilder liegen jetzt im Repo |
