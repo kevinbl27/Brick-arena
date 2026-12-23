@@ -86,16 +86,16 @@
     }
     async function top(name) {
       if (name === 'trophies') {
-        var q = await sb.from('players').select('user_id,name,trophies').gte('trophies', 1500).order('trophies', { ascending: false }).limit(5);
+        var q = await sb.from('players').select('user_id,name,trophies').gt('trophies', 0).order('trophies', { ascending: false }).limit(12);
         if (q.error) throw q.error;
         var all = q.data.map(function (r) { return { id: myId(c, r.user_id), tro: r.trophies, name: r.name }; });
         // 1.20: Bots aus der Datenbank spielen mit und stehen auch in der Top 5
         try {
-          var qb = await sb.from('bots').select('id,name,trophies').gte('trophies', 1500).order('trophies', { ascending: false }).limit(5);
+          var qb = await sb.from('bots').select('id,name,trophies').gt('trophies', 0).order('trophies', { ascending: false }).limit(12);
           if (!qb.error && qb.data) qb.data.forEach(function (r) { all.push({ id: 'bot:' + r.id, tro: r.trophies, name: r.name }); });
         } catch (e) {}
         all.sort(function (a, b) { return b.tro - a.tro; });
-        return all.slice(0, 5).map(function (r) { return { id: r.id, data: function () { return { name: r.name, tro: r.tro }; } }; });
+        return all.slice(0, 12).map(function (r) { return { id: r.id, data: function () { return { name: r.name, tro: r.tro }; } }; });
       }
       var q2 = await sb.from('scores').select('user_id,name,score,round').eq('mode', name).order('score', { ascending: false }).limit(80);
       if (q2.error) throw q2.error;
@@ -136,6 +136,12 @@
       if (q.error) return [];
       return (q.data || []).map(function (r) { return { id: r.id, name: clampName(r.name), fr: r.frame, tro: int(r.trophies), sk: +r.skill || 1 }; });
     },
+    rank: async function (t) {
+      var c = await start(); if (!c) return 0;
+      var q = await c.sb.rpc('ba_rank', { t: Math.max(0, Math.round(+t || 0)) });
+      if (q.error) return 0;
+      return Math.max(0, +q.data || 0);
+    },
     tick: async function () {
       var c = await start(); if (!c) return;
       try { await c.sb.rpc('ba_bot_tick'); } catch (e) {}
@@ -144,10 +150,23 @@
       var c = await start(); if (!c) return null;
       var q;
       if (String(id).indexOf('bot:') === 0) q = await c.sb.from('bots').select('name,frame,trophies,peak,swins,wins,games,best_solo,max_round').eq('id', +String(id).slice(4)).maybeSingle();
-      else q = await c.sb.from('profiles').select('name,frame,trophies,peak,swins,wins,games,best_solo,max_round').eq('user_id', id).maybeSingle();
+      else {
+        // 1.21: Ruhm und Solo-Rekord kommen immer aus den Ranglisten-Tabellen (gibt es für jeden Spieler, auch ohne neues Profil)
+        var rs = await Promise.all([
+          c.sb.from('profiles').select('name,frame,trophies,peak,swins,wins,games,best_solo,max_round').eq('user_id', id).maybeSingle(),
+          c.sb.from('players').select('name,trophies').eq('user_id', id).maybeSingle(),
+          c.sb.from('scores').select('name,score,round').eq('user_id', id).eq('mode', 'solo').order('score', { ascending: false }).limit(1)
+        ]);
+        var pr = rs[0].data || null, pl = rs[1].data || null, sc = rs[2].data && rs[2].data[0] || null;
+        if (!pr && !pl && !sc) return null;
+        var r0 = pr || { name: (pl && pl.name) || (sc && sc.name) || 'Spieler', frame: 'basic', trophies: 0, peak: 0, swins: 0, wins: 0, games: 0, best_solo: 0, max_round: 0 };
+        if (pl) { r0.trophies = pl.trophies; r0.peak = Math.max(r0.peak || 0, pl.trophies || 0); }
+        if (sc) { r0.best_solo = Math.max(r0.best_solo || 0, sc.score || 0); r0.max_round = Math.max(r0.max_round || 0, sc.round || 0); }
+        q = { data: r0, error: null, part: !pr };
+      }
       if (q.error || !q.data) return null;
       var r = q.data;
-      return { name: clampName(r.name), fr: r.frame, tro: int(r.trophies), peak: int(r.peak), swins: int(r.swins), wins: int(r.wins), games: int(r.games), best: int(r.best_solo), round: int(r.max_round) };
+      return { part: !!q.part, name: clampName(r.name), fr: r.frame, tro: int(r.trophies), peak: int(r.peak), swins: int(r.swins), wins: int(r.wins), games: int(r.games), best: int(r.best_solo), round: int(r.max_round) };
     },
     saveProfile: async function (p) {
       var c = await start(); if (!c) return;
