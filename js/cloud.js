@@ -38,6 +38,7 @@
     return ready;
   }
 
+  function errTxt(e) { var m = String((e && (e.message || e.code)) || e || ''); if (/rate|seconds|too many/i.test(m)) return 'wait'; if (/already|registered|exists/i.test(m)) return 'taken'; if (/expired|invalid|token/i.test(m)) return 'code'; if (/not found|signups not allowed|user not/i.test(m)) return 'nouser'; if (/email/i.test(m) && /invalid|format/i.test(m)) return 'bad'; return 'err:' + m.slice(0, 80); }
   function snap(obj) { return { exists: !!obj, metadata: { fromCache: false }, data: function () { return obj; } }; }
   function clampName(n) { n = String(n || 'Spieler').trim().slice(0, 16); return n || 'Spieler'; }
   function myId(c, uid) { try { return uid === c.uid && window.__baPid ? window.__baPid() : uid; } catch (e) { return uid; } }
@@ -166,6 +167,13 @@
     friendAdd: async function (t) { var c = await start(); if (!c) return 'offline'; var q = await c.sb.rpc('ba_friend_add', { target: String(t) }); return q.error ? 'offline' : String(q.data || ''); },
     friendAnswer: async function (id, ok) { var c = await start(); if (!c) return; await c.sb.rpc('ba_friend_answer', { fid: +id, accept: !!ok }); },
     friendRemove: async function (id) { var c = await start(); if (!c) return; await c.sb.rpc('ba_friend_remove', { fid: +id }); },
+    // 1.24: Konto ohne Zwang – Spielstand mit E-Mail sichern (6-stelliger Code), auf neuem Gerät wieder anmelden
+    acc: async function () { var c = await start(); if (!c) return null; try { var r = await c.sb.auth.getUser(); var u = r && r.data && r.data.user; if (!u) return null; return { uid: u.id, email: u.email || (u.new_email ? '' : ''), pending: u.new_email || '', anon: !u.email }; } catch (e) { return null; } },
+    linkStart: async function (email) { var c = await start(); if (!c) return 'offline'; var r = await c.sb.auth.updateUser({ email: String(email).trim().toLowerCase() }); if (r.error) return errTxt(r.error); return 'ok'; },
+    linkVerify: async function (email, code) { var c = await start(); if (!c) return 'offline'; var r = await c.sb.auth.verifyOtp({ email: String(email).trim().toLowerCase(), token: String(code).trim(), type: 'email_change' }); if (r.error) return errTxt(r.error); return 'ok'; },
+    loginStart: async function (email) { var c = await start(); if (!c) return 'offline'; var r = await c.sb.auth.signInWithOtp({ email: String(email).trim().toLowerCase(), options: { shouldCreateUser: false } }); if (r.error) return errTxt(r.error); return 'ok'; },
+    loginVerify: async function (email, code) { var c = await start(); if (!c) return { err: 'offline' }; var r = await c.sb.auth.verifyOtp({ email: String(email).trim().toLowerCase(), token: String(code).trim(), type: 'email' }); if (r.error) return { err: errTxt(r.error) }; var uid = r.data && r.data.user && r.data.user.id; var q = await c.sb.from('saves').select('data').eq('user_id', uid).maybeSingle(); return { uid: uid, save: q && q.data ? q.data.data : null }; },
+    pushSave: async function (uid, obj) { var c = await start(); if (!c) return false; var q = await c.sb.from('saves').upsert({ user_id: uid, data: obj, updated_at: new Date().toISOString() }); return !q.error; },
     friendsSeen: async function () { var c = await start(); if (!c) return; try { await c.sb.rpc('ba_friends_seen'); } catch (e) {} },
     tick: async function () {
       var c = await start(); if (!c) return;
