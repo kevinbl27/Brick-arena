@@ -152,6 +152,13 @@
       if (q.error) return 0;
       return Math.max(0, +q.data || 0);
     },
+    // 1.25: eigener Solo-Platz (0 = unbekannt, z. B. wenn die Datenbank-Funktion fehlt)
+    rankSolo: async function (sc, nm) {
+      var c = await start(); if (!c) return 0;
+      var q = await c.sb.rpc('ba_rank_solo', { s: Math.max(0, Math.round(+sc || 0)), nm: String(nm || '') });
+      if (q.error) return 0;
+      return Math.max(0, +q.data || 0);
+    },
     // 1.22: Namen ändern über die Datenbank ('ok' | 'taken' | 'wait:<s>' | 'bad'); ohne Datenbank-Update immer 'ok'
     rename: async function (n) {
       var c = await start(); if (!c) return 'offline';

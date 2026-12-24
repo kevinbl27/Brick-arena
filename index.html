@@ -262,6 +262,7 @@ body:has(#over.on) #snd{display:none}
 #cgo:disabled{opacity:.5}
 #newsov,#fbov{z-index:9;justify-content:center}
 #pvov{z-index:11;justify-content:center;gap:12px}
+#lb .lbme{margin-top:8px;position:relative}#lb .lbme::before{content:'\2022\2022\2022';position:absolute;top:-11px;left:0;right:0;text-align:center;font-size:9px;letter-spacing:4px;color:rgba(255,255,255,.35)}
 #accov{z-index:12;justify-content:center;gap:12px}.accw{width:100%;max-width:340px;padding:18px 16px;text-align:center}.accw h3{margin:0 0 6px;font-size:20px}.accw p{margin:6px 0;color:var(--mut);font-size:14px;line-height:1.35}.accw input{width:100%;box-sizing:border-box;margin:10px 0 4px;padding:12px;border-radius:12px;border:2px solid rgba(255,255,255,.18);background:rgba(0,0,0,.25);color:#fff;font:inherit;font-size:17px;text-align:center}.accw input.code{letter-spacing:8px;font-size:24px;font-weight:700}.accw .btn{margin-top:10px;width:100%}.accw .lnk{background:none;border:0;color:var(--acc);font:inherit;font-size:14px;margin-top:12px;text-decoration:underline;cursor:pointer}.accw .err{color:#ff8a8a;font-size:14px;min-height:18px}.accw .cmp{display:flex;gap:8px;margin-top:10px}.accw .cmp button{flex:1;border:2px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;border-radius:14px;padding:10px 6px;font:inherit;cursor:pointer}.accw .cmp b{display:block;font-size:15px;margin-bottom:4px}.accw .cmp small{display:block;color:var(--mut);font-size:12.5px}.acccard{display:flex;align-items:center;gap:10px;justify-content:space-between}.acccard small{color:var(--mut)}.acccard .btn{padding:8px 14px;font-size:15px}
 /* 1.23: Level */
 .xpbar{position:absolute;left:16px;right:16px;bottom:4px;height:2.5px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden;pointer-events:none}
@@ -838,11 +839,11 @@ body:has(#over.on) #elb{display:none!important}
 .ds-pill.c{border-color:rgba(255,210,80,.5)}
 .ds-x{width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:20px;line-height:36px;cursor:pointer}
 .ds-scroll{flex:1;overflow:auto;padding:0 12px 24px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
-.ds-hero{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:748/520;background:#0a0c2e;box-shadow:0 10px 30px rgba(0,0,0,.45),0 0 0 2px rgba(255,210,90,.55),0 0 26px rgba(255,190,60,.25)}
+.ds-hero{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:748/260;background:#0a0c2e;box-shadow:0 10px 30px rgba(0,0,0,.45),0 0 0 2px rgba(255,210,90,.55),0 0 26px rgba(255,190,60,.25)}
 .ds-hero video,.ds-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .ds-hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,40,0) 45%,rgba(10,10,40,.92) 100%)}
 .ds-hero .ht{position:absolute;left:14px;right:14px;bottom:12px;z-index:2;text-align:left}
-.ds-hero .ht b{display:block;font-size:22px;line-height:1.05;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+.ds-hero .ht b{display:block;font-size:19px;line-height:1.05;text-shadow:0 2px 8px rgba(0,0,0,.6)}
 .ds-hero .ht small{color:#cfd8ff;font-size:13px}
 .ds-hero .tag{position:absolute;top:10px;left:10px;z-index:2;background:linear-gradient(90deg,#ff3d77,#ff8a3d);padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.5px;box-shadow:0 2px 10px rgba(255,60,100,.5)}
 .ds-tabs{display:flex;gap:6px;overflow-x:auto;padding:12px 2px 10px;scrollbar-width:none;position:sticky;top:0;z-index:3;background:linear-gradient(180deg,#191a5c 70%,rgba(25,26,92,0))}
@@ -894,6 +895,11 @@ body:has(#over.on) #elb{display:none!important}
 @keyframes dsSpark{0%,100%{opacity:0;transform:scale(.3)}50%{opacity:1;transform:scale(1)}}
 @keyframes dsKen{from{transform:scale(1.02)}to{transform:scale(1.12) translateY(-2%)}}
 @media (prefers-reduced-motion:reduce){#dshop *{animation:none!important}}
+
+/* 1.25: linke Knöpfe kleiner und cleaner */
+#snd{width:36px!important;height:36px!important;font-size:15px!important;left:12px;bottom:12px}#snd svg{width:18px;height:18px}
+#frb{width:36px!important;height:36px!important;bottom:56px!important;box-shadow:0 0 8px rgba(70,120,255,.45)!important}#frb svg{width:18px!important;height:18px!important}
+#dsb{width:36px!important;height:36px!important;bottom:100px!important;box-shadow:0 0 8px rgba(255,190,60,.5)!important}#dsb svg{width:18px;height:18px}#dsb b{font-size:8.5px;top:-6px;right:-9px}
 </style>
 </head>
 <body>
@@ -1061,6 +1067,7 @@ document.addEventListener('click',async e=>{if(e.target.closest&&e.target.closes
   if(t.dataset.frx){if(!t.dataset.ok){t.dataset.ok=1;t.textContent='Entfernen?';t.classList.add('sure');setTimeout(()=>{if(t.isConnected){delete t.dataset.ok;t.textContent='✕';t.classList.remove('sure')}},2500);return}try{await window.BA_NET.friendRemove(t.dataset.frx)}catch(x){}await frLoad();return}
   if(t.classList.contains('frr')&&!e.target.closest('button'))openProfile(t.dataset.pid,t.dataset.n,t.dataset.sc)});
 setInterval(()=>{if(!document.hidden&&$('start').classList.contains('on'))frLoad()},90000);
+const myRkC={};
 function renderBoard(){
   const list=boardList(lmode()).slice(0,10),A10=true,SOLO=lmode()!=='arena';
   // 1.22: Arena-Top-10 im Prunk-Design (Higgsfield-Kopf, Wappen f\u00fcr Platz 1\u20133)
@@ -1072,7 +1079,12 @@ function renderBoard(){
   const mvH=e=>{const v=mv[String(e.name||'').toLowerCase()];return v==null?'':v==='n'?'<i class="mv nw">NEU</i>':v>0?'<i class="mv up">\u25b2'+v+'</i>':v<0?'<i class="mv dn">\u25bc'+(-v)+'</i>':'<i class="mv eq">\u2013</i>'};
   const html=list.length?list.map((e,i)=>{const d=document.createElement('div');d.className=(e.id===pid?'me ':'')+(A10&&i<3?'t'+(i+1):'');d.dataset.pid=e.id||'';d.dataset.sc=e.score||0;d.dataset.n=e.name||'Spieler';
     d.innerHTML=(A10&&i<3?'<i class="t10i"><img src="img/rk_'+(i+1)+'.webp" alt="'+(i+1)+'"></i>':A10?'<b class="t10n">'+(i+1)+'</b>':rk(i+1))+'<span></span>'+(A10?mvH(e):'')+'<em style="font-style:normal">'+(A10?(SOLO?'':'<i class="lg10">'+emblem(e.score,16,1)+'</i>'):'')+nf(e.score)+'</em>';d.querySelector('span').textContent=e.name||'Spieler';return d.outerHTML}).join(''):(lmode()==='arena'?meisterEmpty():'<div style="color:var(--mut)">Noch keine Einträge. Sei der Erste!</div>');
-  $('lb').innerHTML=html;if(!$('lb2').dataset.fin)$('lb2').innerHTML=html;
+  // 1.25: eigener Platz unter der Top 10 (nur wenn man nicht selbst drin ist)
+  let meH='';try{const my=SOLO?Math.max(myBest(),LS.get('bb_best_solo',0)||0):tro,has=SOLO?my>0:(stats.g_arena||0)>0&&tro>0;if(online&&list.length>=10&&has&&!list.some(e=>e.id===pid)){const k=(SOLO?'s':'a')+'|'+my,c=myRkC[k];
+    meH='<div class="me lbme" data-pid="'+esc(pid)+'" data-n="'+esc(name||'Spieler').replace(/"/g,'&quot;')+'" data-sc="'+my+'"><b class="t10n">'+(c&&c.r?nf(c.r):'\u2026')+'</b><span>'+esc((name||'Spieler'))+'</span><em style="font-style:normal">'+(SOLO?'':'<i class="lg10">'+emblem(my,16,1)+'</i>')+nf(my)+'</em></div>';
+    if(!c||Date.now()-c.at>6e4){myRkC[k]={r:c&&c.r||0,at:Date.now()};(SOLO?(window.BA_NET&&window.BA_NET.rankSolo?window.BA_NET.rankSolo(my,name):Promise.resolve(0)):rkGet(tro,name,stats.g_arena||0)).then(r=>{myRkC[k]={r,at:Date.now()};if(r>10)renderBoard();else{const e=document.querySelector('#lb .lbme');if(e)e.remove()}}).catch(()=>{})}
+    if(c&&c.r&&c.r<=10)meH=''}}catch(e){meH=''}
+  $('lb').innerHTML=html+meH;if(!$('lb2').dataset.fin)$('lb2').innerHTML=html;
   const st=(online&&!writeFail?'alle Spieler':online?'deine Punkte nur auf diesem Ger\u00e4t':'nur dieses Ger\u00e4t');
   $('lbt').innerHTML=A10?'<div class="t10h"><img src="img/t10_head.webp" alt=""><b>TOP 10</b><i class="sp s1"></i><i class="sp s2"></i><i class="sp s3"></i></div><small>'+(SOLO?'Solo \u00b7 Bestenliste nach Punkten':'Arena \u00b7 Weltrangliste nach Ruhm')+' \u00b7 '+st+'</small>':'';if($('start').classList.contains('pt'))renderTrop();
 }
