@@ -17,13 +17,13 @@ create or replace function public.ba_gain(t int, place int) returns int language
     array[24,17,11,6,2,-1,-3,-5,-7,-9],
     array[18,12,7,3,0,-3,-6,-9,-11,-13],
     array[14,9,5,1,-3,-7,-10,-13,-16,-19],
-    array[11,6,2,-2,-6,-10,-13,-16,-19,-22],
-    array[9,5,1,-3,-7,-11,-14,-17,-20,-24]])[public.ba_tier(t)+1][least(10, greatest(1, place))]
+    array[8,5,3,2,1,-3,-8,-12,-16,-20],
+    array[6,4,2,1,0,-4,-9,-13,-17,-22]])[public.ba_tier(t)+1][least(10, greatest(1, place))]
 $$;
 
 create or replace function public.ba_streak(t int, s int) returns int language sql immutable as $$
   select (array[array[5,10,15],array[4,8,12],array[3,6,9],array[2,4,6],array[1,2,3],array[1,2,3]])[public.ba_tier(t)+1][least(3, greatest(1, s-1))]
 $$;
 
--- Kontrolle: Ruhm für Platz 1 / Platz 5 in Gold, Diamant, Meister, Unreal
+-- Kontrolle: Ruhm für Platz 1 in Gold, Diamant, Meister, Unreal und Platz 5 in Meister
 select public.ba_gain(600,1) gold_p1, public.ba_gain(1000,1) diamant_p1, public.ba_gain(1600,1) meister_p1, public.ba_gain(2100,1) unreal_p1, public.ba_gain(1600,5) meister_p5;
