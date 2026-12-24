@@ -113,8 +113,8 @@
           var last = 0, tick0 = tick;
           tick = async function () { last = Date.now(); return tick0(); };
           tick();
-          // 1.07: alle 10 s, solange die Rangliste zu sehen ist, sonst alle 30 s
-          var t = setInterval(function () { var live = false; try { live = window.BA_BOARD_LIVE ? window.BA_BOARD_LIVE() : true; } catch (e) {} if (document.hidden) return; if (live ? Date.now() - last >= 9500 : Date.now() - last >= 29500) tick(); }, 5000);
+          // 1.24: jede Minute, solange die Rangliste zu sehen ist, sonst alle 5 Minuten (eigener Wert kommt sofort)
+          var t = setInterval(function () { var live = false; try { live = window.BA_BOARD_LIVE ? window.BA_BOARD_LIVE() : true; } catch (e) {} if (document.hidden) return; if (live ? Date.now() - last >= 59500 : Date.now() - last >= 299500) tick(); }, 5000);
           document.addEventListener('visibilitychange', function () { if (!document.hidden) tick(); });
           window.addEventListener('ba-board-refresh', tick);
           return function () { stop = true; clearInterval(t); };
