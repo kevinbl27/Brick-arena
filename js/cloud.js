@@ -157,6 +157,16 @@
       var c = await start(); if (!c) return 0;
       try { var q = await c.sb.rpc('ba_match_report', { ids: ids, places: places }); return q.error ? 0 : (+q.data || 0); } catch (e) { return 0; }
     },
+    // 1.23: Freunde und Postfach
+    friends: async function () {
+      var c = await start(); if (!c) return null;
+      var q = await c.sb.rpc('ba_friends_get'); if (q.error) return null;
+      return Array.isArray(q.data) ? q.data : [];
+    },
+    friendAdd: async function (t) { var c = await start(); if (!c) return 'offline'; var q = await c.sb.rpc('ba_friend_add', { target: String(t) }); return q.error ? 'offline' : String(q.data || ''); },
+    friendAnswer: async function (id, ok) { var c = await start(); if (!c) return; await c.sb.rpc('ba_friend_answer', { fid: +id, accept: !!ok }); },
+    friendRemove: async function (id) { var c = await start(); if (!c) return; await c.sb.rpc('ba_friend_remove', { fid: +id }); },
+    friendsSeen: async function () { var c = await start(); if (!c) return; try { await c.sb.rpc('ba_friends_seen'); } catch (e) {} },
     tick: async function () {
       var c = await start(); if (!c) return;
       try { await c.sb.rpc('ba_bot_tick'); } catch (e) {}
@@ -164,11 +174,11 @@
     profile: async function (id) {
       var c = await start(); if (!c) return null;
       var q;
-      if (String(id).indexOf('bot:') === 0) { q = await c.sb.from('bots').select('name,frame,trophies,peak,swins,wins,games,best_solo,max_round,last_active').eq('id', +String(id).slice(4)).maybeSingle(); if (q.error) q = await c.sb.from('bots').select('name,frame,trophies,peak,swins,wins,games,best_solo,max_round').eq('id', +String(id).slice(4)).maybeSingle(); }
+      if (String(id).indexOf('bot:') === 0) { q = await c.sb.from('bots').select('name,frame,trophies,peak,swins,wins,games,best_solo,max_round,last_active,last5').eq('id', +String(id).slice(4)).maybeSingle(); if (q.error) q = await c.sb.from('bots').select('name,frame,trophies,peak,swins,wins,games,best_solo,max_round,last_active').eq('id', +String(id).slice(4)).maybeSingle(); if (q.data) { q.data.bot = 1; } if (q.error) q = await c.sb.from('bots').select('name,frame,trophies,peak,swins,wins,games,best_solo,max_round').eq('id', +String(id).slice(4)).maybeSingle(); }
       else {
         // 1.21: Ruhm und Solo-Rekord kommen immer aus den Ranglisten-Tabellen (gibt es für jeden Spieler, auch ohne neues Profil)
         var rs = await Promise.all([
-          c.sb.from('profiles').select('name,frame,trophies,peak,swins,wins,games,best_solo,max_round,updated_at').eq('user_id', id).maybeSingle(),
+          c.sb.from('profiles').select('name,frame,trophies,peak,swins,wins,games,best_solo,max_round,updated_at,xp,last5').eq('user_id', id).maybeSingle().then(function (r) { return r.error ? c.sb.from('profiles').select('name,frame,trophies,peak,swins,wins,games,best_solo,max_round,updated_at').eq('user_id', id).maybeSingle() : r; }),
           c.sb.from('players').select('name,trophies').eq('user_id', id).maybeSingle(),
           c.sb.from('scores').select('name,score,round').eq('user_id', id).eq('mode', 'solo').order('score', { ascending: false }).limit(1)
         ]);
@@ -182,11 +192,14 @@
       }
       if (q.error || !q.data) return null;
       var r = q.data;
-      return { part: !!q.part, la: r.last_active || r.updated_at || null, name: clampName(r.name), fr: r.frame, tro: int(r.trophies), peak: int(r.peak), swins: int(r.swins), wins: int(r.wins), games: int(r.games), best: int(r.best_solo), round: int(r.max_round) };
+      return { part: !!q.part, la: r.last_active || r.updated_at || null, l5: Array.isArray(r.last5) ? r.last5 : null, xp: r.bot ? (int(r.games) * 30 + int(r.wins) * 40) : (r.xp != null ? int(r.xp) : null), name: clampName(r.name), fr: r.frame, tro: int(r.trophies), peak: int(r.peak), swins: int(r.swins), wins: int(r.wins), games: int(r.games), best: int(r.best_solo), round: int(r.max_round) };
     },
     saveProfile: async function (p) {
       var c = await start(); if (!c) return;
-      var q = await c.sb.from('profiles').upsert({ user_id: c.uid, name: clampName(p.name), frame: String(p.fr || 'basic').slice(0, 12), trophies: int(p.tro), peak: int(p.peak), swins: int(p.swins), wins: int(p.wins), games: int(p.games), best_solo: int(p.best), max_round: int(p.round), updated_at: new Date().toISOString() });
+      var row = { user_id: c.uid, name: clampName(p.name), frame: String(p.fr || 'basic').slice(0, 12), trophies: int(p.tro), peak: int(p.peak), swins: int(p.swins), wins: int(p.wins), games: int(p.games), best_solo: int(p.best), max_round: int(p.round), updated_at: new Date().toISOString() };
+      var row2 = Object.assign({ xp: int(p.xp), last5: Array.isArray(p.l5) ? p.l5.slice(0, 5) : [] }, row);
+      var q = await c.sb.from('profiles').upsert(row2);
+      if (q.error) q = await c.sb.from('profiles').upsert(row);
       if (q.error) throw q.error;
     },
     ghosts: async function (lo, hi) {

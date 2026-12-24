@@ -261,7 +261,63 @@ body:has(#over.on) #snd{display:none}
 #fbk{margin-top:10px}#newsb ul{margin:0;padding-left:20px;text-align:left}#newsb li{margin:6px 0}
 #cgo:disabled{opacity:.5}
 #newsov,#fbov{z-index:9;justify-content:center}
-#pvov{z-index:10;justify-content:center;gap:12px}
+#pvov{z-index:11;justify-content:center;gap:12px}
+/* 1.23: Level */
+.xpbar{position:absolute;left:16px;right:16px;bottom:4px;height:2.5px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden;pointer-events:none}
+.xpbar i{display:block;height:100%;background:linear-gradient(90deg,#ffb52e,#ffe48a);box-shadow:0 0 5px rgba(255,210,63,.8);transition:width .6s}
+#prof{position:relative}#pxl{display:inline-block;vertical-align:2px;margin-left:6px}
+.lvc{display:inline-flex;align-items:center;gap:2px;padding:0 6px 0 2px;height:16px;border-radius:8px;font-size:10.5px;font-weight:900;color:#ffe9a8;background:rgba(0,0,0,.28);border:1px solid rgba(255,210,63,.45);line-height:1}
+.lvc img{width:15px;height:15px;margin:-2px 0}
+.pf-lv{display:flex;align-items:center;gap:5px;margin:4px 0 2px;font-size:11.5px;max-width:230px}
+.pf-lv img{width:18px;height:18px;flex:none}.pf-lv b{flex:none;font-size:12px;color:#ffe9a8}
+.pf-lv .lvb{flex:1;height:4px;border-radius:3px;background:rgba(255,255,255,.14);overflow:hidden;min-width:40px}
+.pf-lv .lvb i{display:block;height:100%;background:linear-gradient(90deg,#ffb52e,#ffe48a)}
+.pf-lv small{flex:none;font-size:10px;color:var(--mut)}
+.pvh .pf-lv{margin:2px auto 0;width:86%}
+.pf-id .pf-lv{max-width:100%}.pf-id .pf-lv small{display:none}.pf-id .pf-lv .lvb{min-width:30px}
+/* 1.23: letzte 5 Matches */
+.pv5{margin-top:12px;text-align:left}.pv5h{font-size:11px;color:var(--mut);margin:0 2px 5px;font-weight:700;letter-spacing:.3px}
+.pv5r{display:flex;align-items:center;gap:7px;padding:3px 8px;border-radius:9px;background:rgba(255,255,255,.05);margin-bottom:3px;font-size:12.5px}
+.pv5r img{width:18px;height:18px}.pv5r>b{width:18px;text-align:center;color:#9fb0e8;font-size:12px}
+.pv5r span{flex:1;font-weight:700}.pv5r em{font-style:normal;font-weight:900;min-width:30px;text-align:right}.pv5r em.pos{color:#6df2a0}.pv5r em.neg{color:#ff8a8a}
+.pv5r small{color:var(--mut);font-size:10px;min-width:64px;text-align:right}
+.pv5r.t1{background:rgba(255,210,63,.14)}.pv5r.lo{opacity:.8}
+/* 1.23: Freunde + Postfach */
+#frb{position:absolute;left:12px;bottom:64px;width:44px;height:44px;border-radius:50%;display:none;place-items:center;color:#ffe08a;cursor:pointer;z-index:3;background:radial-gradient(circle at 30% 25%,rgba(130,180,255,.5),rgba(20,40,150,.6));border:2px solid rgba(130,175,255,.75);box-shadow:0 0 14px rgba(70,120,255,.6)}
+body:has(#start.on) #frb{display:grid}body:has(#over.on) #frb,body:has(#frov.on) #frb,body:has(#start.pq) #frb,body:has(#start.pt) #frb{display:none}
+#frb svg{width:21px;height:21px}
+#frb b{position:absolute;top:-3px;right:-3px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:#ff4d6d;color:#fff;font-size:10.5px;display:none;place-items:center;border:2px solid #142070;box-sizing:border-box}
+#frb.hasn b{display:grid}
+#frov{z-index:10;justify-content:center;gap:12px}
+.frw{width:100%;max-width:360px;max-height:70vh;display:flex;flex-direction:column;border-radius:18px;background:linear-gradient(180deg,rgba(26,36,110,.96),rgba(12,16,58,.97));border:1px solid rgba(160,190,255,.4);box-shadow:0 12px 32px rgba(0,0,0,.45);overflow:hidden}
+.frt{display:flex;padding:6px;gap:6px;border-bottom:1px solid rgba(255,255,255,.08)}
+.frt button{flex:1;position:relative;padding:8px;border:0;border-radius:11px;background:transparent;color:#b9c6f5;font:inherit;font-weight:800;cursor:pointer}
+.frt button.on{background:rgba(255,210,63,.16);color:#ffe08a;box-shadow:inset 0 0 0 1px rgba(255,210,63,.45)}
+.frt i{position:absolute;top:3px;right:10px;font-style:normal;font-size:10px;min-width:16px;height:16px;border-radius:8px;background:#ff4d6d;color:#fff;display:grid;place-items:center}.frt i:empty{display:none}
+#frbody{overflow:auto;padding:8px 8px 10px}
+.frh{font-size:11px;color:var(--mut);font-weight:800;margin:8px 4px 4px;letter-spacing:.3px}
+.frr{display:flex;align-items:center;gap:9px;padding:6px 8px;border-radius:12px;background:rgba(255,255,255,.05);margin-bottom:5px;cursor:pointer}
+.frr .av{flex:none}.frn{flex:1;min-width:0}.frn b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.frn small{display:flex;align-items:center;gap:4px;font-size:10.5px;color:var(--mut);white-space:nowrap;overflow:hidden}
+.fra{display:flex;gap:5px}.fra button,.frdel{border:0;border-radius:9px;width:32px;height:30px;font-weight:900;cursor:pointer;font:inherit}
+.frok{background:#2fbf71;color:#fff}.frno{background:rgba(255,255,255,.12);color:#fff}
+.frdel{background:transparent;color:rgba(255,255,255,.35);width:auto;padding:0 6px;font-size:12px}.frdel.sure{color:#ff8a8a}
+.frmsg{font-size:11px;color:#ffe08a;font-weight:700;white-space:nowrap}
+.frm{text-align:center;color:var(--mut);padding:24px 10px;font-size:13px;line-height:1.5}
+.pvfr{margin-top:12px;width:100%;text-align:center;font-size:13px;color:var(--mut)}.pvfr.ok{color:#6df2a0;font-weight:800}
+button.pvfr{color:#1a1240;padding:10px}
+
+/* 1.23: Liga Unreal \u2013 animiertes Wappen und Rahmen */
+.emb.emu{position:relative;animation:uflo 3.2s ease-in-out infinite}
+.emb.emu img{animation:uglo 4s ease-in-out infinite}
+.emb.emu::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.85) 50%,transparent 65%) -150% 0/250% 100% no-repeat;-webkit-mask:url(img/lg_unreal.webp) center/contain no-repeat;mask:url(img/lg_unreal.webp) center/contain no-repeat;animation:ushi 3.4s ease-in-out infinite}
+@keyframes uflo{50%{transform:translateY(-6%)}}
+@keyframes uglo{0%,100%{filter:drop-shadow(0 0 4px rgba(120,220,255,.75)) hue-rotate(0deg) brightness(1)}50%{filter:drop-shadow(0 0 10px rgba(255,120,240,.9)) hue-rotate(-28deg) brightness(1.18)}}
+@keyframes ushi{0%,45%{background-position:-150% 0}100%{background-position:250% 0}}
+.av.f-unreal .avf{animation:frU 5s linear infinite}
+@keyframes frU{0%{filter:drop-shadow(0 0 calc(var(--s)*.06) rgba(120,220,255,.9)) hue-rotate(0deg) brightness(1)}50%{filter:drop-shadow(0 0 calc(var(--s)*.11) rgba(255,110,240,.95)) hue-rotate(-35deg) brightness(1.2)}100%{filter:drop-shadow(0 0 calc(var(--s)*.06) rgba(120,220,255,.9)) hue-rotate(0deg) brightness(1)}}
+.av.f-unreal::after{content:'';position:absolute;inset:-4%;pointer-events:none;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 80%,rgba(255,255,255,.55) 86%,transparent 92%);-webkit-mask:radial-gradient(circle,transparent 58%,#000 60%,#000 72%,transparent 74%);mask:radial-gradient(circle,transparent 58%,#000 60%,#000 72%,transparent 74%);animation:frUs 3s linear infinite}
+@keyframes frUs{to{transform:rotate(360deg)}}
 /* 1.22.2: echte M\u00fcnzen (Higgsfield-M\u00fcnze) statt goldener Kugel */
 .coin{background:url(img/it_muenze.webp) center/contain no-repeat!important;border-radius:0!important;box-shadow:none!important;filter:drop-shadow(0 1px 2px rgba(0,0,0,.45))}
 /* 1.22.2: \u201e\u270e Name\u201c klein unten rechts in die Ecke der Profilkarte */
@@ -780,8 +836,9 @@ body:has(#over.on) #elb{display:none!important}
 <div id="arena"><div id="ab"><span id="at"></span><span id="ac"></span><span id="ar"></span></div></div>
 <div id="wrap">
   <canvas id="c"></canvas><canvas id="cf"></canvas>
-  <button id="ff" aria-label="Schneller"></button><div id="ap" class="card"></div><div id="toast"></div><div id="elb"></div><button id="snd" aria-label="Einstellungen"></button><button id="shopb" style="display:none"></button><div class="ov" id="gmenu"><h2 id="gmh">Menü</h2><button class="btn" id="gm-x">Weiter spielen</button><button class="btn" id="gm-snd"></button><div id="gm-vol"><small id="sndst"></small><label><span>Musik</span><input type="range" id="vm" min="0" max="1" step="0.05"></label><label><span>Effekte</span><input type="range" id="vs" min="0" max="1" step="0.05"></label></div><button class="btn" id="gm-vib"></button><button class="btn" id="gm-tut">Anleitung</button><button class="btn" id="gm-new">Was ist neu?</button><button class="btn" id="gm-fb">Feedback</button><button class="btn" id="gm-bk">Spielstand sichern</button><button class="btn" id="gm-re">Neu starten</button><button class="btn" id="gm-lv">Spiel verlassen</button></div><button id="tskip">Anleitung überspringen</button><div class="ov" id="contov"><h2>Fast geschafft!</h2><div class="pf-card big" style="text-align:center"><div id="ctxt" style="color:var(--mut)"></div></div><button class="btn" id="cgo"></button><small id="cmiss" style="color:var(--mut)"></small><button class="btn sec" id="cno">Aufgeben</button></div>
+  <button id="ff" aria-label="Schneller"></button><div id="ap" class="card"></div><div id="toast"></div><div id="elb"></div><button id="snd" aria-label="Einstellungen"></button><button id="frb" aria-label="Freunde und Postfach"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c.6-3.4 3-5 6-5s5.4 1.6 6 5"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 14.2c2.6-.3 4.8 1.1 5.5 4.3"/></svg><b></b></button><button id="shopb" style="display:none"></button><div class="ov" id="gmenu"><h2 id="gmh">Menü</h2><button class="btn" id="gm-x">Weiter spielen</button><button class="btn" id="gm-snd"></button><div id="gm-vol"><small id="sndst"></small><label><span>Musik</span><input type="range" id="vm" min="0" max="1" step="0.05"></label><label><span>Effekte</span><input type="range" id="vs" min="0" max="1" step="0.05"></label></div><button class="btn" id="gm-vib"></button><button class="btn" id="gm-tut">Anleitung</button><button class="btn" id="gm-new">Was ist neu?</button><button class="btn" id="gm-fb">Feedback</button><button class="btn" id="gm-bk">Spielstand sichern</button><button class="btn" id="gm-re">Neu starten</button><button class="btn" id="gm-lv">Spiel verlassen</button></div><button id="tskip">Anleitung überspringen</button><div class="ov" id="contov"><h2>Fast geschafft!</h2><div class="pf-card big" style="text-align:center"><div id="ctxt" style="color:var(--mut)"></div></div><button class="btn" id="cgo"></button><small id="cmiss" style="color:var(--mut)"></small><button class="btn sec" id="cno">Aufgeben</button></div>
 <div class="ov" id="newsov"><h2 id="newsh">Was ist neu?</h2><div class="pf-card big" style="width:100%;max-width:360px"><div id="newsb"></div></div><button class="btn" id="newsx">Weiter</button></div>
+<div class="ov" id="frov"><div class="frw"><div class="frt"><button data-ft="f" class="on">Freunde</button><button data-ft="p">Postfach<i id="frpd"></i></button></div><div id="frbody"></div></div><button class="btn sec" id="frx">Schließen</button></div>
 <div class="ov" id="pvov"><div class="pf-card big pvc" id="pvb"></div><button class="btn sec" id="pvx">Schließen</button></div>
 <div class="ov" id="fbov"><h2>Feedback</h2><div class="pf-card big fbc" style="width:100%;max-width:360px"><small style="color:var(--mut)">Fehler gefunden oder eine Idee? Schreib es hier rein. Version und Handy-Typ werden automatisch mitgeschickt.</small><div class="tabs" id="fbk"><button class="seg on" data-k="fehler">Fehler</button><button class="seg" data-k="idee">Idee</button><button class="seg" data-k="sonstiges">Sonstiges</button></div><textarea id="fbt" maxlength="2000" rows="5" placeholder="Was ist passiert? Was hast du gemacht?"></textarea><small id="fbm" style="min-height:18px"></small></div><button class="btn" id="fbs">Senden</button><button class="btn sec" id="fbx">Schließen</button></div>
 <div class="ov" id="daily"><div class="dl-h" id="dlh">Täglicher Bonus</div><div class="dl-s" id="dls"></div><div class="dg" id="dg"></div><button class="btn" id="dlb">Abholen</button><div class="dl-n">Komm jeden Tag wieder! Verpasst du einen Tag, beginnt der Bonus wieder bei Tag 1.</div></div><div class="ov" id="welc"><div class="wl-ic" id="wlic"></div><h2>Willkommen bei Brick Arena!</h2><div class="ssub" style="font-size:16px">Wir zeigen dir in einer kurzen Runde, wie das Spiel funktioniert. Das dauert nur eine Minute.</div><button class="btn" id="wlgo">Los geht’s</button><button class="btn sec" id="wlx">Überspringen</button></div><div class="ov" id="mm"><div class="mm-h">Suche Gegner<span class="dots"><i>.</i><i>.</i><i>.</i></span></div><div class="mm-r"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="t"/><circle cx="60" cy="60" r="52" class="a"/></svg><b id="mmn">1/10</b><small>Spieler</small></div><div id="mmav"></div><small id="mmt"></small><button class="btn sec" id="mmx">Abbrechen</button></div><div class="ov" id="lobby"><div id="lbdeco" aria-hidden="true"><i class="bm b1"></i><i class="bm b2"></i></div><div class="lb-h">Arena-Lobby</div><div id="lbmut"></div><div id="lbl"></div><div id="lbr"></div><div id="lbc"></div><button class="btn" id="lbgo">Bereit<i id="lbtm"></i></button></div><div class="ov" id="lvup"><div class="rays"></div><div id="lvb"></div><button class="btn" id="lvx">Weiter</button></div><div class="ov" id="shareov"><img id="shimg" alt="Ergebnis-Karte"><div id="shbtns" style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"></div><small style="color:var(--mut)">Tipp: Bild lange drücken, um es zu speichern</small><button class="btn sec" id="shx">Schließen</button></div><div class="ov" id="tut"><div id="tutb" style="width:100%;max-width:360px"></div><button class="btn" id="tutx">Verstanden</button></div><div class="ov" id="seasonov"><div id="sbody" style="width:100%;max-width:340px"></div><button class="btn" id="sx2">Weiter</button></div><div class="ov" id="bkov"><h2 id="bkh">Spielstand</h2><div class="pf-card big bk"><div class="pf-h">Sichern</div><small>Kopiere diesen Code und bewahre ihn gut auf, zum Beispiel in einer Notiz oder als Nachricht an dich selbst. Damit holst du deinen Spielstand auf jedem Gerät zurück.</small><textarea id="bkout" readonly autocapitalize="off" autocorrect="off" spellcheck="false"></textarea><div class="bkb"><button class="btn" id="bkcp">Code kopieren</button><button class="btn sec" id="bkdl">Als Datei speichern</button></div></div><div class="pf-card big bk"><div class="pf-h">Laden</div><small>Füge hier deinen gesicherten Code ein oder wähle die gespeicherte Datei. Dein Spielstand auf diesem Gerät wird dabei ersetzt.</small><textarea id="bkin" placeholder="BA2:… Code hier einfügen" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false"></textarea><div class="bkb"><button class="btn" id="bkld">Spielstand laden</button><label class="btn sec" for="bkfile">Datei wählen</label><input type="file" id="bkfile" accept=".txt,text/plain" hidden></div><div id="bkmsg" style="font-size:14px"></div></div><button class="btn sec" id="bkx">Schließen</button></div><div class="ov" id="profov"><div id="pbody" style="width:100%;max-width:340px"></div><button class="btn" id="px">Schließen</button></div><div class="ov" id="rulov"><h2>Regeln</h2><div id="rulbody" style="width:100%;max-width:360px;display:flex;flex-direction:column;gap:12px"></div><button class="btn" id="rulx">Schließen</button></div><div class="ov" id="sshop"><h2>Start-Shop</h2><div id="ssc"></div><div class="ssub">Starte mit Extras in dein Solo-Spiel. Runden-Einstiege gehen bis zu deiner eigenen besten Runde.</div><div id="ssi"></div><small id="ssn" class="ssub"></small><button class="btn" id="ssgo">Starten</button><button class="btn sec" id="ssx">Zurück</button></div><div class="ov" id="shop"><h2 id="shh">Shop</h2><div id="sc"></div><div class="ssub">Kaufe Hilfen für dein aktuelles Solo-Spiel. Die Münzen verdienst du mit Münz-Steinen, Glückssteinen und Belohnungen.</div><div id="si"></div><button class="btn" id="sx">Schließen</button></div>
@@ -804,8 +861,8 @@ body:has(#over.on) #elb{display:none!important}
   </div>
 </div>
 </div>
-<script>window.BA_VERSION="1.22.2";</script>
-<script src="js/cloud.js?v=1.22.2"></script>
+<script>window.BA_VERSION="1.23";</script>
+<script src="js/cloud.js?v=1.23"></script>
 <script>
 (()=>{
 const COLS=8,ROWS=11,C=document.getElementById('c');let X=C.getContext('2d');
@@ -820,7 +877,8 @@ const FRAMES=[
  {id:'drache',n:'Drache',img:'fr_drache',h:[.498,.547,.292],d:'100 Arena-Siege',u:'Siege',p:()=>[stats.win||0,100]},
  {id:'krone',n:'K\u00f6nigskrone',img:'fr_krone',h:[.5,.562,.256],d:'Liga Diamant erreichen',u:'Ruhm',p:()=>[peakR(),900]},
  {id:'kosmos',n:'Kosmos',img:'fr_kosmos',h:[.498,.516,.347],d:'Solo-Runde 120',u:'Runde',p:()=>[stats.max_round||0,120],rare:1},
- {id:'champ',n:'Brick-Champion',img:'fr_champ',h:[.498,.559,.300],d:'Liga Meister erreichen',u:'Ruhm',p:()=>[peakR(),1500],rare:1}];
+ {id:'champ',n:'Brick-Champion',img:'fr_champ',h:[.498,.559,.300],d:'Liga Meister erreichen',u:'Ruhm',p:()=>[peakR(),1500],rare:1},
+ {id:'unreal',n:'Unreal',img:'fr_unreal',h:[.5,.5,.322],d:'Liga Unreal erreichen (2000 Ruhm)',u:'Ruhm',p:()=>[peakR(),2000],rare:1}];
 FRAMES.forEach(f=>{if(!f.ok)f.ok=()=>{const v=f.p();return v[0]>=v[1]}});
 function frameOf(id){return FRAMES.find(f=>f.id===id)||FRAMES[0]}
 function myFrame(){const f=frameOf(stats.frame);return f.ok()?f.id:'basic'}
@@ -831,7 +889,7 @@ function avatar(n,fid,sz,o){o=o||{};const f=frameOf(fid),ini=esc((Array.from(Str
   const rr=f.h[2]*1.05;return '<span class="av f-'+f.id+(o.cls?' '+o.cls:'')+'" style="'+st+'"><span class="avi" style="left:'+((f.h[0]-rr)*100).toFixed(1)+'%;top:'+((f.h[1]-rr)*100).toFixed(1)+'%;width:'+(rr*200).toFixed(1)+'%;height:'+(rr*200).toFixed(1)+'%"><b>'+ini+'</b></span><img class="avf" src="img/'+f.img+'.webp" alt="" draggable="false">'+em+'</span>'}
 // Bots tragen Rahmen passend zu ihrer Liga (die meisten Basic, wenige seltene)
 // 1.18.2: Rahmen sind selten \u2013 fast alle Bots tragen Basic, seltene Rahmen erst ab Diamant/Meister
-const BFW=[[.94,.04,.02,0,0,0,0],[.87,.07,.05,.01,0,0,0],[.75,.11,.09,.035,.01,.005,0],[.58,.15,.13,.08,.03,.025,.005],[.42,.15,.14,.12,.07,.06,.04]];
+const BFW=[[.94,.04,.02,0,0,0,0],[.87,.07,.05,.01,0,0,0],[.75,.11,.09,.035,.01,.005,0],[.58,.15,.13,.08,.03,.025,.005],[.42,.15,.14,.12,.07,.06,.04,0],[.25,0,.13,.14,.12,.12,.12,.12]];
 function botFrame(t){const w=BFW[tierNo(t)];let r=Math.random(),k=0;for(;k<w.length-1;k++){if(r<w[k])break;r-=w[k]}return FRAMES[k].id}
 function fit(){dpr=Math.min(devicePixelRatio||1,2.5);const r=C.getBoundingClientRect();W=r.width;H=r.height;C.width=W*dpr;C.height=H*dpr;CF.width=C.width;CF.height=C.height;
   S=Math.min(W/COLS,H/(ROWS+1.6));ox=(W-S*COLS)/2;oy=(H-S*(ROWS+1.6))/2;}
@@ -853,6 +911,14 @@ function boardList(m){const src=boards[m].map(x=>Object.assign({},x)),my=LS.get(
   return m==='arena'?out.slice(0,10):out}
 function nf(n){return Math.floor(n).toLocaleString('de-DE')}
 let writeFail=false;
+// 1.23: Level 1\u2013100 mit XP (bewusst schwer: Vielspieler brauchen Monate bis 100)
+const LVMAX=100;function lvNeed(L){return Math.round(40+2.2*Math.pow(L,1.5))}
+function lvOf(x){x=Math.max(0,Math.floor(x||0));let L=1;while(L<LVMAX&&x>=lvNeed(L)){x-=lvNeed(L);L++}return {lv:L,cur:L>=LVMAX?lvNeed(LVMAX-1):x,need:lvNeed(Math.min(L,LVMAX-1)),max:L>=LVMAX}}
+function xpInit(){if(stats.xp==null){stats.xp=(stats.g_arena||0)*30+(stats.win||0)*40+(stats.g_solo||0)*40;stSave()}}
+function xpAdd(n){n=Math.max(0,Math.round(n||0));if(!n)return;xpInit();const a=lvOf(stats.xp).lv;stats.xp+=n;stSave();const b=lvOf(stats.xp).lv;if(b>a)setTimeout(()=>{try{toast('<img src="img/ic_level.webp" alt="" style="width:20px;height:20px;vertical-align:-5px"> Level '+b+' erreicht!');sp('levelup',.7)}catch(e){}},2600);try{renderProf()}catch(e){}}
+function botXp(d){return (d.games||0)*30+(d.wins||0)*40}
+function lvChip(x){const o=lvOf(x);return '<span class="lvc"><img src="img/ic_level.webp" alt="">'+o.lv+'</span>'}
+function lvRow(x){const o=lvOf(x);return '<div class="pf-lv"><img src="img/ic_level.webp" alt=""><b>Level '+o.lv+'</b><span class="lvb"><i style="width:'+(o.max?100:Math.round(100*o.cur/o.need))+'%"></i></span><small>'+(o.max?'Max':nf(o.cur)+' / '+nf(o.need)+' XP')+'</small></div>'}
 // 1.21: lange Namen passen rein \u2013 Schrift wird kleiner statt abgeschnitten
 function fitText(el,max,min){if(!el)return;el.style.fontSize=max+'px';let f=max;for(let i=0;i<14&&f>min&&el.scrollWidth>el.clientWidth+1;i++){f=Math.max(min,f*.92);el.style.fontSize=f+'px'}}
 // 1.21: Rang-Abzeichen (Weltrangliste aus echten Spielern und Bots) und Prestige-Icon ab 2000 Ruhm
@@ -860,27 +926,60 @@ const RKT=[[1,'Platz 1','rk_1','#ffd23f'],[2,'Platz 2','rk_2','#dfe8ff'],[3,'Pla
 function rkTier(r){if(!r||r<1)return null;return RKT.find(t=>r<=t[0])||null}
 function rkHTML(rank,peak){let h='';const t=rkTier(rank);
   if(t){const top=t[0]>3;h+='<span class="rkb'+(top?' top':' p'+t[0])+'" style="--rc:'+t[3]+'"><span class="rki"><img src="img/'+t[2]+'.webp" alt="" onerror="this.remove()">'+(top?'<em>'+t[0]+'</em>':'')+'</span><b>'+t[1]+'</b></span>'}
-  if((peak||0)>=2000)h+='<span class="rkb pr" style="--rc:#ffb347"><span class="rki"><img src="img/rk_2000.webp" alt="" onerror="this.remove()"></span><b>2000 Ruhm</b></span>';
+  if((peak||0)>=2000)h+='<span class="rkb pr" style="--rc:#c49bff"><span class="rki"><img src="img/lg_unreal.webp" alt="" onerror="this.remove()"></span><b>Unreal</b></span>';
   return h?'<div class="rkw">'+h+'</div>':''}
 // 1.22: Rang nur f\u00fcr Arena-Spieler und genau wie die Top-10-Liste gez\u00e4hlt (jeder Name einmal)
 const rkCache={};async function rkGet(t,nm,ga){t=Math.max(0,Math.round(t||0));if(t<=0||!ga)return 0;const k=t+'|'+String(nm||'').toLowerCase(),c=rkCache[k];if(c&&Date.now()-c.at<60000)return c.r;let r=0;try{if(window.BA_NET&&window.BA_NET.rank)r=await window.BA_NET.rank(t,nm)}catch(e){}rkCache[k]={r,at:Date.now()};return r}
 // 1.20: Profile anderer Spieler – Namen in Solo-Bestenliste und Arena-Top-5 antippen
 function myBest(){const v=(LS.get('bb_my_solo',{})||{})[pid];return Math.max(v&&v.score||0,(boards.solo.find(e=>e.id===pid)||{}).score||0)}
-function myProfData(){return {name:(($('nm').value||'').trim()||'Spieler'),fr:myFrame(),tro,peak:peakR(),swins:sWins(),wins:stats.win||0,games:stats.g_arena||0,best:myBest(),round:stats.max_round||0}}
+function myProfData(){return {xp:(xpInit(),stats.xp),l5:(trlog||[]).slice(0,5).map(e=>({t:e.t,p:e.place,g:e.gain})),name:(($('nm').value||'').trim()||'Spieler'),fr:myFrame(),tro,peak:peakR(),swins:sWins(),wins:stats.win||0,games:stats.g_arena||0,best:myBest(),round:stats.max_round||0}}
 let profT=0;function profSync(){clearTimeout(profT);profT=setTimeout(()=>{try{if(window.BA_NET&&window.BA_NET.saveProfile)window.BA_NET.saveProfile(myProfData()).catch(()=>{})}catch(e){}},2500)}
 function profHTML(d,pending){const L=league(d.tro||0),st=(v,l)=>'<div><b>'+v+'</b><small>'+l+'</small></div>';
-  return '<div class="pvh" style="--c:'+L.c+'">'+avatar(d.name,d.fr||'basic',92)+'<div class="pvrk" data-t="'+(d.tro||0)+'" data-pk="'+(d.peak||0)+'" data-n="'+esc(d.name||'').replace(/"/g,'&quot;')+'" data-ga="'+((d.games||d.part)?1:0)+'">'+rkHTML(d.rank||0,d.peak||0)+'</div><div class="pvn">'+esc(d.name||'Spieler')+'</div><div class="pvl">'+emblem(d.tro||0,26,1)+'<span>'+L.name+' \u00b7 '+nf(d.tro||0)+' Ruhm</span></div>'+(d.la?'<div class="pvf">'+laTxt(d.la)+'</div>':'')+'</div>'
-  +(pending?'<div class="pvm">'+pending+'</div>':(d.part?'<div class="pvm" style="margin:10px 0 -4px">Noch nicht alle Werte \u2013 kommen, sobald der Spieler die neue Version spielt.</div>':'')+'<div class="pvs">'+st(nf(d.peak||0),'H\u00f6chster Ruhm')+st(kfmt(d.swins||0),'Siege \u00b7 Saison')+st(kfmt(d.wins||0),'Siege gesamt')+st(kfmt(d.games||0),'Arena-Spiele')+st(nf(d.best||0),'Solo-Rekord')+st(d.round||0,'Beste Runde')+'</div>')}
+  return '<div class="pvh" style="--c:'+L.c+'">'+avatar(d.name,d.fr||'basic',92)+'<div class="pvrk" data-t="'+(d.tro||0)+'" data-pk="'+(d.peak||0)+'" data-n="'+esc(d.name||'').replace(/"/g,'&quot;')+'" data-ga="'+((d.games||d.part)?1:0)+'">'+rkHTML(d.rank||0,d.peak||0)+'</div><div class="pvn">'+esc(d.name||'Spieler')+'</div><div class="pvl">'+emblem(d.tro||0,26,1)+'<span>'+L.name+' \u00b7 '+nf(d.tro||0)+' Ruhm</span></div>'+(d.xp!=null?lvRow(d.xp):'')+(d.la?'<div class="pvf">'+laTxt(d.la)+'</div>':'')+'</div>'
+  +(pending?'<div class="pvm">'+pending+'</div>':(d.part?'<div class="pvm" style="margin:10px 0 -4px">Noch nicht alle Werte \u2013 kommen, sobald der Spieler die neue Version spielt.</div>':'')+'<div class="pvs">'+st(nf(d.peak||0),'H\u00f6chster Ruhm')+st(kfmt(d.swins||0),'Siege \u00b7 Saison')+st(kfmt(d.wins||0),'Siege gesamt')+st(kfmt(d.games||0),'Arena-Spiele')+st(nf(d.best||0),'Solo-Rekord')+st(d.round||0,'Beste Runde')+'</div>'+l5HTML(d.l5)+frBtnHTML(d))}
+function l5HTML(l){if(!Array.isArray(l)||!l.length)return '';const ago=t=>{const m=Math.max(0,Math.round((Date.now()-t)/6e4));return m<60?'vor '+m+' Min.':m<1440?'vor '+Math.round(m/60)+' Std.':'vor '+Math.round(m/1440)+' Tg.'};
+  return '<div class="pv5"><div class="pv5h">Letzte Arena-Matches</div>'+l.slice(0,5).map(e=>{const p=e.p||e.place,g=e.g!=null?e.g:e.gain;return '<div class="pv5r'+(p<=3?' t'+p:p>=8?' lo':'')+'">'+(p<=3?'<img src="img/rk_'+p+'.webp" alt="">':'<b>'+p+'</b>')+'<span>Platz '+p+'</span><em class="'+(g>0?'pos':g<0?'neg':'')+'">'+(g>0?'+':'')+g+'</em><small>'+(e.t?ago(e.t):'')+'</small></div>'}).join('')+'</div>'}
 function laTxt(v){const m=Math.max(0,Math.round((Date.now()-new Date(v).getTime())/6e4));if(!isFinite(m))return '';return m<3?'gerade aktiv':m<60?'aktiv vor '+m+' Min.':m<1440?'aktiv vor '+Math.round(m/60)+' Std.':'aktiv vor '+Math.round(m/1440)+' Tg.'}
 function pvFit(){fitText(document.querySelector('#pvb .pvn'),22,12);const e=document.querySelector('#pvb .pvrk');if(e&&!e.dataset.done){e.dataset.done=1;const t=+e.dataset.t,pk=+e.dataset.pk;rkGet(t,e.dataset.n,+e.dataset.ga).then(r=>{if(e.isConnected)e.innerHTML=rkHTML(r,pk)})}}
 async function openProfile(id,nm,sc){const o=$('pvov'),b=$('pvb');if(!o||!b)return;o.classList.add('on');setTimeout(pvFit,0);
-  if(!id||id===pid){b.innerHTML=profHTML(myProfData());return}
+  if(!id||id===pid){b.innerHTML=profHTML(Object.assign(myProfData(),{self:1}));setTimeout(pvFit,0);return}
   const tmp={name:nm,fr:'basic',tro:lmode()==='arena'?(+sc||0):0};b.innerHTML=profHTML(tmp,'Profil wird geladen \u2026');
   let d=null;try{if(window.BA_NET&&window.BA_NET.profile)d=await window.BA_NET.profile(id)}catch(e){}
   if(!o.classList.contains('on'))return;
-  setTimeout(pvFit,0);b.innerHTML=d?profHTML(d):profHTML(tmp,window.BA_NET?'Dieser Spieler hat noch kein Profil \u2013 er muss erst einmal mit der neuen Version spielen.':'Profile gibt es nur in der Online-Version.')}
+  setTimeout(pvFit,0);if(d)d.pid=id;b.innerHTML=d?profHTML(d):profHTML(tmp,window.BA_NET?'Dieser Spieler hat noch kein Profil \u2013 er muss erst einmal mit der neuen Version spielen.':'Profile gibt es nur in der Online-Version.')}
 document.addEventListener('click',e=>{const r=e.target.closest&&e.target.closest('#lb [data-pid],#lb2 [data-pid],#ptrop [data-pid]');if(!r)return;openProfile(r.dataset.pid,r.dataset.n||'Spieler',r.dataset.sc)});
 $('pvx').onclick=()=>$('pvov').classList.remove('on');$('pvov').addEventListener('click',e=>{if(e.target.id==='pvov')$('pvov').classList.remove('on')});
+// 1.23: Freunde und Postfach (kein Chat) – Knopf über dem Zahnrad im Startmenü
+let FR={list:[],at:0,ok:false},frTab='f';
+async function frLoad(){try{if(!window.BA_NET||!window.BA_NET.friends)return;const l=await window.BA_NET.friends();if(Array.isArray(l)){FR={list:l,at:Date.now(),ok:true};frBadge();if($('frov').classList.contains('on'))frRender()}}catch(e){}}
+function frNew(){return FR.list.filter(f=>(f.st==='pending'&&f.dir==='in')||f.new)}
+function frBadge(){const n=frNew().length,b=$('frb');if(b){b.querySelector('b').textContent=n?String(n):'';b.classList.toggle('hasn',n>0)}const d=$('frpd');if(d)d.textContent=n?String(n):''}
+function frOf(id){return FR.list.find(f=>f.pid===id)}
+function frBtnHTML(d){if(!d||d.self||!d.pid||!FR.ok)return '';const f=frOf(d.pid);
+  if(f&&f.st==='ok')return '<div class="pvfr ok">✓ Befreundet</div>';if(f&&f.dir==='in')return '<button class="btn pvfr" data-fra="'+f.id+'">Anfrage annehmen</button>';if(f)return '<div class="pvfr">Anfrage gesendet …</div>';
+  return '<button class="btn pvfr" data-frq="'+esc(d.pid)+'">+ Freund hinzufügen</button>'}
+function frRow(f){const L=league(f.tro||0);return '<div class="frr" data-pid="'+esc(f.pid)+'" data-n="'+esc(f.name).replace(/"/g,'&quot;')+'" data-sc="'+(f.tro||0)+'">'+avatar(f.name,f.fr||'basic',38)+'<div class="frn"><b>'+esc(f.name)+'</b><small>'+emblem(f.tro||0,16,1)+L.name+' · '+nf(f.tro||0)+(f.la?' · '+laTxt(f.la):'')+'</small></div>'}
+function frRender(){const b=$('frbody');if(!b)return;document.querySelectorAll('#frov .frt button').forEach(x=>x.classList.toggle('on',x.dataset.ft===frTab));
+  if(!FR.ok){b.innerHTML='<div class="frm">'+(window.BA_NET?'Wird geladen …':'Freunde gibt es nur in der Online-Version.')+'</div>';return}
+  if(frTab==='f'){const l=FR.list.filter(f=>f.st==='ok');b.innerHTML=l.length?l.map(f=>frRow(f)+'<button class="frdel" data-frx="'+f.id+'" aria-label="Entfernen">✕</button></div>').join(''):'<div class="frm">Noch keine Freunde.<br><small>Tippe in einer Rangliste auf einen Namen und dann auf „+ Freund hinzufügen“.</small></div>';return}
+  const inc=FR.list.filter(f=>f.st==='pending'&&f.dir==='in'),acc=FR.list.filter(f=>f.new),out=FR.list.filter(f=>f.st==='pending'&&f.dir==='out');let h='';
+  if(inc.length)h+='<div class="frh">Freundschaftsanfragen</div>'+inc.map(f=>frRow(f)+'<span class="fra"><button class="frok" data-fra="'+f.id+'">✓</button><button class="frno" data-frd="'+f.id+'">✕</button></span></div>').join('');
+  if(acc.length)h+='<div class="frh">Neu</div>'+acc.map(f=>frRow(f)+'<span class="frmsg">hat angenommen 🎉</span></div>').join('');
+  if(out.length)h+='<div class="frh">Gesendet</div>'+out.map(f=>frRow(f)+'<span class="frmsg">wartet …</span></div>').join('');
+  b.innerHTML=h||'<div class="frm">Dein Postfach ist leer.</div>';
+  if(acc.length){clearTimeout(frRender.t);frRender.t=setTimeout(()=>{try{window.BA_NET.friendsSeen().then(frLoad)}catch(e){}},2500)}}
+function frOpen(){$('frov').classList.add('on');frTab=frNew().length?'p':'f';frRender();frLoad()}
+$('frb').onclick=()=>{try{sfx('tab')}catch(e){}frOpen()};$('frx').onclick=()=>$('frov').classList.remove('on');
+document.addEventListener('click',async e=>{const t=e.target.closest&&e.target.closest('[data-ft],[data-frq],[data-fra],[data-frd],[data-frx],#frov .frr');if(!t)return;
+  if(t.dataset.ft){frTab=t.dataset.ft;frRender();return}
+  if(t.dataset.frq){t.disabled=true;let r='offline';try{r=await window.BA_NET.friendAdd(t.dataset.frq)}catch(x){}
+    toast(r==='sent'?'Freundschaftsanfrage gesendet':r==='ok'?'Ihr seid jetzt Freunde! 🎉':r==='already'?'Schon angefragt':r==='limit'?'Zu viele Anfragen – versuch es später nochmal':'Das hat gerade nicht geklappt');
+    await frLoad();if(t.isConnected)t.outerHTML=frBtnHTML({pid:t.dataset.frq});return}
+  if(t.dataset.fra){t.disabled=true;try{await window.BA_NET.friendAnswer(t.dataset.fra,true)}catch(x){}toast('Ihr seid jetzt Freunde! 🎉');await frLoad();const p=document.querySelector('#pvb [data-fra]');if(p)p.outerHTML='<div class="pvfr ok">✓ Befreundet</div>';return}
+  if(t.dataset.frd){try{await window.BA_NET.friendAnswer(t.dataset.frd,false)}catch(x){}await frLoad();return}
+  if(t.dataset.frx){if(!t.dataset.ok){t.dataset.ok=1;t.textContent='Entfernen?';t.classList.add('sure');setTimeout(()=>{if(t.isConnected){delete t.dataset.ok;t.textContent='✕';t.classList.remove('sure')}},2500);return}try{await window.BA_NET.friendRemove(t.dataset.frx)}catch(x){}await frLoad();return}
+  if(t.classList.contains('frr')&&!e.target.closest('button'))openProfile(t.dataset.pid,t.dataset.n,t.dataset.sc)});
+setInterval(()=>{if(!document.hidden&&$('start').classList.contains('on'))frLoad()},90000);
 function renderBoard(){
   const list=boardList(lmode()).slice(0,10),A10=true,SOLO=lmode()!=='arena';
   // 1.22: Arena-Top-10 im Prunk-Design (Higgsfield-Kopf, Wappen f\u00fcr Platz 1\u20133)
@@ -1156,7 +1255,7 @@ function renderHist(cur){
     return '<div class="'+(x.e.t===cur?'me':'')+'">'+rk(x.rank)+'<span>Runde '+x.e.round+' · '+d+'</span><em style="font-style:normal">'+x.e.score+'</em></div>';
   }).join('');
 }
-function gameOver(res){amStop();profSync();
+function gameOver(res){amStop();if(mode==='solo'&&!arena&&!TUT)xpAdd(Math.min(400,(round||0)*2));profSync();
   try{$('obk').style.display=cloudOK?'none':'flex'}catch(e){}
   vib([40,60,80]);try{$('over').classList.toggle('ae',!!arena);$('over').classList.toggle('aw',!!(res&&res.win))}catch(e){}if(TUT)tutEnd(true);$('arena').style.display='none';$('app').classList.remove('arn');$('ap').style.display='none';$('toast').classList.remove('on');lastRes={mode,score,round,place:res&&res.place,tro,name:($('nm').value||'').trim()||'Spieler',mut:mut?mut.n:''};state='over';over=true;stats['g_'+mode]=(stats['g_'+mode]||0)+1;stSave();$('pod').style.display='none';sfx(res&&res.win?'win':'lose');if(mode==='solo'&&!arena)LS.set('bb_save',null);/* 1.22.1: ein Arena-Match l\u00f6scht nie mehr den Solo-Spielstand */$('shopb').style.display='none';$('shop').classList.remove('on');
   const nb=score>best;if(nb){best=score;LS.set('bb_best_'+mode,best)}
@@ -1325,7 +1424,7 @@ function standings(){const a=arena;const L=[{n:name||'Du',me:1,fr:myFrame(),s:a.
   return L.sort((x,y)=>(y.alive-x.alive)||(x.alive?y.s-x.s:y.ot-x.ot))}
 function arenaEnd(place,why){const win=place===1;try{const a=arena;if(a&&!a.sent&&a.rec&&a.rec.length>=5&&window.BA_NET){a.sent=1;if(a.rec[a.rec.length-1]!==score)a.rec.push(score);window.BA_NET.saveGhost({name:(($('nm').value||'').trim()||'Spieler').slice(0,16),tro:a.tro0||0,place,curve:a.rec.slice(0,200)}).catch(()=>{})}}catch(e){}// 1.22: Ergebnis f\u00fcr die echten Bots aus der Lobby melden (sie gewinnen/verlieren Ruhm wie echte Spieler)
   try{if(arena&&!arena.rep&&window.BA_NET&&window.BA_NET.report){arena.rep=1;const st=standings(),ids=[],pl=[];st.forEach((p,i)=>{if(p.bid){ids.push(p.bid);pl.push(i+1)}});if(ids.length)window.BA_NET.report(ids,pl).then(()=>{botPool.at=0})}}catch(e){}
-  setTimeout(()=>ghostPrefetch(true),4000);if(place<=5)qAdd('top5',1);if(win){qAdd('win',1);stats.swin=sWins()+1;stSave()}const tr=applyTro(place);profSync();
+  setTimeout(()=>ghostPrefetch(true),4000);if(place<=5)qAdd('top5',1);if(win){qAdd('win',1);stats.swin=sWins()+1;stSave()}const tr=applyTro(place);xpAdd(20+([40,25,15,8,8][place-1]||0));profSync();
   gameOver({title:win?gi('trophy',30)+' Sieg!':place<=3?'Finale · Platz '+place:'Ausgeschieden',sub:'Platz '+place+' von 10 · Runde '+round+' · '+why,win,place,tr})}
 function outBanner(n,fin){const e=$('elb');if(!e)return;e.className=fin?'fin':'';e.innerHTML=fin?'<span class="bx">'+gi('flag',22)+'</span><b>FINALE \u2013 nur noch 3!</b>':'<span class="bx">\u2715</span><b>'+esc(n)+' ist ausgeschieden</b>';void e.offsetWidth;e.classList.add('on');clearTimeout(outBanner.t);outBanner.t=setTimeout(()=>e.classList.remove('on'),2200)}
 function eliminate(){const a=arena,al=standings().filter(p=>p.alive),low=al[al.length-1];
@@ -1398,35 +1497,35 @@ function renderQuests(){qInit();qRefresh();const el=$('pquest');
 setInterval(()=>{if(!qs||!$('start').classList.contains('pq'))return;if(qRefresh()){renderQuests();return}$('pquest').querySelectorAll('.cd').forEach(e=>{const q=qs[+e.dataset.i];if(q)e.textContent=fmtT(864e5-(Date.now()-q.ct))})},1000);
 function showQN(){const el=$('qr');if(!qNew.length){el.textContent='';return}const sum=qNew.reduce((a,q)=>a+q.r,0);el.innerHTML=gi('gift',16)+' '+(qNew.length>1?qNew.length+' Belohnungen bereit':'Belohnung bereit')+' · +'+sum+' Münzen im Reiter „Belohnungen“ abholen'}
 const LG=[{n:'Bronze',a:0,b:200,c:'#d89558'},{n:'Silber',a:200,b:500,c:'#d5deef'},{n:'Gold',a:500,b:900,c:'#ffd23f'},{n:'Diamant',a:900,b:1500,c:'#6fd6ff'}];
-function league(t){if(t>=1500)return{name:'Meister',a:1500,b:1500,pc:100,c:'#ff7ad9'};const g=LG.find(x=>t<x.b),f=(t-g.a)/(g.b-g.a),s=Math.min(3,Math.floor(f*3)+1);return{name:g.n+' '+['I','II','III'][s-1],a:g.a,b:g.b,pc:Math.round(100*f),c:g.c}}
+function league(t){if(t>=2000)return{name:'Unreal',a:2000,b:2000,pc:100,c:'#c49bff'};if(t>=1500)return{name:'Meister',a:1500,b:2000,pc:Math.round(100*(t-1500)/500),c:'#ff7ad9'};const g=LG.find(x=>t<x.b),f=(t-g.a)/(g.b-g.a),s=Math.min(3,Math.floor(f*3)+1);return{name:g.n+' '+['I','II','III'][s-1],a:g.a,b:g.b,pc:Math.round(100*f),c:g.c}}
 const TG=[30,20,12,4,4,0,0,-3,-5,-8],TM={easy:.5,mid:1,hard:1.5};
 // 1.07: Ruhm je Liga - Bronze schnell, aber hintere Pl\u00e4tze kosten auch hier Ruhm; ab Diamant harter Grind
-const TGL=[[28,20,14,9,5,2,0,-2,-4,-6],[24,17,11,6,2,-1,-3,-5,-7,-9],[20,14,9,4,1,-2,-5,-8,-10,-12],[16,11,7,2,-2,-6,-9,-12,-15,-18],[14,9,5,1,-4,-8,-12,-15,-18,-20]],STK=[[5,10,15],[4,8,12],[3,6,9],[2,4,6],[2,4,6]];
-function tierNo(t){return t>=1500?4:t>=900?3:t>=500?2:t>=200?1:0}
-function troGain(place,d){const t=tro,tier=t>=1500?4:t>=900?3:t>=500?2:t>=200?1:0;return TGL[tier][Math.min(9,Math.max(0,place-1))]}
+const TGL=[[28,20,14,9,5,2,0,-2,-4,-6],[24,17,11,6,2,-1,-3,-5,-7,-9],[20,14,9,4,1,-2,-5,-8,-10,-12],[16,11,7,2,-2,-6,-9,-12,-15,-18],[14,9,5,1,-4,-8,-12,-15,-18,-20],[12,8,4,0,-5,-9,-13,-16,-19,-22]],STK=[[5,10,15],[4,8,12],[3,6,9],[2,4,6],[2,4,6],[2,4,6]];
+function tierNo(t){return t>=2000?5:t>=1500?4:t>=900?3:t>=500?2:t>=200?1:0}
+function troGain(place,d){const t=tro,tier=tierNo(t);return TGL[tier][Math.min(9,Math.max(0,place-1))]}
 function applyTro(place){let sb=0;if(place===1){stats.streak=(stats.streak||0)+1;sb=stats.streak>=2?STK[tierNo(tro)][Math.min(2,stats.streak-2)]:0}else stats.streak=0;stats.sbest=Math.max(stats.sbest||0,tro);stSave();const gain=troGain(place,'mid')+sb,old=tro;tro=Math.max(0,tro+gain);const real=tro-old;trlog.unshift({t:Date.now(),place,gain:real,m:mut?mut.id:''});stats.sbest=Math.max(stats.sbest||0,tro);trlog=trlog.slice(0,20);stats.peakAll=Math.max(stats.peakAll||0,tro);stSave();roadDot();LS.set('bb_tro',tro);LS.set('bb_trlog',trlog);submitTro();return{gain:real,old,new:tro,sb,st:stats.streak}}
 function showTro(r){const el=$('trow');if(!r){el.style.display='none';el.innerHTML='';return}
   const a=league(r.old),b=league(r.new),up=b.a>a.a,dn=b.a<a.a;el.style.display='block';
-  el.innerHTML='<span class="temb">'+emblem(r.new,64)+'</span><div class="tg">'+(r.gain>=0?'+':'')+r.gain+' Ruhm · '+b.name+(up?' '+gi('up',16)+' Aufstieg!':dn?' '+gi('down',16)+' Abstieg':'')+'</div>'+(r.st>=2?'<div class="qn">'+gi('fire',16)+' '+r.st+'er-Siegesserie · +'+r.sb+' Bonus</div>':'')+(mut?'<small class="tmut">Mutator: '+mutIc(mut,22)+' '+mut.n+'</small>':'')+'<div class="bar"><i style="width:'+((up||dn)?b.pc:a.pc)+'%"></i></div><small style="color:var(--mut)">'+r.new+' Ruhm'+(r.new>=1500?'':' · nächste Liga ab '+b.b)+'</small>';
+  el.innerHTML='<span class="temb">'+emblem(r.new,64)+'</span><div class="tg">'+(r.gain>=0?'+':'')+r.gain+' Ruhm · '+b.name+(up?' '+gi('up',16)+' Aufstieg!':dn?' '+gi('down',16)+' Abstieg':'')+'</div>'+(r.st>=2?'<div class="qn">'+gi('fire',16)+' '+r.st+'er-Siegesserie · +'+r.sb+' Bonus</div>':'')+(mut?'<small class="tmut">Mutator: '+mutIc(mut,22)+' '+mut.n+'</small>':'')+'<div class="bar"><i style="width:'+((up||dn)?b.pc:a.pc)+'%"></i></div><small style="color:var(--mut)">'+r.new+' Ruhm'+(r.new>=2000?'':' · nächste Liga ab '+b.b)+'</small>';
   const i=el.querySelector('i');if(i)setTimeout(()=>{i.style.width=b.pc+'%'},150);if(up)setTimeout(()=>lvShow(r.new),1900)}
 function meisterEmpty(){let t=0;try{t=tro}catch(e){}const f=Math.max(0,MEISTER-t);return '<div style="color:var(--mut);font-size:14px">Noch keine Eintr\u00e4ge \u2013 spiel Arena und hol dir Ruhm!</div>'}
 function listHTML(list){const l=boardList('arena');return l.length?l.map((e,i)=>'<div class="'+(e.id===pid?'me':'')+'" data-pid="'+esc(e.id||'')+'" data-n="'+esc(e.name||'Spieler').replace(/"/g,'&quot;')+'" data-sc="'+(e.score||0)+'">'+rk(i+1)+'<span>'+esc(e.name||'Spieler')+'</span><em>'+nf(e.score)+'</em></div>').join(''):meisterEmpty()}
 const S0=Date.UTC(2026,11,20,23),SL=28*864e5;
 function seasonNo(){return Math.max(1,Math.floor((Date.now()-S0)/SL)+1)}
 function seasonEnd(){return S0+seasonNo()*SL}
-const SRW=[['Bronze',50],['Silber',120],['Gold',250],['Diamant',450],['Meister',800]];
+const SRW=[['Bronze',50],['Silber',120],['Gold',250],['Diamant',450],['Meister',800],['Unreal',1200]];
 // 1.17: Arena-M\u00fcnzen je Platz steigen mit der Liga (Platz 1\u20135)
-const ACO=[[25,15,10,0,0],[35,20,12,5,0],[50,30,18,8,4],[70,45,28,12,6],[100,60,35,15,8]];
+const ACO=[[25,15,10,0,0],[35,20,12,5,0],[50,30,18,8,4],[70,45,28,12,6],[100,60,35,15,8],[130,80,45,20,10]];
 // 1.19: Siege der laufenden Saison (startet jede Saison bei 0; beim ersten Mal aus den letzten Arenen gesch\u00e4tzt)
 function sWins(){if(stats.swin==null){const st=seasonEnd()-SL;stats.swin=(trlog||[]).filter(e=>e.place===1&&e.t>=st).length}return stats.swin}
 function seasonReward(t){return SRW[tierNo(t)][1]}
 function seasonCheck(){stats.peakAll=Math.max(stats.peakAll||0,tro,stats.sbest||0);const n=seasonNo();if(!stats.season){stats.season=n;stats.sbest=tro;LS.set('bb_stats',stats);return}
-  if(stats.season===n)return;const peak=Math.max(stats.sbest||0,tro),rw=seasonReward(peak),old=tro,os=stats.season;tro=[0,0,200,500,900][tierNo(tro)];stats.shist=(stats.shist||[]).concat([{n:stats.season,peak,end:old}]).slice(-24);
+  if(stats.season===n)return;const peak=Math.max(stats.sbest||0,tro),rw=seasonReward(peak),old=tro,os=stats.season;tro=[0,0,200,500,900,1500][tierNo(tro)];stats.shist=(stats.shist||[]).concat([{n:stats.season,peak,end:old}]).slice(-24);
   stats.season=n;stats.sbest=tro;stats.streak=0;stats.swin=0;LS.set('bb_stats',stats);LS.set('bb_tro',tro);if(peak>0)addCoin(rw);submitTro();
   setTimeout(()=>{const o=$('seasonov');$('sbody').innerHTML='<div class="ph" style="text-align:center">Saison '+os+' beendet</div><div class="pf-hero" style="--c:'+league(peak).c+';justify-content:center;flex-direction:column;text-align:center">'+emblem(peak,90)+'<div class="pf-name">'+league(peak).name+'</div><div class="pf-chips" style="justify-content:center"><span class="chip"><i class="coin"></i>+'+rw+'</span></div></div><p style="color:var(--mut);text-align:center">Saison '+n+' startet jetzt. Du beginnst eine Liga tiefer: '+league(old).name.split(' ')[0]+' \u2192 '+league(tro).name.split(' ')[0]+' ('+tro+' Ruhm)</p>';o.classList.add('on')},600)}
 function fmtD(ms){const d=Math.floor(ms/864e5),hh=Math.floor(ms/36e5)%24;return d>0?d+' T '+hh+' Std':hh+' Std '+Math.floor(ms/6e4)%60+' Min'}
 // 1.21: Ruhm-Tabelle f\u00fcr jede Liga zum Antippen
-const LGN=['Bronze','Silber','Gold','Diamant','Meister'],LGC=['#d89558','#d5deef','#ffd23f','#6fd6ff','#ff7ad9'];let rtSel=null;
+const LGN=['Bronze','Silber','Gold','Diamant','Meister','Unreal'],LGC=['#d89558','#d5deef','#ffd23f','#6fd6ff','#ff7ad9','#c49bff'];let rtSel=null;
 function rtT(){return rtSel==null?tierNo(tro):rtSel}
 document.addEventListener('click',e=>{const k=e.target.closest&&e.target.closest('[data-rt]');if(!k)return;rtSel=+k.dataset.rt;const b=$('rulbody');if(b){const y=$('rulov').scrollTop;b.innerHTML=rulesHTML();$('rulov').scrollTop=y}try{sfx('tab')}catch(x){}});
 function rulesHTML(){return ''+'<div class="ibar"><b>Info &amp; Regeln</b></div>'+'<div class="mfr" id="rtbox"><div class="mtl">So bekommst du Ruhm <span>('+LGN[rtT()]+')</span></div><div class="rtd">'+LGN.map((n,k)=>'<button class="rtk'+(k===rtT()?' on':'')+(k===tierNo(tro)?' me':'')+'" data-rt="'+k+'" style="--c:'+LGC[k]+'"><i></i><small>'+n+'</small></button>').join('')+'</div><div class="rt rt2">'+TGL[rtT()].map((v,i)=>[String(i+1),(i+1)+'. Platz',v>0?'+'+v:v<0?'\u2212'+(-v):'\u00b10']).map(r=>'<div><span class="pl'+(+r[0]<=3?' p'+r[0]:'')+'">'+r[0]+'</span><span>'+r[1]+'</span><b class="'+(r[2][0]==='+'?'pos':r[2][0]==='\u2212'?'neg':'')+'">'+r[2]+'</b></div>').join('')+'</div></div>'
@@ -1435,17 +1534,17 @@ function rulesHTML(){return ''+'<div class="ibar"><b>Info &amp; Regeln</b></div>
   +'<div class="i3 tq"><img src="img/ar_bolt.webp" alt=""><b>Mutator</b><p>Jede Arena hat eine zuf\u00e4llige Besonderheit!</p><div class="i3p"><span>Zuf\u00e4llige Spielregeln</span></div></div></div>'
   +'<div class="pf-card"><div class="pf-h">'+gi('bolt',20)+'Alle Mutatoren</div><div class="mlist">'+MUTS.map(m=>'<div class="mrow">'+mutIc(m,48)+'<div><b>'+m.n+'</b><small>'+m.d+'</small></div></div>').join('')+'</div></div>'
   +'<div class="pf-card"><div class="pf-h"><i class="coin"></i> M\u00fcnzen pro Arena</div><small style="display:block;color:var(--mut);margin:-4px 0 8px">Je h\u00f6her deine Liga, desto mehr M\u00fcnzen gibt es f\u00fcr Platz 1\u20135.</small><div class="acot">'+SRW.map((g,k)=>'<div class="'+(k===tierNo(tro)?'me':'')+'"><b>'+g[0]+'</b>'+ACO[k].map((v,i)=>'<span>'+(v?(i+1)+'. +'+v:'')+'</span>').join('')+'</div>').join('')+'</div></div>'}
-function renderTrop(){const L=league(tro),el=$('ptrop'),MN={};MUTS.forEach(m=>MN[m.id]=mutIc(m,22)+' '+m.n);const nx=tro>=1500?0:L.b,st=stats.streak||0;
+function renderTrop(){const L=league(tro),el=$('ptrop'),MN={};MUTS.forEach(m=>MN[m.id]=mutIc(m,22)+' '+m.n);const nx=tro>=2000?0:L.b,st=stats.streak||0;
   el.innerHTML='<div class="sea"><div><b>Saison '+seasonNo()+'</b><small>endet in '+fmtD(seasonEnd()-Date.now())+'</small></div><span class="cpill"><i class="coin"></i>+'+seasonReward(Math.max(stats.sbest||0,tro))+'</span></div>'
   +'<div class="pf-hero ahero" style="--c:'+L.c+'">'+emblem(tro,104)+'<div class="pf-id"><div class="pf-name">'+L.name+'</div><div class="pf-lg">'+tro+' Ruhm</div><div class="bar"><i style="width:'+L.pc+'%"></i></div><small style="color:var(--mut)">'+(nx?'Noch '+(nx-tro)+' bis zur n\u00e4chsten Liga':'H\u00f6chste Liga erreicht')+'</small></div></div>'
   +'<div class="pf-hl ar2"><div class="ac2 sk"><span class="skb"><img src="img/ar_streak.webp" alt=""><i>'+kfmt(sWins())+'</i></span><small>Siege \u00b7 Saison</small></div><div class="ac2 sh"><div><b>'+Math.max(stats.sbest||0,tro)+'</b><small>Saison-H\u00f6chstwert</small></div><img src="img/ar_cup.webp" alt=""></div></div>'
-  +'<div class="pf-card big"><div class="pf-h lgh">'+gi('trophy',22)+'Ligen und Saison-Belohnung</div><small class="lgsub">Saison-Fortschritt &amp; Belohnungen</small>'+SRW.map((g,k)=>{const a=[0,200,500,900,1500][k],pk=Math.max(stats.sbest||0,tro),on=pk>=a&&(k===4||pk<[200,500,900,1500][k]);return '<div class="lgc lg'+k+(on?' me':'')+'">'+emblem(a+(k<4?1:0),58,1)+'<div class="lgt"><b>'+g[0]+(on?' <span class="lgdu">Du</span>':'')+'</b><small>ab '+a+' Ruhm</small></div><em>'+(k>=3?'<i class="coin"></i><i class="coin c2"></i>':'<i class="coin"></i>')+'+'+g[1]+'</em></div>'}).join('')+'<div class="ex">'+gi('timer',26)+'<div><b>Saison</b>Eine Saison dauert 4 Wochen. Am Ende bekommst du M\u00fcnzen f\u00fcr deine beste Liga (rechts). Zur neuen Saison startest du eine Liga tiefer (Bronze beginnt wieder bei 0).</div></div></div>'
+  +'<div class="pf-card big"><div class="pf-h lgh">'+gi('trophy',22)+'Ligen und Saison-Belohnung</div><small class="lgsub">Saison-Fortschritt &amp; Belohnungen</small>'+SRW.map((g,k)=>{const a=[0,200,500,900,1500,2000][k],pk=Math.max(stats.sbest||0,tro),on=pk>=a&&(k===5||pk<[200,500,900,1500,2000][k]);return '<div class="lgc lg'+k+(on?' me':'')+'">'+emblem(a+(k<4?1:0),58,1)+'<div class="lgt"><b>'+g[0]+(on?' <span class="lgdu">Du</span>':'')+'</b><small>ab '+a+' Ruhm</small></div><em>'+(k>=3?'<i class="coin"></i><i class="coin c2"></i>':'<i class="coin"></i>')+'+'+g[1]+'</em></div>'}).join('')+'<div class="ex">'+gi('timer',26)+'<div><b>Saison</b>Eine Saison dauert 4 Wochen. Am Ende bekommst du M\u00fcnzen f\u00fcr deine beste Liga (rechts). Zur neuen Saison startest du eine Liga tiefer (Bronze beginnt wieder bei 0).</div></div></div>'
 
   +'<button class="rulbig" id="rulb">\u24d8 Wie funktioniert die Arena?</button>'}
 async function submitTro(){const entry={name:name||'Spieler',tro,t:Date.now()};{const my=LS.get('bb_my_arena',{});my[pid]={name:entry.name,score:tro,t:entry.t};LS.set('bb_my_arena',my)}renderBoard();
   if(db){try{await db.doc('trophies/'+pid).set(entry);writeFail=false;try{dispatchEvent(new Event('ba-board-refresh'))}catch(e){}return}catch(e){writeFail=true}}
   boards.arena=boards.arena.filter(e=>e.id!==pid).concat([{id:pid,name:entry.name,score:tro}]);LS.set('bb_local_arena',boards.arena);renderBoard()}
-function renderProf(){try{const L=league(tro);$('prof').style.setProperty('--c',L.c);$('pn').textContent=($('nm').value||'').trim()||'Spieler';$('pl').innerHTML=emblem(tro,22,1)+'<span>'+L.name+' \u00b7 '+tro+' Ruhm</span>';$('pc').innerHTML='<i class="coin"></i>'+coins;$('prof').querySelector('.pm').innerHTML=avatar(($('nm').value||'').trim()||'Spieler',myFrame(),58);$('start').classList.toggle('noname',!String(name||'').trim());fitText($('pn'),16.5,10)}catch(e){}}
+function renderProf(){try{const L=league(tro);$('prof').style.setProperty('--c',L.c);$('pn').textContent=($('nm').value||'').trim()||'Spieler';$('pl').innerHTML=emblem(tro,22,1)+'<span>'+L.name+' \u00b7 '+tro+' Ruhm</span>';$('pc').innerHTML='<i class="coin"></i>'+coins;$('prof').querySelector('.pm').innerHTML=avatar(($('nm').value||'').trim()||'Spieler',myFrame(),58);$('start').classList.toggle('noname',!String(name||'').trim());try{xpInit();const o=lvOf(stats.xp);let c=$('pxl');if(!c||c.parentNode!==$('pn')){if(c)c.remove();c=document.createElement('span');c.id='pxl';$('pn').appendChild(c)}c.innerHTML=lvChip(stats.xp);let x=$('pxb');if(!x){x=document.createElement('span');x.id='pxb';x.className='xpbar';x.innerHTML='<i></i>';$('prof').appendChild(x)}x.firstChild.style.width=(o.max?100:Math.round(100*o.cur/o.need))+'%'}catch(e){}fitText($('pn'),16.5,10)}catch(e){}}
 const ICO={star:'<path d="M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.6L12 17.2l-5.9 3.2 1.3-6.6-4.9-4.5 6.6-.8z"/>',flag:'<path d="M5 21V4h12l-2 4 2 4H5"/>',crown:'<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/>',pct:'<path d="M6 18L18 6"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/>',brick:'<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 12h18M9 6v6M15 12v6"/>',swords:'<path d="M14.5 17.5L3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2M9.5 6.5L21 18v3h-3l-3.5-3.5M5 14l-2 2 4 4 2-2"/>',trophy:'<path d="M7 4h10v5a5 5 0 01-10 0zM7 6H4a3 3 0 003 4M17 6h3a3 3 0 01-3 4M12 14v4M8 21h8"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/>',hist:'<path d="M3 12a9 9 0 109-9 9 9 0 00-7 3.3M3 4v4h4M12 7v5l3 2"/>'};
 function ico(k){return '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+ICO[k]+'</svg>'}
 function gi(n,s){s=s||18;const u='gi'+(gi.c=(gi.c||0)+1),L=(id,a,b)=>'<linearGradient id="'+u+id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+a+'"/><stop offset="1" stop-color="'+b+'"/></linearGradient>',R=(id,a,b)=>'<radialGradient id="'+u+id+'" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="'+a+'"/><stop offset="1" stop-color="'+b+'"/></radialGradient>',f=id=>'url(#'+u+id+')',sl='stroke-linecap="round" stroke-linejoin="round"';
@@ -1478,10 +1577,10 @@ function gi(n,s){s=s||18;const u='gi'+(gi.c=(gi.c||0)+1),L=(id,a,b)=>'<linearGra
   unlock:[L('a','#e6ecff','#8c98b8'),'<path d="M7.6 10.5V8a4.4 4.4 0 018.6-1.3" fill="none" stroke="#e6ecff" stroke-width="2.4" '+sl+'/><rect x="4.6" y="10.4" width="14.8" height="10.8" rx="2.5" fill="'+f('a')+'"/><circle cx="12" cy="15.4" r="1.8" fill="#2b3354"/>'],
   meteor:[R('a','#ffd58a','#b8511a'),'<path d="M3 21L13 11" stroke="#ffb35a" stroke-width="3" '+sl+' opacity=".55"/><path d="M5.5 14.5l6-6M9.5 18.5l6-6" stroke="#ff7a3a" stroke-width="2" '+sl+' opacity=".7"/><circle cx="16" cy="8" r="5.6" fill="'+f('a')+'"/><circle cx="14.4" cy="6.6" r="1.2" fill="#7a2e08" opacity=".5"/><circle cx="17.6" cy="9.6" r=".9" fill="#7a2e08" opacity=".5"/>']};
   const p=P[n]||P.ball;return '<svg class="gi" width="'+s+'" height="'+s+'" viewBox="0 0 24 24"><defs>'+p[0]+'</defs>'+p[1]+'</svg>'}
-function lgKey(t){return t>=1500?'meister':t>=900?'diamant':t>=500?'gold':t>=200?'silber':'bronze'}
+function lgKey(t){return t>=2000?'unreal':t>=1500?'meister':t>=900?'diamant':t>=500?'gold':t>=200?'silber':'bronze'}
 function tierTxt(t){if(t>=1500)return '';const n=league(t).name.split(' ');return n[1]||''}
 // 1.06: neue Liga-Wappen als Bilder; Stufe I/II/III als kleines Abzeichen
-function emblem(t,sz,noTier){sz=sz||40;const tr=noTier?'':tierTxt(t);return '<span class="emb" style="width:'+sz+'px;height:'+sz+'px"><img src="img/lg_'+lgKey(t)+'.webp" alt="" draggable="false">'+(tr&&sz>=30?'<b style="font-size:'+Math.max(9,Math.round(sz*.21))+'px">'+tr+'</b>':'')+'</span>'}
+function emblem(t,sz,noTier){sz=sz||40;const tr=noTier?'':tierTxt(t);return '<span class="emb'+(t>=2000?' emu':'')+'" style="width:'+sz+'px;height:'+sz+'px"><img src="img/lg_'+lgKey(t)+'.webp" alt="" draggable="false">'+(tr&&sz>=30?'<b style="font-size:'+Math.max(9,Math.round(sz*.21))+'px">'+tr+'</b>':'')+'</span>'}
 function emblemOld(t,sz){const Lg=league(t),pr=Lg.name.split(' '),base=t>=1500?'Meister':pr[0],tier=t>=1500?0:['I','II','III'].indexOf(pr[1])+1,u='em'+(emblem.c=(emblem.c||0)+1),U=k=>'url(#'+u+k+')',O='#170f3a';
   const lg=(k,a,b,c,x2,y2)=>'<linearGradient id="'+u+k+'" x1="0" y1="0" x2="'+(x2||.35)+'" y2="'+(y2||1)+'"><stop offset="0" stop-color="'+a+'"/><stop offset=".5" stop-color="'+b+'"/><stop offset="1" stop-color="'+c+'"/></linearGradient>';
   const SH='M50 8L86 20V48C86 70 70 85 50 93 30 85 14 70 14 48V20Z',SH2='M50 15L79 25V48C79 65 67 77 50 85 33 77 21 65 21 48V25Z',STAR='M50 27l6.2 12.6 13.9 2-10 9.8 2.4 13.8L50 58.7l-12.5 6.5 2.4-13.8-10-9.8 13.9-2z';
@@ -1516,15 +1615,15 @@ function seasonsHTML(){const h=(stats.shist||[]).slice().reverse(),cur='<div cla
   return '<div class="pf-card"><div class="pf-h">'+ico('hist')+'Saisons</div>'+cur+(h.length?h.map(e=>'<div class="shr">'+emblem(e.peak,40)+'<div><b>Saison '+e.n+' \u00b7 '+league(e.peak).name+'</b><small>H\u00f6chstwert '+e.peak+' Ruhm</small></div></div>').join(''):'<small style="color:var(--mut)">Fr\u00fchere Saisons erscheinen hier nach dem Saisonende.</small>')+'</div>'}
 function kfmt(n){n=Math.floor(n||0);if(n>=1e6)return String(Math.floor(n/1e5)/10).replace('.',',')+'M';if(n>=1e4)return Math.floor(n/1e3)+'k';if(n>=1e3)return String(Math.floor(n/100)/10).replace('.',',')+'k';return String(n)}
 function openProf(){const L=league(tro),s=stats,nm2=($('nm').value||'').trim()||'Spieler',ini=Array.from(nm2)[0].toUpperCase(),P=276.5,ga=s.g_arena||0,wr=ga?Math.round(100*(s.win||0)/ga):0;
-  const LGS=[['Bronze',0,'#d89558'],['Silber',200,'#d5deef'],['Gold',500,'#ffd23f'],['Diamant',900,'#6fd6ff'],['Meister',1500,'#ff7ad9']];
-  let li=0;for(let k=0;k<LGS.length;k++)if(tro>=LGS[k][1])li=k;const nx=LGS[li+1],frac=nx?(tro-LGS[li][1])/(nx[1]-LGS[li][1]):0,f=Math.min(1,(li+frac)/4);
+  const LGS=[['Bronze',0,'#d89558'],['Silber',200,'#d5deef'],['Gold',500,'#ffd23f'],['Diamant',900,'#6fd6ff'],['Meister',1500,'#ff7ad9'],['Unreal',2000,'#c49bff']];
+  let li=0;for(let k=0;k<LGS.length;k++)if(tro>=LGS[k][1])li=k;const nx=LGS[li+1],frac=nx?(tro-LGS[li][1])/(nx[1]-LGS[li][1]):0,f=Math.min(1,(li+frac)/5);
   const hl=[['star','Solo-Bestwert',kfmt(LS.get('bb_best_solo',0)),'g'],['flag','H\u00f6chste Runde',kfmt(s.max_round||0),'c'],['crown','Siege \u00b7 Saison',kfmt(sWins()),'g'],['pct','Siegquote',wr+'%','g']];
   const last=trlog.slice(0,10);
   setTimeout(()=>{rkGet(tro,name,stats.g_arena||0).then(r=>{const e=$('myrk');if(e)e.innerHTML=rkHTML(r,peakR())});fitText(document.querySelector('#pbody .pf-name'),27,14)},0);
   $('pbody').innerHTML='<div class="pf" style="--c:'+L.c+'">'
-  +'<div class="pf-hero"><div class="pf-av2">'+avatar(nm2,myFrame(),112,{emb:1})+'<div id="myrk">'+rkHTML(0,peakR())+'</div></div>'+'<div class="pf-id"><div class="pf-nrow"><div class="pf-name">'+esc(nm2)+'</div></div><div class="pf-lg"><span class="pf-emb3">'+emblem(tro,30,1)+'</span>'+L.name+'</div><div class="pf-chips"><span class="chip">'+ico('trophy')+tro+'</span><span class="chip"><i class="coin"></i>'+coins+'</span><button class="chip pf-ed" id="pfed">\u270e Name</button></div></div></div>'
+  +'<div class="pf-hero"><div class="pf-av2">'+avatar(nm2,myFrame(),112,{emb:1})+'<div id="myrk">'+rkHTML(0,peakR())+'</div></div>'+'<div class="pf-id"><div class="pf-nrow"><div class="pf-name">'+esc(nm2)+'</div></div><div class="pf-lg"><span class="pf-emb3">'+emblem(tro,30,1)+'</span>'+L.name+'</div>'+(xpInit(),lvRow(stats.xp))+'<div class="pf-chips"><span class="chip">'+ico('trophy')+tro+'</span><span class="chip"><i class="coin"></i>'+coins+'</span><button class="chip pf-ed" id="pfed">\u270e Name</button></div></div></div>'
   +'<div class="pf-hl st8">'+hl.map(d=>'<div class="hs8"><img src="img/st_'+d[0]+'.webp" alt=""><b class="'+d[3]+'">'+d[2]+'</b><small>'+d[1]+'</small></div>').join('')+'</div>'
-  +'<div class="pf-card"><div class="pf-h">'+ico('trophy')+'Liga-Weg</div><div class="trk"><div class="ln0"></div><div class="ln1" style="width:calc((100% - 28px)*'+f.toFixed(3)+')"></div>'+LGS.map((g,k)=>'<div class="nd'+(k<=li?' done':'')+(k===li?' on':'')+'" style="left:calc(14px + (100% - 28px)*'+(k/4)+')">'+emblem(g[1]+(g[1]>=1500?0:1),k===li?34:26,1)+g[0]+'</div>').join('')+'</div><small style="color:var(--mut)">'+(nx?'Noch '+(nx[1]-tro)+' Ruhm bis '+nx[0]:'H\u00f6chste Liga erreicht')+'</small></div>'
+  +'<div class="pf-card"><div class="pf-h">'+ico('trophy')+'Liga-Weg</div><div class="trk"><div class="ln0"></div><div class="ln1" style="width:calc((100% - 28px)*'+f.toFixed(3)+')"></div>'+LGS.map((g,k)=>'<div class="nd'+(k<=li?' done':'')+(k===li?' on':'')+'" style="left:calc(14px + (100% - 28px)*'+(k/5)+')">'+emblem(g[1]+(g[1]>=1500?0:1),k===li?34:26,1)+g[0]+'</div>').join('')+'</div><small style="color:var(--mut)">'+(nx?'Noch '+(nx[1]-tro)+' Ruhm bis '+nx[0]:'H\u00f6chste Liga erreicht')+'</small></div>'
   +seasonsHTML()+framesHTML()+'<div class="pf-card"><div class="pf-h">'+ico('brick')+'Solo</div><div class="pf-row"><div><span>Spiele</span>'+fmt(s.g_solo||0)+'</div><div><span>Steine</span>'+fmt(s.bricks||0)+'</div><div><span>TNT</span>'+fmt(s.tnt||0)+'</div><div><span>Extra-B\u00e4lle</span>'+fmt(s.balls||0)+'</div></div></div>'
   +'<div class="pf-card"><div class="pf-h">'+ico('swords')+'Arena</div><div class="pf-row"><div><span>Spiele</span>'+ga+'</div><div><span>Finals</span>'+(s.finale||0)+'</div><div><span>Top 5</span>'+(s.top5||0)+'</div><div><span>Bestwert</span>'+fmt(LS.get('bb_best_arena',0))+'</div></div>'
   +(last.length?'<div class="pf-h" style="margin-top:10px">'+ico('hist')+'Letzte Arenen</div><div class="pf-last">'+last.map(e=>'<span class="pl'+(e.place<=3?' p'+e.place:'')+'">'+e.place+'</span>').join('')+'</div>':'')+'</div></div>';
@@ -1633,7 +1732,7 @@ function showLobby(){lobbyOn=true;paused=true;const o=$('lobby');
   go.onclick=begin;setTimeout(begin,LW)}
 function lvShow(t){vib([40,40,40,40,90]);sp('levelup',.95);const L=league(t);$('lvb').innerHTML='<div class="lv-t">Aufstieg!</div><div class="lv-e">'+emblem(t,160)+'</div><div class="lv-n" style="color:'+L.c+'">'+L.name.split(' ')[0]+'</div><small style="color:var(--mut)">Neue Liga erreicht \u00b7 '+t+' Ruhm</small>';$('lvup').style.setProperty('--c',L.c);$('lvup').classList.add('on');confetti();sfx('win')}
 $('lvx').onclick=()=>$('lvup').classList.remove('on');
-const ROAD=[];for(let m=50;m<=1500;m+=50)ROAD.push({m,r:m%250===0?40:10+(m>=500?3:0)+(m>=1000?5:0)});
+const ROAD=[];for(let m=50;m<=2000;m+=50)ROAD.push({m,r:m%250===0?(m>1500?60:40):10+(m>=500?3:0)+(m>=1000?5:0)+(m>1500?7:0)});
 function roadReady(){const pk=stats.peakAll||0,cl=stats.road||0;return ROAD.filter(x=>x.m<=pk&&x.m>cl)}
 function roadDot(){try{const e=$('rdot');if(e)e.style.display='none';qDot()}catch(e){}}
 function roadClaim(){const rd=roadReady();if(!rd.length)return;const sum=rd.reduce((a,x)=>a+x.r,0);stats.road=rd[rd.length-1].m;LS.set('bb_stats',stats);addCoin(sum);sfx('coin');toast(gi('gift',18)+' Ruhmesweg: +'+sum+' M\u00fcnzen');roadDot();renderTrop();try{if($('start').classList.contains('pq'))renderQuests()}catch(e){}}
@@ -2083,7 +2182,8 @@ async function nmCheck(){try{if(!name||LS.get('bb_nmok','')===name||!window.BA_N
 document.addEventListener('click',e=>{if(e.target&&e.target.id==='pfed'){$('profov').classList.remove('on');$('start').classList.add('nmedit');pane('play');setTimeout(()=>{try{$('nm').focus();$('nm').select()}catch(x){}},60)}});
 // ---------- 1.04: Weiterspielen, Neuigkeiten, Feedback ----------
 $('cgo').onclick=contDo;$('cno').onclick=contGiveUp;
-const NEWS={'1.22.2':['Name bleibt sicher gespeichert \u2013 ein Spielstart kann ihn nicht mehr auf \u201eSpieler\u201c zur\u00fccksetzen','Mutator-Gl\u00fccksrad in der Lobby k\u00fcrzer','Spielerprofil aufger\u00e4umt','Arena-Top-10 zeigt jetzt das Liga-Wappen jedes Spielers, Solo-Liste ohne Sterne','M\u00fcnzen sehen jetzt wie echte M\u00fcnzen aus'],
+const NEWS={'1.23':['Neue h\u00f6chste Liga \u201eUnreal\u201c ab 2000 Ruhm \u2013 mit animiertem Kristall-Wappen und eigenem animierten Profilrahmen','Level 1 bis 100: XP f\u00fcr jedes Arena-Match (mehr f\u00fcr gute Pl\u00e4tze) und jede Solo-Runde \u2013 Level 100 ist ein echtes Langzeit-Ziel','Freunde und Postfach: im Profil \u201e+ Freund hinzuf\u00fcgen\u201c, Anfragen annehmen oder ablehnen, Freundesliste \u00fcber dem Zahnrad','Spielerprofile zeigen jetzt Level und die letzten 5 Arena-Matches','Ruhmesweg geht jetzt bis 2000 Ruhm'],
+'1.22.2':['Name bleibt sicher gespeichert \u2013 ein Spielstart kann ihn nicht mehr auf \u201eSpieler\u201c zur\u00fccksetzen','Mutator-Gl\u00fccksrad in der Lobby k\u00fcrzer','Spielerprofil aufger\u00e4umt','Arena-Top-10 zeigt jetzt das Liga-Wappen jedes Spielers, Solo-Liste ohne Sterne','M\u00fcnzen sehen jetzt wie echte M\u00fcnzen aus'],
 '1.22.1':['Wichtiger Fehler behoben: Ein Arena-Match hat deinen gespeicherten Solo-Spielstand gel\u00f6scht \u2013 jetzt bleibt er erhalten, egal wie viel Arena du spielst'],
 '1.22':['Neue Top-10-Ranglisten f\u00fcr Arena und Solo: goldenes Schild, Wappen f\u00fcr Platz 1\u20133 und Pfeile, wer seit gestern auf- oder abgestiegen ist','Gegner wie echte Spieler: jeder hat seinen eigenen Spielstil \u2013 Sprinter, Aufholjagd im Finale, Zocker mit Combos, Nervenstarke \u2013 manche spielen nach echten Spielverl\u00e4ufen','Deine Matches z\u00e4hlen: wen du schl\u00e4gst, der verliert Ruhm und f\u00e4llt in der Rangliste','Profile zeigen, wann jemand zuletzt aktiv war','Namen: jeder Name nur einmal, \u00e4ndern 1\u00d7 pro Tag \u2013 deine Punkte wandern immer mit','Rang-Abzeichen gibt es nur f\u00fcr die Arena','Arena schneller: erste Runde und Finale jetzt je 25 statt 30 Sekunden','Der Mutator wird in der Lobby wie ein Gl\u00fccksrad ausgelost','Arena-B\u00e4lle wechseln jedes Match \u2013 jetzt auch bei sehr vielen B\u00e4llen sichtbar'],
 '1.21.1':['Arena-Top-10 nach Ruhm jetzt wirklich auf der Startseite sichtbar (unter Spielen nach unten scrollen)'],
@@ -2103,7 +2203,7 @@ $('fbs').onclick=async()=>{const t=($('fbt').value||'').trim(),m=$('fbm');if(t.l
   try{await window.BA_NET.feedback({kind:fbKind,text:t.slice(0,2000),version:window.BA_VERSION||'',device:(navigator.userAgent||'').slice(0,300)+' \u00b7 '+innerWidth+'x'+innerHeight,mode:(arena?'arena':mode)+(state?' \u00b7 '+state:'')+' \u00b7 Runde '+round});
     $('fbt').value='';m.style.color='#6df2a0';m.textContent='Danke! Dein Feedback ist angekommen.';setTimeout(()=>$('fbov').classList.remove('on'),1600)}
   catch(e){m.style.color='#ff8a8a';m.textContent='Senden hat nicht geklappt. Bitte sp\u00e4ter nochmal versuchen.';$('fbs').disabled=false}};
-try{$('verl').textContent=window.BA_VERSION||''}catch(e){}skLoad();setTimeout(()=>ghostPrefetch(false),3000);setTimeout(()=>{try{if(window.BA_NET&&window.BA_NET.tick)window.BA_NET.tick().then(()=>botPrefetch())}catch(e){}profSync();nmCheck()},6000);document.querySelectorAll('.seg[data-m=arena]').forEach(b=>b.addEventListener('click',()=>ghostPrefetch(false)));
+try{$('verl').textContent=window.BA_VERSION||''}catch(e){}skLoad();setTimeout(()=>ghostPrefetch(false),3000);setTimeout(()=>{try{if(window.BA_NET&&window.BA_NET.tick)window.BA_NET.tick().then(()=>botPrefetch())}catch(e){}profSync();nmCheck();frLoad()},6000);document.querySelectorAll('.seg[data-m=arena]').forEach(b=>b.addEventListener('click',()=>ghostPrefetch(false)));
 fit();reset();state='aim';requestAnimationFrame(loop);
 new ResizeObserver(fit).observe($('wrap'));
 })();

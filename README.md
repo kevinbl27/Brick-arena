@@ -13,6 +13,7 @@ Updates werden mit Claude gebaut und hier hochgeladen.
 
 | Version | Datum | Was ist neu |
 | --- | --- | --- |
+| 1.23 | 24.12.2026 | Liga Unreal ab 2000 Ruhm (animiertes Wappen + Rahmen), Level 1–100 mit XP, Freunde + Postfach (über dem Zahnrad, ohne Chat), letzte 5 Arena-Matches im Profil, Ruhmesweg bis 2000 – braucht sql/update-1.23.sql |
 | 1.22.2 | 24.12.2026 | Spielstart überschreibt den Namen nicht mehr (kein „Spieler“, keine Kürzung auf 14 Zeichen), Mutator-Glücksrad ca. 2,4 s, „Rahmen: …“ im Profil entfernt |
 | 1.22.1 | 24.12.2026 | Fehler behoben: Ende eines Arena-Matches hat den Solo-Spielstand gelöscht |
 | 1.22 | 24.12.2026 | Top-10-Ranglisten (Arena + Solo) im Prunk-Design mit Auf-/Abstiegspfeilen; Bots 2.0 (Spielstile, Ghost-Verläufe, Matches zählen für Bots, zuletzt aktiv, Pausen, echtere Namen); Namen eindeutig, 1× pro Tag ändern, Punkte wandern mit; Rang-Abzeichen nur Arena; Emblem-Punkt ausgeblendet, Arena 25 s Start/Finale, Mutator-Glücksrad, Ball-Designs bis 320 Bälle – braucht sql/update-1.22.sql |
