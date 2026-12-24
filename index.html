@@ -1675,7 +1675,9 @@ function openProf(){const L=league(tro),s=stats,nm2=($('nm').value||'').trim()||
   +(last.length?'<div class="pf-h" style="margin-top:10px">'+ico('hist')+'Letzte Arenen</div><div class="pf-last">'+last.map(e=>'<span class="pl'+(e.place<=3?' p'+e.place:'')+'">'+e.place+'</span>').join('')+'</div>':'')+'</div></div>';
   $('profov').scrollTop=0;$('profov').classList.add('on');accLoad()}
 // ---------- 1.24: Konto (freiwillig): Spielstand mit E-Mail sichern ----------
-let ACC=null;async function accLoad(){try{if(window.BA_NET&&window.BA_NET.acc)ACC=await window.BA_NET.acc()}catch(e){}const c=$('accc');if(c)c.innerHTML=accCard();const c2=$('bkacc');if(c2)c2.innerHTML=accCard();accHint()}
+// Konto-Login erst einschalten, wenn in Supabase E-Mail-Code + E-Mail-Versand eingerichtet sind
+const ACC_ON=false;
+let ACC=null;async function accLoad(){if(!ACC_ON){const c=$('accc');if(c)c.style.display='none';const c2=$('bkacc');if(c2)c2.style.display='none';return}try{if(window.BA_NET&&window.BA_NET.acc)ACC=await window.BA_NET.acc()}catch(e){}const c=$('accc');if(c)c.innerHTML=accCard();const c2=$('bkacc');if(c2)c2.innerHTML=accCard();accHint()}
 function accCard(){if(!window.BA_NET)return '<div class="pf-h">'+gi('cloud',16)+' Spielstand</div><small style="color:var(--mut)">Konto gibt es nur in der Online-Version.</small>';
   if(ACC&&!ACC.anon)return '<div class="acccard"><div><div class="pf-h" style="margin:0">\u2705 Spielstand gesichert</div><small>'+esc(ACC.email)+'</small></div></div>';
   return '<div class="acccard"><div><div class="pf-h" style="margin:0">'+gi('cloud',16)+' Spielstand sichern</div><small>Mit E-Mail \u2013 auch auf neuem Handy weiterspielen. +100 <i class="coin"></i></small></div><button class="btn" data-acc="link">Sichern</button></div><button class="lnk" data-acc="login" style="background:none;border:0;color:var(--acc);font:inherit;font-size:13px;text-decoration:underline;padding:6px 0 0;cursor:pointer">Ich habe schon ein Konto</button>'}
@@ -1745,7 +1747,7 @@ function bkParse(s){s=String(s||'').replace(/[\s\u200B-\u200D\u2060\uFEFF]+/g,''
   if(!o||typeof o!=='object'||typeof o.coins!=='number')throw new Error('Der Code enth\u00e4lt keinen Spielstand.');
   const bad=v=>typeof v==='string'?/[<>"&]/.test(v)||v.length>60:Array.isArray(v)?v.some(bad):v&&typeof v==='object'?Object.values(v).some(bad):typeof v==='number'?!isFinite(v):false;
   if(bad(o))throw new Error('Der Code enth\u00e4lt ung\u00fcltige Daten.');return o}
-function openBk(){$('gmenu').classList.remove('on');{const e=$('bkacc');if(e){e.style.display=window.BA_NET?'':'none';e.innerHTML=accCard();accLoad()}}$('bkout').value=bkCode();$('bkin').value='';$('bkmsg').textContent='';$('bkld').textContent='Spielstand laden';delete $('bkld').dataset.ok;$('bkov').scrollTop=0;$('bkov').classList.add('on')}
+function openBk(){$('gmenu').classList.remove('on');{const e=$('bkacc');if(e){e.style.display=window.BA_NET&&ACC_ON?'':'none';e.innerHTML=accCard();accLoad()}}$('bkout').value=bkCode();$('bkin').value='';$('bkmsg').textContent='';$('bkld').textContent='Spielstand laden';delete $('bkld').dataset.ok;$('bkov').scrollTop=0;$('bkov').classList.add('on')}
 $('bkin').addEventListener('input',()=>{const e=$('bkin'),v=e.value,m=v.match(/^\s*ba([12])\s*[:\uFF1A;]?/i);if(m&&!v.startsWith('BA'+m[1]+':'))e.value='BA'+m[1]+':'+v.slice(m[0].length).trim()});
 $('bkx').onclick=()=>$('bkov').classList.remove('on');
 $('bkcp').onclick=async()=>{const t=$('bkout');let ok=false;try{await navigator.clipboard.writeText(t.value);ok=true}catch(e){try{t.focus();t.select();ok=document.execCommand('copy')}catch(e2){}}$('bkcp').innerHTML=ok?gi('shield',18)+' Kopiert':'Code markiert \u2013 jetzt kopieren';setTimeout(()=>{$('bkcp').textContent='Code kopieren'},2500)};
