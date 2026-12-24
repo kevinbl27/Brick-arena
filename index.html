@@ -304,6 +304,7 @@ body:has(#start.on) #frb{display:grid}body:has(#over.on) #frb,body:has(#frov.on)
 .frok{background:#2fbf71;color:#fff}.frno{background:rgba(255,255,255,.12);color:#fff}
 .frdel{background:transparent;color:rgba(255,255,255,.35);width:auto;padding:0 6px;font-size:12px}.frdel.sure{color:#ff8a8a}
 .frmsg{font-size:11px;color:#ffe08a;font-weight:700;white-space:nowrap}
+.tmm{padding:12px;border-radius:14px;background:linear-gradient(135deg,rgba(255,210,63,.2),rgba(255,90,90,.12));border:1px solid rgba(255,210,63,.5);margin-bottom:8px;text-align:center}.tmm b{font-size:16px;color:#ffe08a}.tmm p{margin:6px 0 10px;font-size:12.5px;line-height:1.45;color:#e8ecff}.tmm .btn{padding:8px 16px;font-size:14px;display:inline-flex;align-items:center;gap:6px}
 .frm{text-align:center;color:var(--mut);padding:24px 10px;font-size:13px;line-height:1.5}
 .pvfr{margin-top:12px;width:100%;text-align:center;font-size:13px;color:var(--mut)}.pvfr.ok{color:#6df2a0;font-weight:800}
 button.pvfr{color:#1a1240;padding:10px}
@@ -862,8 +863,8 @@ body:has(#over.on) #elb{display:none!important}
   </div>
 </div>
 </div>
-<script>window.BA_VERSION="1.23.1";</script>
-<script src="js/cloud.js?v=1.23.1"></script>
+<script>window.BA_VERSION="1.23.2";</script>
+<script src="js/cloud.js?v=1.23.2"></script>
 <script>
 (()=>{
 const COLS=8,ROWS=11,C=document.getElementById('c');let X=C.getContext('2d');
@@ -950,10 +951,14 @@ async function openProfile(id,nm,sc){const o=$('pvov'),b=$('pvb');if(!o||!b)retu
   setTimeout(pvFit,0);if(d)d.pid=id;b.innerHTML=d?profHTML(d):profHTML(tmp,window.BA_NET?'Dieser Spieler hat noch kein Profil \u2013 er muss erst einmal mit der neuen Version spielen.':'Profile gibt es nur in der Online-Version.')}
 document.addEventListener('click',e=>{const r=e.target.closest&&e.target.closest('#lb [data-pid],#lb2 [data-pid],#ptrop [data-pid]');if(!r)return;openProfile(r.dataset.pid,r.dataset.n||'Spieler',r.dataset.sc)});
 $('pvx').onclick=()=>$('pvov').classList.remove('on');$('pvov').addEventListener('click',e=>{if(e.target.id==='pvov')$('pvov').classList.remove('on')});
+// 1.23.2: Nachrichten vom Brick-Team im Postfach (z. B. Weihnachtsgeschenk) \u2013 jede nur einmal pro Spieler
+const TEAMMSG=[{id:'xmas26',from:Date.UTC(2026,11,23),to:Date.UTC(2027,0,7),t:'\ud83c\udf84 Frohe Weihnachten!',m:'Das ganze Brick-Team w\u00fcnscht dir frohe Weihnachten und sch\u00f6ne Feiertage. Danke, dass du Brick Arena spielst! Als kleines Geschenk bekommst du 100 M\u00fcnzen.',coins:100}];
+function tmOpen(){const n=Date.now(),got=stats.tmsg||{};return TEAMMSG.filter(x=>n>=x.from&&n<x.to&&!got[x.id])}
+function tmClaim(id){const x=TEAMMSG.find(y=>y.id===id);if(!x)return;stats.tmsg=stats.tmsg||{};if(stats.tmsg[id])return;stats.tmsg[id]=Date.now();stSave();if(x.coins){addCoin(x.coins);try{sfx('coin')}catch(e){}toast(gi('gift',18)+' +'+x.coins+' M\u00fcnzen vom Brick-Team!')}frBadge();frRender()}
 // 1.23: Freunde und Postfach (kein Chat) – Knopf über dem Zahnrad im Startmenü
 let FR={list:[],at:0,ok:false},frTab='f';
 async function frLoad(){try{if(!window.BA_NET||!window.BA_NET.friends)return;const l=await window.BA_NET.friends();if(Array.isArray(l)){FR={list:l,at:Date.now(),ok:true};frBadge();if($('frov').classList.contains('on'))frRender()}}catch(e){}}
-function frNew(){return FR.list.filter(f=>(f.st==='pending'&&f.dir==='in')||f.new)}
+function frNew(){return FR.list.filter(f=>(f.st==='pending'&&f.dir==='in')||f.new).concat(tmOpen())}
 function frBadge(){const n=frNew().length,b=$('frb');if(b){b.querySelector('b').textContent=n?String(n):'';b.classList.toggle('hasn',n>0)}const d=$('frpd');if(d)d.textContent=n?String(n):''}
 function frOf(id){return FR.list.find(f=>f.pid===id)}
 function frBtnHTML(d){if(!d||d.self||!d.pid||!FR.ok)return '';const f=frOf(d.pid);
@@ -961,17 +966,19 @@ function frBtnHTML(d){if(!d||d.self||!d.pid||!FR.ok)return '';const f=frOf(d.pid
   return '<button class="btn pvfr" data-frq="'+esc(d.pid)+'">+ Freund hinzufügen</button>'}
 function frRow(f){const L=league(f.tro||0);return '<div class="frr" data-pid="'+esc(f.pid)+'" data-n="'+esc(f.name).replace(/"/g,'&quot;')+'" data-sc="'+(f.tro||0)+'">'+avatar(f.name,f.fr||'basic',38)+'<div class="frn"><b>'+esc(f.name)+'</b><small>'+emblem(f.tro||0,16,1)+L.name+' · '+nf(f.tro||0)+(f.la?' · '+laTxt(f.la):'')+'</small></div>'}
 function frRender(){const b=$('frbody');if(!b)return;document.querySelectorAll('#frov .frt button').forEach(x=>x.classList.toggle('on',x.dataset.ft===frTab));
+  const tm=tmOpen(),tmH=tm.length?'<div class="frh">Vom Brick-Team</div>'+tm.map(x=>'<div class="tmm"><b>'+x.t+'</b><p>'+x.m+'</p>'+(x.coins?'<button class="btn" data-tmc="'+x.id+'"><i class="coin"></i>'+x.coins+' M\u00fcnzen abholen</button>':'')+'</div>').join(''):'';
+  if(!FR.ok&&frTab==='p'&&tm.length){b.innerHTML=tmH;return}
   if(!FR.ok){b.innerHTML='<div class="frm">'+(window.BA_NET?'Wird geladen …':'Freunde gibt es nur in der Online-Version.')+'</div>';return}
   if(frTab==='f'){const l=FR.list.filter(f=>f.st==='ok');b.innerHTML=l.length?l.map(f=>frRow(f)+'<button class="frdel" data-frx="'+f.id+'" aria-label="Entfernen">✕</button></div>').join(''):'<div class="frm">Noch keine Freunde.<br><small>Tippe in einer Rangliste auf einen Namen und dann auf „+ Freund hinzufügen“.</small></div>';return}
   const inc=FR.list.filter(f=>f.st==='pending'&&f.dir==='in'),acc=FR.list.filter(f=>f.new),out=FR.list.filter(f=>f.st==='pending'&&f.dir==='out');let h='';
   if(inc.length)h+='<div class="frh">Freundschaftsanfragen</div>'+inc.map(f=>frRow(f)+'<span class="fra"><button class="frok" data-fra="'+f.id+'">✓</button><button class="frno" data-frd="'+f.id+'">✕</button></span></div>').join('');
   if(acc.length)h+='<div class="frh">Neu</div>'+acc.map(f=>frRow(f)+'<span class="frmsg">hat angenommen 🎉</span></div>').join('');
   if(out.length)h+='<div class="frh">Gesendet</div>'+out.map(f=>frRow(f)+'<span class="frmsg">wartet …</span></div>').join('');
-  b.innerHTML=h||'<div class="frm">Dein Postfach ist leer.</div>';
+  b.innerHTML=(tmH+h)||'<div class="frm">Dein Postfach ist leer.</div>';
   if(acc.length){clearTimeout(frRender.t);frRender.t=setTimeout(()=>{try{window.BA_NET.friendsSeen().then(frLoad)}catch(e){}},2500)}}
 function frOpen(){$('frov').classList.add('on');frTab=frNew().length?'p':'f';frRender();frLoad()}
 $('frb').onclick=()=>{try{sfx('tab')}catch(e){}frOpen()};$('frx').onclick=()=>$('frov').classList.remove('on');
-document.addEventListener('click',async e=>{const t=e.target.closest&&e.target.closest('[data-ft],[data-frq],[data-fra],[data-frd],[data-frx],#frov .frr');if(!t)return;
+document.addEventListener('click',async e=>{if(e.target.closest&&e.target.closest('[data-tmc]')){tmClaim(e.target.closest('[data-tmc]').dataset.tmc);return}const t=e.target.closest&&e.target.closest('[data-ft],[data-frq],[data-fra],[data-frd],[data-frx],#frov .frr');if(!t)return;
   if(t.dataset.ft){frTab=t.dataset.ft;frRender();return}
   if(t.dataset.frq){t.disabled=true;let r='offline';try{r=await window.BA_NET.friendAdd(t.dataset.frq)}catch(x){}
     toast(r==='sent'?'Freundschaftsanfrage gesendet':r==='ok'?'Ihr seid jetzt Freunde! 🎉':r==='already'?'Schon angefragt':r==='limit'?'Zu viele Anfragen – versuch es später nochmal':'Das hat gerade nicht geklappt');
@@ -2183,7 +2190,8 @@ async function nmCheck(){try{if(!name||LS.get('bb_nmok','')===name||!window.BA_N
 document.addEventListener('click',e=>{if(e.target&&e.target.id==='pfed'){$('profov').classList.remove('on');$('start').classList.add('nmedit');pane('play');setTimeout(()=>{try{$('nm').focus();$('nm').select()}catch(x){}},60)}});
 // ---------- 1.04: Weiterspielen, Neuigkeiten, Feedback ----------
 $('cgo').onclick=contDo;$('cno').onclick=contGiveUp;
-const NEWS={'1.23.1':['\ud83c\udf84 Frohe Weihnachten vom Brick-Team! Danke, dass ihr Brick Arena spielt \u2013 habt sch\u00f6ne Feiertage und viel Spa\u00df beim Zocken!','Im Profil hei\u00dft der kleine Knopf jetzt \u201eName bearbeiten\u201c','Profilkarte passt jetzt auch auf kleinen Handys komplett (Name, Level, Liga)','Kleine Fehler behoben'],
+const NEWS={'1.23.2':['\ud83c\udf81 Schau ins Postfach (Knopf \u00fcber dem Zahnrad): Das Brick-Team hat dir ein Weihnachtsgeschenk geschickt \u2013 100 M\u00fcnzen!'],
+'1.23.1':['\ud83c\udf84 Frohe Weihnachten vom Brick-Team! Danke, dass ihr Brick Arena spielt \u2013 habt sch\u00f6ne Feiertage und viel Spa\u00df beim Zocken!','Im Profil hei\u00dft der kleine Knopf jetzt \u201eName bearbeiten\u201c','Profilkarte passt jetzt auch auf kleinen Handys komplett (Name, Level, Liga)','Kleine Fehler behoben'],
 '1.23':['Neue h\u00f6chste Liga \u201eUnreal\u201c ab 2000 Ruhm \u2013 mit animiertem Kristall-Wappen und eigenem animierten Profilrahmen','Level 1 bis 100: XP f\u00fcr jedes Arena-Match (mehr f\u00fcr gute Pl\u00e4tze) und jede Solo-Runde \u2013 Level 100 ist ein echtes Langzeit-Ziel','Freunde und Postfach: im Profil \u201e+ Freund hinzuf\u00fcgen\u201c, Anfragen annehmen oder ablehnen, Freundesliste \u00fcber dem Zahnrad','Spielerprofile zeigen jetzt Level und die letzten 5 Arena-Matches','Ruhmesweg geht jetzt bis 2000 Ruhm'],
 '1.22.2':['Name bleibt sicher gespeichert \u2013 ein Spielstart kann ihn nicht mehr auf \u201eSpieler\u201c zur\u00fccksetzen','Mutator-Gl\u00fccksrad in der Lobby k\u00fcrzer','Spielerprofil aufger\u00e4umt','Arena-Top-10 zeigt jetzt das Liga-Wappen jedes Spielers, Solo-Liste ohne Sterne','M\u00fcnzen sehen jetzt wie echte M\u00fcnzen aus'],
 '1.22.1':['Wichtiger Fehler behoben: Ein Arena-Match hat deinen gespeicherten Solo-Spielstand gel\u00f6scht \u2013 jetzt bleibt er erhalten, egal wie viel Arena du spielst'],
@@ -2205,7 +2213,7 @@ $('fbs').onclick=async()=>{const t=($('fbt').value||'').trim(),m=$('fbm');if(t.l
   try{await window.BA_NET.feedback({kind:fbKind,text:t.slice(0,2000),version:window.BA_VERSION||'',device:(navigator.userAgent||'').slice(0,300)+' \u00b7 '+innerWidth+'x'+innerHeight,mode:(arena?'arena':mode)+(state?' \u00b7 '+state:'')+' \u00b7 Runde '+round});
     $('fbt').value='';m.style.color='#6df2a0';m.textContent='Danke! Dein Feedback ist angekommen.';setTimeout(()=>$('fbov').classList.remove('on'),1600)}
   catch(e){m.style.color='#ff8a8a';m.textContent='Senden hat nicht geklappt. Bitte sp\u00e4ter nochmal versuchen.';$('fbs').disabled=false}};
-try{$('verl').textContent=window.BA_VERSION||''}catch(e){}skLoad();setTimeout(()=>ghostPrefetch(false),3000);setTimeout(()=>{try{if(window.BA_NET&&window.BA_NET.tick)window.BA_NET.tick().then(()=>botPrefetch())}catch(e){}profSync();nmCheck();frLoad()},6000);document.querySelectorAll('.seg[data-m=arena]').forEach(b=>b.addEventListener('click',()=>ghostPrefetch(false)));
+try{$('verl').textContent=window.BA_VERSION||''}catch(e){}skLoad();setTimeout(()=>ghostPrefetch(false),3000);setTimeout(()=>{try{if(window.BA_NET&&window.BA_NET.tick)window.BA_NET.tick().then(()=>botPrefetch())}catch(e){}profSync();nmCheck();frLoad()},6000);setTimeout(()=>{try{frBadge()}catch(e){}},800);document.querySelectorAll('.seg[data-m=arena]').forEach(b=>b.addEventListener('click',()=>ghostPrefetch(false)));
 fit();reset();state='aim';requestAnimationFrame(loop);
 new ResizeObserver(fit).observe($('wrap'));
 })();

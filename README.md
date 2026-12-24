@@ -13,6 +13,7 @@ Updates werden mit Claude gebaut und hier hochgeladen.
 
 | Version | Datum | Was ist neu |
 | --- | --- | --- |
+| 1.23.2 | 24.12.2026 | Team-Nachricht im Postfach: Frohe Weihnachten + 100 Münzen (einmal pro Spieler, bis 6.1.) |
 | 1.23.1 | 24.12.2026 | Weihnachtsgruß, „✎ Name bearbeiten“ im Profil, Profilkarte passt auf kleine Handys |
 | 1.23 | 24.12.2026 | Liga Unreal ab 2000 Ruhm (animiertes Wappen + Rahmen), Level 1–100 mit XP, Freunde + Postfach (über dem Zahnrad, ohne Chat), letzte 5 Arena-Matches im Profil, Ruhmesweg bis 2000 – braucht sql/update-1.23.sql |
 | 1.22.2 | 24.12.2026 | Spielstart überschreibt den Namen nicht mehr (kein „Spieler“, keine Kürzung auf 14 Zeichen), Mutator-Glücksrad ca. 2,4 s, „Rahmen: …“ im Profil entfernt |
