@@ -5,7 +5,7 @@
   if (window.claude) return; // auf claude.ai: dortige Cloud verwenden
   var URL = 'https://npqobgbynwbprbcwicji.supabase.co';
   var KEY = 'sb_publishable_ps7DyHnLme_g7o8YNOijIw_gBiLjg7M';
-  var LIB = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js';
+  var LIB = 'js/supabase-2.121.0.js';
 
   function loadLib() {
     return new Promise(function (res) {

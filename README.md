@@ -13,6 +13,7 @@ Updates werden mit Claude gebaut und hier hochgeladen.
 
 | Version | Datum | Was ist neu |
 | --- | --- | --- |
+| 1.26 | 24.12.2026 | Animierter Ladebildschirm (js/boot.js, Higgsfield-Hintergrund), E-Mail-Login an (Resend + Supabase SMTP), Impressum & Datenschutz, Schrift und supabase-js selbst gehostet (kein Google Fonts/jsDelivr), Shop-Video größer, Shop-Musik leiser, Arena ohne Weltwechsel |
 | 1.25.1 | 24.12.2026 | Eigener Platz unter der Top 10 (sql/rang-solo.sql), Shop ohne Glanzstreifen + leise Shop-Musik + Video halb so hoch, linke Knöpfe kleiner, Freundes-Status bei zweitem Konto, Solo-Basic-Welt ab Winter-Ende (WINTER_ON) |
 | 1.25 | 24.12.2026 | Shop-Vorschau (nur ansehen, keine Preise, nichts kaufbar) mit Gameplay-Video, Knopf über Freunde; Bots in der Solo-Top-10 (sql/bots-solo.sql); enthält 1.24.1 (Liga-Balance) |
 | 1.24.1 | 24.12.2026 | Ligen schwerer: weniger Ruhm/mehr Abzug ab Gold, Gegner ab oberem Gold stärker, Serienbonus ab Meister kleiner (sql/update-1.24.1.sql) |
