@@ -101,7 +101,13 @@
       var q2 = await sb.from('scores').select('user_id,name,score,round').eq('mode', name).order('score', { ascending: false }).limit(80);
       if (q2.error) throw q2.error;
       var seen = {}, out = [];
-      q2.data.forEach(function (r) { if (seen[r.user_id] || out.length >= 10) return; seen[r.user_id] = 1; out.push({ id: myId(c, r.user_id), data: function () { return { name: r.name, score: r.score, round: r.round }; } }); });
+      q2.data.forEach(function (r) { if (seen[r.user_id] || out.length >= 10) return; seen[r.user_id] = 1; out.push({ id: myId(c, r.user_id), s: r.score, data: function () { return { name: r.name, score: r.score, round: r.round }; } }); });
+      // 1.25: Bots spielen auch Solo (eher schwach) und stehen mit in der Solo-Top-10
+      if (name === 'solo') { try {
+        var qs = await sb.from('bots').select('id,name,best_solo,max_round').gt('best_solo', 0).order('best_solo', { ascending: false }).limit(10);
+        if (!qs.error && qs.data) qs.data.forEach(function (r) { out.push({ id: 'bot:' + r.id, s: r.best_solo, data: function () { return { name: r.name, score: r.best_solo, round: r.max_round }; } }); });
+        out.sort(function (a, b) { return b.s - a.s; }); out = out.slice(0, 10);
+      } catch (e) {} }
       return out;
     }
     function collection(name) {
