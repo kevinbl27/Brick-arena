@@ -874,7 +874,7 @@ body:has(#over.on) #elb{display:none!important}
 .buy.eur{background:linear-gradient(180deg,#7dff9a,#1fbf5a);box-shadow:0 3px 0 #108040,0 6px 14px rgba(40,200,100,.35);color:#053a18}
 .buy.gold{background:linear-gradient(180deg,#fff3b0,#ffc93c);box-shadow:0 3px 0 #b07a10,0 6px 14px rgba(255,200,60,.35);color:#5a2a00}
 .ds-offer{position:relative;border-radius:22px;padding:14px;margin-top:4px;background:linear-gradient(135deg,#ff7ad9 0%,#8a5cff 45%,#2b7bff 100%);box-shadow:0 10px 26px rgba(140,90,255,.45);overflow:hidden;text-align:left}
-.ds-offer::before{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.35) 50%,transparent 60%) -150% 0/250% 100% no-repeat;animation:dsShine 4s ease-in-out infinite}
+
 .ds-offer b.t{font-size:21px;display:block;text-shadow:0 2px 6px rgba(0,0,0,.35)}
 .ds-offer .cd{font-size:12.5px;background:rgba(0,0,0,.3);display:inline-block;padding:2px 8px;border-radius:999px;margin:4px 0 8px}
 .ds-offer .its{display:flex;gap:8px;margin:6px 0 10px}
@@ -1785,7 +1785,7 @@ const DSI={
  em:[{k:'phoenix',n:'Phönix',p:250,r:'l'},{k:'wolf',n:'Frostwolf',p:200,r:'e'},{k:'loewe',n:'Löwenkönig',p:250,r:'l'},{k:'drache',n:'Drache',p:200,r:'e'},{k:'schaedel',n:'Piratenkönig',p:150,r:'s'},{k:'blitz',n:'Blitzschild',p:120,r:'s'},{k:'komet',n:'Komet',p:150,r:'s'},{k:'krake',n:'Krake',p:200,r:'e'}]};
 let dsTab='offer';
 function dsArt(cls,src,rc){const sp=[[18,22],[78,30],[30,80],[70,74]].map((q,i)=>'<i class="sp" style="left:'+q[0]+'%;top:'+q[1]+'%;animation-delay:'+(i*.6)+'s"></i>').join('');
-  return '<div class="ds-art '+cls+'" style="--m:url('+src+')"><img src="'+src+'" alt="" loading="lazy">'+(cls==='fr'?'<span class="av">'+esc((Array.from((($('nm').value||'').trim()||'K'))[0]||'K').toUpperCase())+'</span>':'')+'<i class="shn"></i>'+sp+'</div>'}
+  return '<div class="ds-art '+cls+'" style="--m:url('+src+')"><img src="'+src+'" alt="" loading="lazy">'+(cls==='fr'?'<span class="av">'+esc((Array.from((($('nm').value||'').trim()||'K'))[0]||'K').toUpperCase())+'</span>':'')+''+sp+'</div>'}
 function dsCard(it,cls,dir){const r=RAR[it.r],src='img/shop/'+dir+'_'+it.k+'.webp';
   if(cls==='bg')return '<div class="ds-card ds-bg" style="--rc:'+r[1]+'"><span class="bgi" style="--b:url(img/shop/bgs_'+it.k+'.webp)"></span><span class="rar">'+r[0]+'</span><span class="nm">'+it.n+'</span>'+SOON+'</div>';
   return '<div class="ds-card" style="--rc:'+r[1]+'"><span class="rar">'+r[0]+'</span>'+dsArt(cls,src,r[1])+'<span class="nm">'+it.n+'</span>'+SOON+'</div>'}
