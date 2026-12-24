@@ -960,7 +960,8 @@ function avatar(n,fid,sz,o){o=o||{};const f=frameOf(fid),ini=esc((Array.from(Str
   const rr=f.h[2]*1.05;return '<span class="av f-'+f.id+(o.cls?' '+o.cls:'')+'" style="'+st+'"><span class="avi" style="left:'+((f.h[0]-rr)*100).toFixed(1)+'%;top:'+((f.h[1]-rr)*100).toFixed(1)+'%;width:'+(rr*200).toFixed(1)+'%;height:'+(rr*200).toFixed(1)+'%"><b>'+ini+'</b></span><img class="avf" src="img/'+f.img+'.webp" alt="" draggable="false">'+em+'</span>'}
 // Bots tragen Rahmen passend zu ihrer Liga (die meisten Basic, wenige seltene)
 // 1.18.2: Rahmen sind selten \u2013 fast alle Bots tragen Basic, seltene Rahmen erst ab Diamant/Meister
-const BFW=[[.94,.04,.02,0,0,0,0],[.87,.07,.05,.01,0,0,0],[.75,.11,.09,.035,.01,.005,0],[.58,.15,.13,.08,.03,.025,.005],[.42,.15,.14,.12,.07,.06,.04,0],[.25,0,.13,.14,.12,.12,.12,.12]];
+// 1.25: Bots tragen \u00f6fter Rahmen (gleiche Verteilung wie in der Datenbank, sql/bots-realistisch.sql)
+const BFW=[[.45,.25,.15,.10,0,.05,0,0],[.30,.25,.18,.17,0,.10,0,0],[.18,.20,.18,.30,0,.14,0,0],[.10,.12,.14,.20,.26,.18,0,0],[.05,.04,.06,.15,.25,.15,.30,0],[0,0,.03,.05,.10,.12,.25,.45]];
 function botFrame(t){const w=BFW[tierNo(t)];let r=Math.random(),k=0;for(;k<w.length-1;k++){if(r<w[k])break;r-=w[k]}return FRAMES[k].id}
 function fit(){dpr=Math.min(devicePixelRatio||1,2);// 1.24: max. 2x Pixel – deutlich fl\u00fcssiger auf 3x-Handys
 const r=C.getBoundingClientRect();W=r.width;H=r.height;C.width=W*dpr;C.height=H*dpr;CF.width=C.width;CF.height=C.height;
