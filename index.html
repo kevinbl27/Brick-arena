@@ -262,6 +262,10 @@ body:has(#over.on) #snd{display:none}
 #cgo:disabled{opacity:.5}
 #newsov,#fbov{z-index:9;justify-content:center}
 #pvov{z-index:10;justify-content:center;gap:12px}
+/* 1.22.2: echte M\u00fcnzen (Higgsfield-M\u00fcnze) statt goldener Kugel */
+.coin{background:url(img/it_muenze.webp) center/contain no-repeat!important;border-radius:0!important;box-shadow:none!important;filter:drop-shadow(0 1px 2px rgba(0,0,0,.45))}
+/* 1.22.2: \u201e\u270e Name\u201c klein unten rechts in die Ecke der Profilkarte */
+#pbody .pf-hero{padding-bottom:30px}#pbody .pf-lg{display:flex;align-items:center;gap:6px}#pbody .pf-emb3{display:inline-grid;flex:none}#pbody .pf-hero #pfed{position:absolute;right:10px;bottom:7px;font-size:10.5px;padding:2px 9px;opacity:.85;z-index:2}
 #lbmut.spin .mi>*{animation:mspin .14s ease-in-out infinite}
 #lbmut.spin b{opacity:.85;filter:blur(.3px)}
 @keyframes mspin{0%{transform:translateY(-35%) scale(.85);opacity:.4}50%{transform:none;opacity:1}100%{transform:translateY(35%) scale(.85);opacity:.4}}
@@ -1518,7 +1522,7 @@ function openProf(){const L=league(tro),s=stats,nm2=($('nm').value||'').trim()||
   const last=trlog.slice(0,10);
   setTimeout(()=>{rkGet(tro,name,stats.g_arena||0).then(r=>{const e=$('myrk');if(e)e.innerHTML=rkHTML(r,peakR())});fitText(document.querySelector('#pbody .pf-name'),27,14)},0);
   $('pbody').innerHTML='<div class="pf" style="--c:'+L.c+'">'
-  +'<div class="pf-hero"><div class="pf-av2">'+avatar(nm2,myFrame(),112,{emb:1})+'<div id="myrk">'+rkHTML(0,peakR())+'</div></div>'+'<div class="pf-id"><div class="pf-nrow"><div class="pf-name">'+esc(nm2)+'</div><span class="pf-emb2">'+emblem(tro,46)+'</span></div><div class="pf-lg">'+L.name+'</div><div class="pf-chips"><span class="chip">'+ico('trophy')+tro+'</span><span class="chip"><i class="coin"></i>'+coins+'</span><button class="chip pf-ed" id="pfed">\u270e Name</button></div></div></div>'
+  +'<div class="pf-hero"><div class="pf-av2">'+avatar(nm2,myFrame(),112,{emb:1})+'<div id="myrk">'+rkHTML(0,peakR())+'</div></div>'+'<div class="pf-id"><div class="pf-nrow"><div class="pf-name">'+esc(nm2)+'</div></div><div class="pf-lg"><span class="pf-emb3">'+emblem(tro,30,1)+'</span>'+L.name+'</div><div class="pf-chips"><span class="chip">'+ico('trophy')+tro+'</span><span class="chip"><i class="coin"></i>'+coins+'</span><button class="chip pf-ed" id="pfed">\u270e Name</button></div></div></div>'
   +'<div class="pf-hl st8">'+hl.map(d=>'<div class="hs8"><img src="img/st_'+d[0]+'.webp" alt=""><b class="'+d[3]+'">'+d[2]+'</b><small>'+d[1]+'</small></div>').join('')+'</div>'
   +'<div class="pf-card"><div class="pf-h">'+ico('trophy')+'Liga-Weg</div><div class="trk"><div class="ln0"></div><div class="ln1" style="width:calc((100% - 28px)*'+f.toFixed(3)+')"></div>'+LGS.map((g,k)=>'<div class="nd'+(k<=li?' done':'')+(k===li?' on':'')+'" style="left:calc(14px + (100% - 28px)*'+(k/4)+')">'+emblem(g[1]+(g[1]>=1500?0:1),k===li?34:26,1)+g[0]+'</div>').join('')+'</div><small style="color:var(--mut)">'+(nx?'Noch '+(nx[1]-tro)+' Ruhm bis '+nx[0]:'H\u00f6chste Liga erreicht')+'</small></div>'
   +seasonsHTML()+framesHTML()+'<div class="pf-card"><div class="pf-h">'+ico('brick')+'Solo</div><div class="pf-row"><div><span>Spiele</span>'+fmt(s.g_solo||0)+'</div><div><span>Steine</span>'+fmt(s.bricks||0)+'</div><div><span>TNT</span>'+fmt(s.tnt||0)+'</div><div><span>Extra-B\u00e4lle</span>'+fmt(s.balls||0)+'</div></div></div>'
@@ -2079,7 +2083,7 @@ async function nmCheck(){try{if(!name||LS.get('bb_nmok','')===name||!window.BA_N
 document.addEventListener('click',e=>{if(e.target&&e.target.id==='pfed'){$('profov').classList.remove('on');$('start').classList.add('nmedit');pane('play');setTimeout(()=>{try{$('nm').focus();$('nm').select()}catch(x){}},60)}});
 // ---------- 1.04: Weiterspielen, Neuigkeiten, Feedback ----------
 $('cgo').onclick=contDo;$('cno').onclick=contGiveUp;
-const NEWS={'1.22.2':['Name bleibt sicher gespeichert \u2013 ein Spielstart kann ihn nicht mehr auf \u201eSpieler\u201c zur\u00fccksetzen','Mutator-Gl\u00fccksrad in der Lobby k\u00fcrzer','Spielerprofil aufger\u00e4umt','Arena-Top-10 zeigt jetzt das Liga-Wappen jedes Spielers, Solo-Liste ohne Sterne'],
+const NEWS={'1.22.2':['Name bleibt sicher gespeichert \u2013 ein Spielstart kann ihn nicht mehr auf \u201eSpieler\u201c zur\u00fccksetzen','Mutator-Gl\u00fccksrad in der Lobby k\u00fcrzer','Spielerprofil aufger\u00e4umt','Arena-Top-10 zeigt jetzt das Liga-Wappen jedes Spielers, Solo-Liste ohne Sterne','M\u00fcnzen sehen jetzt wie echte M\u00fcnzen aus'],
 '1.22.1':['Wichtiger Fehler behoben: Ein Arena-Match hat deinen gespeicherten Solo-Spielstand gel\u00f6scht \u2013 jetzt bleibt er erhalten, egal wie viel Arena du spielst'],
 '1.22':['Neue Top-10-Ranglisten f\u00fcr Arena und Solo: goldenes Schild, Wappen f\u00fcr Platz 1\u20133 und Pfeile, wer seit gestern auf- oder abgestiegen ist','Gegner wie echte Spieler: jeder hat seinen eigenen Spielstil \u2013 Sprinter, Aufholjagd im Finale, Zocker mit Combos, Nervenstarke \u2013 manche spielen nach echten Spielverl\u00e4ufen','Deine Matches z\u00e4hlen: wen du schl\u00e4gst, der verliert Ruhm und f\u00e4llt in der Rangliste','Profile zeigen, wann jemand zuletzt aktiv war','Namen: jeder Name nur einmal, \u00e4ndern 1\u00d7 pro Tag \u2013 deine Punkte wandern immer mit','Rang-Abzeichen gibt es nur f\u00fcr die Arena','Arena schneller: erste Runde und Finale jetzt je 25 statt 30 Sekunden','Der Mutator wird in der Lobby wie ein Gl\u00fccksrad ausgelost','Arena-B\u00e4lle wechseln jedes Match \u2013 jetzt auch bei sehr vielen B\u00e4llen sichtbar'],
 '1.21.1':['Arena-Top-10 nach Ruhm jetzt wirklich auf der Startseite sichtbar (unter Spielen nach unten scrollen)'],
