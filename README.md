@@ -13,6 +13,7 @@ Updates werden mit Claude gebaut und hier hochgeladen.
 
 | Version | Datum | Was ist neu |
 | --- | --- | --- |
+| 1.25.1 | 24.12.2026 | Eigener Platz unter der Top 10 (sql/rang-solo.sql), Shop ohne Glanzstreifen + leise Shop-Musik + Video halb so hoch, linke Knöpfe kleiner, Freundes-Status bei zweitem Konto, Solo-Basic-Welt ab Winter-Ende (WINTER_ON) |
 | 1.25 | 24.12.2026 | Shop-Vorschau (nur ansehen, keine Preise, nichts kaufbar) mit Gameplay-Video, Knopf über Freunde; Bots in der Solo-Top-10 (sql/bots-solo.sql); enthält 1.24.1 (Liga-Balance) |
 | 1.24.1 | 24.12.2026 | Ligen schwerer: weniger Ruhm/mehr Abzug ab Gold, Gegner ab oberem Gold stärker, Serienbonus ab Meister kleiner (sql/update-1.24.1.sql) |
 | 1.24 | 24.12.2026 | 4 neue animierte Arena-Maps (zufällig pro Match, Lobby passend), Finale-Musik, Konto per E-Mail-Code (Spielstand sichern/übernehmen), Steine animiert + dünnere Ränder, Zielen abbrechen, Musik/Klicks leiser, Performance (max. 2x Pixel), Solo leichter + Welten früher, Arena ab Meister schwerer, Arena-Ruhm-Fix (sql/update-1.24.sql), Rangliste jede Minute |
