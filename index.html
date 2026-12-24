@@ -799,8 +799,8 @@ body:has(#over.on) #elb{display:none!important}
   </div>
 </div>
 </div>
-<script>window.BA_VERSION="1.22.1";</script>
-<script src="js/cloud.js?v=1.22.1"></script>
+<script>window.BA_VERSION="1.22.2";</script>
+<script src="js/cloud.js?v=1.22.2"></script>
 <script>
 (()=>{
 const COLS=8,ROWS=11,C=document.getElementById('c');let X=C.getContext('2d');
@@ -864,7 +864,7 @@ function myBest(){const v=(LS.get('bb_my_solo',{})||{})[pid];return Math.max(v&&
 function myProfData(){return {name:(($('nm').value||'').trim()||'Spieler'),fr:myFrame(),tro,peak:peakR(),swins:sWins(),wins:stats.win||0,games:stats.g_arena||0,best:myBest(),round:stats.max_round||0}}
 let profT=0;function profSync(){clearTimeout(profT);profT=setTimeout(()=>{try{if(window.BA_NET&&window.BA_NET.saveProfile)window.BA_NET.saveProfile(myProfData()).catch(()=>{})}catch(e){}},2500)}
 function profHTML(d,pending){const L=league(d.tro||0),st=(v,l)=>'<div><b>'+v+'</b><small>'+l+'</small></div>';
-  return '<div class="pvh" style="--c:'+L.c+'">'+avatar(d.name,d.fr||'basic',92)+'<div class="pvrk" data-t="'+(d.tro||0)+'" data-pk="'+(d.peak||0)+'" data-n="'+esc(d.name||'').replace(/"/g,'&quot;')+'" data-ga="'+((d.games||d.part)?1:0)+'">'+rkHTML(d.rank||0,d.peak||0)+'</div><div class="pvn">'+esc(d.name||'Spieler')+'</div><div class="pvl">'+emblem(d.tro||0,26,1)+'<span>'+L.name+' \u00b7 '+nf(d.tro||0)+' Ruhm</span></div><div class="pvf">Rahmen: '+esc(frameOf(d.fr).n)+(d.la?' \u00b7 '+laTxt(d.la):'')+'</div></div>'
+  return '<div class="pvh" style="--c:'+L.c+'">'+avatar(d.name,d.fr||'basic',92)+'<div class="pvrk" data-t="'+(d.tro||0)+'" data-pk="'+(d.peak||0)+'" data-n="'+esc(d.name||'').replace(/"/g,'&quot;')+'" data-ga="'+((d.games||d.part)?1:0)+'">'+rkHTML(d.rank||0,d.peak||0)+'</div><div class="pvn">'+esc(d.name||'Spieler')+'</div><div class="pvl">'+emblem(d.tro||0,26,1)+'<span>'+L.name+' \u00b7 '+nf(d.tro||0)+' Ruhm</span></div>'+(d.la?'<div class="pvf">'+laTxt(d.la)+'</div>':'')+'</div>'
   +(pending?'<div class="pvm">'+pending+'</div>':(d.part?'<div class="pvm" style="margin:10px 0 -4px">Noch nicht alle Werte \u2013 kommen, sobald der Spieler die neue Version spielt.</div>':'')+'<div class="pvs">'+st(nf(d.peak||0),'H\u00f6chster Ruhm')+st(kfmt(d.swins||0),'Siege \u00b7 Saison')+st(kfmt(d.wins||0),'Siege gesamt')+st(kfmt(d.games||0),'Arena-Spiele')+st(nf(d.best||0),'Solo-Rekord')+st(d.round||0,'Beste Runde')+'</div>')}
 function laTxt(v){const m=Math.max(0,Math.round((Date.now()-new Date(v).getTime())/6e4));if(!isFinite(m))return '';return m<3?'gerade aktiv':m<60?'aktiv vor '+m+' Min.':m<1440?'aktiv vor '+Math.round(m/60)+' Std.':'aktiv vor '+Math.round(m/1440)+' Tg.'}
 function pvFit(){fitText(document.querySelector('#pvb .pvn'),22,12);const e=document.querySelector('#pvb .pvrk');if(e&&!e.dataset.done){e.dataset.done=1;const t=+e.dataset.t,pk=+e.dataset.pk;rkGet(t,e.dataset.n,+e.dataset.ga).then(r=>{if(e.isConnected)e.innerHTML=rkHTML(r,pk)})}}
@@ -1607,10 +1607,10 @@ $('mmx').onclick=mmCancel;
 // 1.22: Mutator wird in der Lobby wie ein Gl\u00fccksrad ausgelost (dreht schnell, wird langsamer, bleibt beim echten Mutator stehen)
 function mutHTML(m,spin){return '<span class="mi">'+mutIc(m,64)+'</span><div><small>'+(spin?'Mutator wird ausgelost \u2026':'Mutator dieses Matches')+'</small><b>'+esc(m.n)+'</b><small>'+(spin?'&nbsp;':esc(m.d))+'</small></div>'}
 function mutSpin(){const el=$('lbmut');if(!el)return;clearTimeout(mutSpin.t);el.classList.remove('won');
-  if(!MUTS||MUTS.length<2){el.innerHTML=mutHTML(mut);return}el.classList.add('spin');let k=0,d=55,last=-1;const N=16;
+  if(!MUTS||MUTS.length<2){el.innerHTML=mutHTML(mut);return}el.classList.add('spin');let k=0,d=55,last=-1;const N=14;
   const go=()=>{if(!$('lobby').classList.contains('on')||!mut){el.classList.remove('spin');if(mut)el.innerHTML=mutHTML(mut);return}
     if(k>=N){el.innerHTML=mutHTML(mut);el.classList.remove('spin');void el.offsetWidth;el.classList.add('won');try{sfx('pick')}catch(e){}return}
-    let j;do{j=Math.floor(Math.random()*MUTS.length)}while(j===last||(k===N-1&&MUTS[j]===mut));last=j;el.innerHTML=mutHTML(MUTS[j],1);try{sfx('tab')}catch(e){}k++;d*=1.17;mutSpin.t=setTimeout(go,d)};el.innerHTML=mutHTML(MUTS[Math.floor(Math.random()*MUTS.length)],1);mutSpin.t=setTimeout(go,250)}
+    let j;do{j=Math.floor(Math.random()*MUTS.length)}while(j===last||(k===N-1&&MUTS[j]===mut));last=j;el.innerHTML=mutHTML(MUTS[j],1);try{sfx('tab')}catch(e){}k++;d*=1.15;mutSpin.t=setTimeout(go,d)};el.innerHTML=mutHTML(MUTS[Math.floor(Math.random()*MUTS.length)],1);mutSpin.t=setTimeout(go,150)}
 function lbSparks(){const d=$('lbdeco');if(!d||d.dataset.ok)return;d.dataset.ok=1;let h='';for(let i=0;i<14;i++)h+='<i class="sp" style="left:'+(4+Math.random()*92).toFixed(1)+'%;animation-delay:'+(-Math.random()*6).toFixed(2)+'s;animation-duration:'+(4+Math.random()*4).toFixed(2)+'s"></i>';d.insertAdjacentHTML('beforeend',h)}
 function showLobby(){lobbyOn=true;paused=true;const o=$('lobby');
   const pl=[{n:($('nm').value||'').trim()||'Du',t:tro,me:1,fr:myFrame()}].concat(arena.bots.map(b=>({n:b.n,t:b.t,fr:b.fr}))).sort(()=>Math.random()-.5);
@@ -2049,7 +2049,7 @@ let last=performance.now();
 function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;
   if(!paused){update(dt);if(arena&&state!=='over')arenaTick(dt)}if(hudD)hud();const hid=$('start').classList.contains('on')&&!cfp.length;if(!hid||!loop.d){draw();loop.d=hid}if(cfp.length||loop.cf){drawCf(dt);loop.cf=cfp.length>0}requestAnimationFrame(loop)}
 function begin(res,opt){
-  if(TUT)tutEnd(true);unlock();musicStop();qNew=[];delete $('lb2').dataset.fin;best=LS.get('bb_best_'+mode,0);name=($('nm').value||'').trim().slice(0,14)||'Spieler';LS.set('bb_name',name);pid=keyOf(name);renderBoard();
+  if(TUT)tutEnd(true);unlock();musicStop();qNew=[];delete $('lb2').dataset.fin;best=LS.get('bb_best_'+mode,0);{const v=($('nm').value||'').replace(/\s+/g,' ').trim().slice(0,16);/* 1.22.2: Spielstart \u00fcberschreibt nie mehr einen gespeicherten Namen mit \u201eSpieler\u201c */if(v&&(v===name||!name))name=v;else if(!name)name='Spieler';$('nm').value=name;if(name!=='Spieler')LS.set('bb_name',name);pid=keyOf(name)}renderBoard();
   $('start').classList.remove('on');$('over').classList.remove('on');mut=mode==='arena'?MUTS[Math.floor(Math.random()*MUTS.length)]:null;reset();if(mode==='arena')startArena();else arena=null;$('arena').style.display=arena?'block':'none';$('app').classList.toggle('arn',!!arena);$('ap').style.display='none';if(res===true&&mode==='solo')loadSolo(LS.get('bb_save',null));else if(mode==='solo'){applyStart(opt);saveSolo()}$('shopb').style.display=arena?'none':'grid';coinUI();
 }
 function confirmNew(btn,fn){const sv=LS.get('bb_save',null);if(mode!=='solo'||!sv||btn.dataset.ok){delete btn.dataset.ok;fn();return}btn.dataset.ok='1';const old=btn.textContent;btn.textContent='Nochmal tippen: Runde '+sv.round+' wird gelöscht';setTimeout(()=>{if(btn.dataset.ok){delete btn.dataset.ok;btn.textContent=old}},3500)}
@@ -2078,7 +2078,8 @@ async function nmCheck(){try{if(!name||LS.get('bb_nmok','')===name||!window.BA_N
 document.addEventListener('click',e=>{if(e.target&&e.target.id==='pfed'){$('profov').classList.remove('on');$('start').classList.add('nmedit');pane('play');setTimeout(()=>{try{$('nm').focus();$('nm').select()}catch(x){}},60)}});
 // ---------- 1.04: Weiterspielen, Neuigkeiten, Feedback ----------
 $('cgo').onclick=contDo;$('cno').onclick=contGiveUp;
-const NEWS={'1.22.1':['Wichtiger Fehler behoben: Ein Arena-Match hat deinen gespeicherten Solo-Spielstand gel\u00f6scht \u2013 jetzt bleibt er erhalten, egal wie viel Arena du spielst'],
+const NEWS={'1.22.2':['Name bleibt sicher gespeichert \u2013 ein Spielstart kann ihn nicht mehr auf \u201eSpieler\u201c zur\u00fccksetzen','Mutator-Gl\u00fccksrad in der Lobby k\u00fcrzer','Spielerprofil aufger\u00e4umt'],
+'1.22.1':['Wichtiger Fehler behoben: Ein Arena-Match hat deinen gespeicherten Solo-Spielstand gel\u00f6scht \u2013 jetzt bleibt er erhalten, egal wie viel Arena du spielst'],
 '1.22':['Neue Top-10-Ranglisten f\u00fcr Arena und Solo: goldenes Schild, Wappen f\u00fcr Platz 1\u20133 und Pfeile, wer seit gestern auf- oder abgestiegen ist','Gegner wie echte Spieler: jeder hat seinen eigenen Spielstil \u2013 Sprinter, Aufholjagd im Finale, Zocker mit Combos, Nervenstarke \u2013 manche spielen nach echten Spielverl\u00e4ufen','Deine Matches z\u00e4hlen: wen du schl\u00e4gst, der verliert Ruhm und f\u00e4llt in der Rangliste','Profile zeigen, wann jemand zuletzt aktiv war','Namen: jeder Name nur einmal, \u00e4ndern 1\u00d7 pro Tag \u2013 deine Punkte wandern immer mit','Rang-Abzeichen gibt es nur f\u00fcr die Arena','Arena schneller: erste Runde und Finale jetzt je 25 statt 30 Sekunden','Der Mutator wird in der Lobby wie ein Gl\u00fccksrad ausgelost','Arena-B\u00e4lle wechseln jedes Match \u2013 jetzt auch bei sehr vielen B\u00e4llen sichtbar'],
 '1.21.1':['Arena-Top-10 nach Ruhm jetzt wirklich auf der Startseite sichtbar (unter Spielen nach unten scrollen)'],
 '1.21':['Rang-Abzeichen: Platz 1, 2, 3 und Top 10/50/100/250 der Weltrangliste stehen jetzt im Profil unter dem Rahmen \u2013 dazu ein Phönix-Abzeichen ab 2000 Ruhm','Arena-Top-10 nach Ruhm jetzt auf der Startseite','Profile zeigen bei allen Spielern Ruhm und Solo-Rekord','Fehler behoben: Beim ersten Namen verschwand das Feld nach dem ersten Buchstaben \u2013 Namen jetzt bis 16 Zeichen, lange Namen passen rein','Combo-Anzeige kompakter','B\u00e4lle ziehen schneller nach unten, wenn keine Steine mehr im Weg sind','\u201eSo bekommst du Ruhm\u201c: Tabelle f\u00fcr jede Liga zum Antippen'],

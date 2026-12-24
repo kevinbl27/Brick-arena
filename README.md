@@ -13,6 +13,7 @@ Updates werden mit Claude gebaut und hier hochgeladen.
 
 | Version | Datum | Was ist neu |
 | --- | --- | --- |
+| 1.22.2 | 24.12.2026 | Spielstart überschreibt den Namen nicht mehr (kein „Spieler“, keine Kürzung auf 14 Zeichen), Mutator-Glücksrad ca. 2,4 s, „Rahmen: …“ im Profil entfernt |
 | 1.22.1 | 24.12.2026 | Fehler behoben: Ende eines Arena-Matches hat den Solo-Spielstand gelöscht |
 | 1.22 | 24.12.2026 | Top-10-Ranglisten (Arena + Solo) im Prunk-Design mit Auf-/Abstiegspfeilen; Bots 2.0 (Spielstile, Ghost-Verläufe, Matches zählen für Bots, zuletzt aktiv, Pausen, echtere Namen); Namen eindeutig, 1× pro Tag ändern, Punkte wandern mit; Rang-Abzeichen nur Arena; Emblem-Punkt ausgeblendet, Arena 25 s Start/Finale, Mutator-Glücksrad, Ball-Designs bis 320 Bälle – braucht sql/update-1.22.sql |
 | 1.21.1 | 23.12.2026 | Arena-Top-10 auf der Startseite war im Arena-Modus ausgeblendet – jetzt sichtbar |
