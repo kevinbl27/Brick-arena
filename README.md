@@ -13,6 +13,7 @@ Updates werden mit Claude gebaut und hier hochgeladen.
 
 | Version | Datum | Was ist neu |
 | --- | --- | --- |
+| 1.24.1 | 24.12.2026 | Ligen schwerer: weniger Ruhm/mehr Abzug ab Gold, Gegner ab oberem Gold stärker, Serienbonus ab Meister kleiner (sql/update-1.24.1.sql) |
 | 1.24 | 24.12.2026 | 4 neue animierte Arena-Maps (zufällig pro Match, Lobby passend), Finale-Musik, Konto per E-Mail-Code (Spielstand sichern/übernehmen), Steine animiert + dünnere Ränder, Zielen abbrechen, Musik/Klicks leiser, Performance (max. 2x Pixel), Solo leichter + Welten früher, Arena ab Meister schwerer, Arena-Ruhm-Fix (sql/update-1.24.sql), Rangliste jede Minute |
 | 1.23.2 | 24.12.2026 | Team-Nachricht im Postfach: Frohe Weihnachten + 100 Münzen (einmal pro Spieler, bis 6.1.) |
 | 1.23.1 | 24.12.2026 | Weihnachtsgruß, „✎ Name bearbeiten“ im Profil, Profilkarte passt auf kleine Handys |
