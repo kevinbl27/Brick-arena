@@ -1016,6 +1016,8 @@ function laTxt(v){const m=Math.max(0,Math.round((Date.now()-new Date(v).getTime(
 function pvFit(){fitText(document.querySelector('#pvb .pvn'),22,12);const e=document.querySelector('#pvb .pvrk');if(e&&!e.dataset.done){e.dataset.done=1;const t=+e.dataset.t,pk=+e.dataset.pk;rkGet(t,e.dataset.n,+e.dataset.ga).then(r=>{if(e.isConnected)e.innerHTML=rkHTML(r,pk)})}}
 async function openProfile(id,nm,sc){const o=$('pvov'),b=$('pvb');if(!o||!b)return;o.classList.add('on');setTimeout(pvFit,0);
   if(!id||id===pid){b.innerHTML=profHTML(Object.assign(myProfData(),{self:1}));setTimeout(pvFit,0);return}
+  // 1.25: Derselbe Spieler kann in Solo- und Arena-Liste mit verschiedenen Konten stehen (z. B. altes Handy) \u2013 ist er Freund, sein Freundes-Konto nehmen
+  {const f=FR.ok&&frOf(null,nm);if(f&&f.pid)id=f.pid}
   const tmp={name:nm,fr:'basic',tro:lmode()==='arena'?(+sc||0):0};b.innerHTML=profHTML(tmp,'Profil wird geladen \u2026');
   let d=null;try{if(window.BA_NET&&window.BA_NET.profile)d=await window.BA_NET.profile(id)}catch(e){}
   if(!o.classList.contains('on'))return;
@@ -1031,8 +1033,8 @@ let FR={list:[],at:0,ok:false},frTab='f';
 async function frLoad(){try{if(!window.BA_NET||!window.BA_NET.friends)return;const l=await window.BA_NET.friends();if(Array.isArray(l)){FR={list:l,at:Date.now(),ok:true};frBadge();if($('frov').classList.contains('on'))frRender()}}catch(e){}}
 function frNew(){return FR.list.filter(f=>(f.st==='pending'&&f.dir==='in')||f.new).concat(tmOpen())}
 function frBadge(){const n=frNew().length,b=$('frb');if(b){b.querySelector('b').textContent=n?String(n):'';b.classList.toggle('hasn',n>0)}const d=$('frpd');if(d)d.textContent=n?String(n):''}
-function frOf(id){return FR.list.find(f=>f.pid===id)}
-function frBtnHTML(d){if(!d||d.self||!d.pid||!FR.ok)return '';const f=frOf(d.pid);
+function frOf(id,nm){const n=String(nm||'').trim().toLowerCase();return FR.list.find(f=>f.pid===id)||(n&&n!=='spieler'?FR.list.find(f=>String(f.name||'').trim().toLowerCase()===n):null)}
+function frBtnHTML(d){if(!d||d.self||!d.pid||!FR.ok)return '';const f=frOf(d.pid,d.name);
   if(f&&f.st==='ok')return '<div class="pvfr ok">✓ Befreundet</div>';if(f&&f.dir==='in')return '<button class="btn pvfr" data-fra="'+f.id+'">Anfrage annehmen</button>';if(f)return '<div class="pvfr">Anfrage gesendet …</div>';
   return '<button class="btn pvfr" data-frq="'+esc(d.pid)+'">+ Freund hinzufügen</button>'}
 function frRow(f){const L=league(f.tro||0);return '<div class="frr" data-pid="'+esc(f.pid)+'" data-n="'+esc(f.name).replace(/"/g,'&quot;')+'" data-sc="'+(f.tro||0)+'">'+avatar(f.name,f.fr||'basic',38)+'<div class="frn"><b>'+esc(f.name)+'</b><small>'+emblem(f.tro||0,16,1)+L.name+' · '+nf(f.tro||0)+(f.la?' · '+laTxt(f.la):'')+'</small></div>'}
@@ -1105,7 +1107,9 @@ const TH=[
  {n:'Gold',a:'#4a3a0a',b:'#171103',g:'#ffd23f',l:'rgba(255,220,100,.09)',s:'#ffe9a0'}];
 const HFU='https://d8j0ntlcm91z4.cloudfront.net/user_3Nsgjsjt4tXv2tMKX7d1rCQa18q/';
 // 1.15: Solo-Welten: Winter 1-20, danach je Welt 20 Runden (2 Bilder x 10) - Schatzkammer ab Runde 101
-const WORLDS=[{from:1,n:'Winterwald',t:0,k:'map_solo_winter',u:'',fx:'snow'},{from:15,n:'Vulkan-Schmiede',t:1,k:'w1',u:'img/map_34d6a31e.webp',fx:'ember'},{from:23,n:'Lavafeld',t:1,k:'w2',u:'img/map_0372e404.webp',fx:'ember'},{from:31,n:'Dschungeltempel',t:2,k:'w3',u:'img/map_a23aceb7.webp',fx:'fly'},{from:39,n:'Dschungel',t:2,k:'w4',u:'img/map_560a5d52.webp',fx:'fly'},{from:47,n:'Korallenpalast',t:3,k:'w5',u:'img/map_7ce12d2a.webp',fx:'bubble'},{from:55,n:'Kristallgrotte',t:3,k:'w6',u:'img/map_f5dec4f1.webp',fx:'bubble'},{from:63,n:'Neon-Stadt',t:4,k:'w7',u:'img/map_6ee2ac2d.webp',fx:'neon'},{from:72,n:'Neon-Arcade',t:4,k:'w8',u:'img/map_bb49b206.webp',fx:'neon'},{from:82,n:'Schatzkammer',t:5,k:'w9',u:'img/map_854cd9cd.webp',fx:'gold'},{from:92,n:'Thronsaal',t:5,k:'w10',u:'img/map_d6b9ba78.webp',fx:'gold'}];
+// Winter-Ende: danach Basic-Welt in Solo und keine Winter-Arenen mehr (Datum hier \u00e4ndern; ?winter=0 zeigt es vorab)
+const WINTER_ON=/[?&]winter=0/.test(location.search)?false:Date.now()<Date.UTC(2027,0,7);
+const WORLDS=[WINTER_ON?{from:1,n:'Winterwald',t:0,k:'map_solo_winter',u:'',fx:'snow'}:{from:1,n:'Abendtal',t:0,k:'w0',u:'img/map_solo_basic.webp',fx:'fly'},{from:15,n:'Vulkan-Schmiede',t:1,k:'w1',u:'img/map_34d6a31e.webp',fx:'ember'},{from:23,n:'Lavafeld',t:1,k:'w2',u:'img/map_0372e404.webp',fx:'ember'},{from:31,n:'Dschungeltempel',t:2,k:'w3',u:'img/map_a23aceb7.webp',fx:'fly'},{from:39,n:'Dschungel',t:2,k:'w4',u:'img/map_560a5d52.webp',fx:'fly'},{from:47,n:'Korallenpalast',t:3,k:'w5',u:'img/map_7ce12d2a.webp',fx:'bubble'},{from:55,n:'Kristallgrotte',t:3,k:'w6',u:'img/map_f5dec4f1.webp',fx:'bubble'},{from:63,n:'Neon-Stadt',t:4,k:'w7',u:'img/map_6ee2ac2d.webp',fx:'neon'},{from:72,n:'Neon-Arcade',t:4,k:'w8',u:'img/map_bb49b206.webp',fx:'neon'},{from:82,n:'Schatzkammer',t:5,k:'w9',u:'img/map_854cd9cd.webp',fx:'gold'},{from:92,n:'Thronsaal',t:5,k:'w10',u:'img/map_d6b9ba78.webp',fx:'gold'}];
 function worldIdx(r){let w=0;for(let i=0;i<WORLDS.length;i++)if(r>=WORLDS[i].from)w=i;return w}
 const th=()=>TH[(WORLDS[themeIdx]||WORLDS[0]).t];
 function applyTheme(){const T=th(),s=document.documentElement.style;s.setProperty('--bg',T.b);s.setProperty('--bg2',T.a)}
@@ -1185,7 +1189,7 @@ const R=.15;let SP=13;let slideY=0,rings=[],combo=0,lastKill=-9,comboShow=null,b
 // 1.11: gemalte Flammen (vorberechnete Bilder, damit es fl\u00fcssig bleibt) und Glaskolben-Kanone
 // 1.16: zwei Arena-Maps, pro Match zuf\u00e4llig
 // 1.24: 4 neue animierte Arena-Maps, jedes Match zuf\u00e4llig (Winter-Maps bis 7.1. zus\u00e4tzlich im Topf)
-const ARENA_MAPS=[{u:'img/am_vulkan.webp',fx:'ember2',n:'Vulkan-Schmiede'},{u:'img/am_neon.webp',fx:'neon2',n:'Neon-Stadion'},{u:'img/am_dschungel.webp',fx:'jungle',n:'Dschungel-Tempel'},{u:'img/am_kosmos.webp',fx:'cosmic',n:'Kosmos-Arena'}].concat(Date.now()<Date.UTC(2027,0,7)?[{u:'img/map_f1f690c2.webp',fx:'arena',n:'Eispalast'},{u:'img/map_ba0daaa4.webp',fx:'arena',n:'Winterburg'}]:[]);
+const ARENA_MAPS=[{u:'img/am_vulkan.webp',fx:'ember2',n:'Vulkan-Schmiede'},{u:'img/am_neon.webp',fx:'neon2',n:'Neon-Stadion'},{u:'img/am_dschungel.webp',fx:'jungle',n:'Dschungel-Tempel'},{u:'img/am_kosmos.webp',fx:'cosmic',n:'Kosmos-Arena'}].concat(WINTER_ON?[{u:'img/map_f1f690c2.webp',fx:'arena',n:'Eispalast'},{u:'img/map_ba0daaa4.webp',fx:'arena',n:'Winterburg'}]:[]);
 const ARENA_URLS=ARENA_MAPS.map(m=>m.u);function pickArenaMap(){let i=Math.floor(Math.random()*ARENA_MAPS.length);const last=LS.get('bb_lastmap',-1);if(ARENA_MAPS.length>1&&i===last)i=(i+1+Math.floor(Math.random()*(ARENA_MAPS.length-1)))%ARENA_MAPS.length;LS.set('bb_lastmap',i);return i}let arenaMapI=Math.floor(Math.random()*ARENA_MAPS.length);const IMGS={};['flames','cannon','combo','map_arena_winter','map_solo_winter'].forEach(k=>{const i=new Image();i.src='img/'+k+'.webp';IMGS[k]=i});const imgOK=k=>IMGS[k]&&IMGS[k].complete&&IMGS[k].naturalWidth>0;
 let flameC=null,flameKey='';const FLR=Math.min(2,window.devicePixelRatio||1);
 function buildFlames(){const w=Math.max(8,Math.ceil(COLS*S*FLR)),h=Math.max(8,Math.ceil(S*1.1*FLR)),key=w+'x'+h;if(flameKey===key&&flameC)return;flameKey=key;flameC=[];const N=16;
