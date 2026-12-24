@@ -1979,7 +1979,7 @@ function tone(f,d,type,v,to,dl){if(!ac||muted)return;const t=ac.currentTime+(dl|
 function noise(d,v,fc,fc2){if(!ac||muted||!nbuf)return;const t=ac.currentTime,s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=nbuf;f.type='lowpass';f.frequency.setValueAtTime(fc||1500,t);if(fc2)f.frequency.exponentialRampToValueAtTime(fc2,t+d);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v||.05,t+Math.min(.04,d/3));g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(f);f.connect(g);g.connect(master);s.start(t);s.stop(t+d)}
 const GAP={ui:50,tab:50,open:120,hit:40,kill:55,launch:70,pick:70,combo:150,coin:60};
 // ===== 1.18: echte Sounds (Higgsfield), leise abgemischt, eigene Regler f\u00fcr Musik und Effekte =====
-const SNDK=['tnt','rocket','coin','plus1','plus5','ice','stone','lava','out','final','win','lose','levelup','found','music','finale'];
+const SNDK=['tnt','rocket','coin','plus1','plus5','ice','stone','lava','out','final','win','lose','levelup','found','music','finale','finale2'];
 const SB={};let sbLoad=false,sfxG=null,musG=null,amSrc=null,amOn=false,volM=LS.get('bb_volm',.6),volS=LS.get('bb_vols',.8),shT=0;
 function sndLoad(){if(!ac||sbLoad)return;sbLoad=true;try{sfxG=ac.createGain();sfxG.gain.value=volS;sfxG.connect(master);musG=ac.createGain();musG.gain.value=0;musG.connect(master)}catch(e){return}
   SNDK.forEach(k=>fetch('snd/'+k+'.mp3?v=1').then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(a=>new Promise((res,rej)=>ac.decodeAudioData(a,res,rej))).then(b=>{SB[k]=b;if(k==='music'&&amOn)amPlay()}).catch(()=>{}))}
@@ -1992,7 +1992,7 @@ function amStop(){amOn=false;finStop();if(!amSrc||!ac)return;const s=amSrc;amSrc
 // 1.24: eigene Finale-Musik f\u00fcr die letzten 25 Sekunden (Arena-Musik blendet aus, Finale blendet ein)
 let finSrc=null,finG=null;
 function amFinal(){if(!ac)return;if(!SB.finale){try{amSrc&&amSrc.playbackRate.setTargetAtTime(1.07,ac.currentTime,.4)}catch(e){}return}if(finSrc)return;
-  try{if(!finG){finG=ac.createGain();finG.connect(master)}finSrc=ac.createBufferSource();finSrc.buffer=SB.finale;finSrc.loop=true;finSrc.connect(finG);const t=ac.currentTime;finG.gain.cancelScheduledValues(t);finG.gain.setValueAtTime(0,t);finG.gain.linearRampToValueAtTime(musV()*1.1,t+1.2);finSrc.start(t+.15);
+  try{if(!finG){finG=ac.createGain();finG.connect(master)}finSrc=ac.createBufferSource();finSrc.buffer=(SB.finale2&&Math.random()<.5)?SB.finale2:SB.finale;finSrc.loop=true;finSrc.connect(finG);const t=ac.currentTime;finG.gain.cancelScheduledValues(t);finG.gain.setValueAtTime(0,t);finG.gain.linearRampToValueAtTime(musV()*1.1,t+1.2);finSrc.start(t+.15);
     if(amSrc&&musG){musG.gain.cancelScheduledValues(t);musG.gain.setValueAtTime(musG.gain.value,t);musG.gain.linearRampToValueAtTime(0,t+1)}}catch(e){finSrc=null}}
 function finStop(){if(!finSrc||!ac)return;const s2=finSrc;finSrc=null;try{finG.gain.cancelScheduledValues(ac.currentTime);finG.gain.setValueAtTime(finG.gain.value,ac.currentTime);finG.gain.linearRampToValueAtTime(0,ac.currentTime+.6);setTimeout(()=>{try{s2.stop()}catch(e){}},700)}catch(e){}}
 function volApply(){if(sfxG&&ac)sfxG.gain.setTargetAtTime(volS,ac.currentTime,.05);if(musG&&ac&&amSrc)musG.gain.setTargetAtTime(musV(),ac.currentTime,.05);if(mg&&ac&&musicOn)mg.gain.setTargetAtTime(muted?0:.3*volM,ac.currentTime,.05);if(finG&&ac&&finSrc)finG.gain.setTargetAtTime(musV()*1.1,ac.currentTime,.05)}
