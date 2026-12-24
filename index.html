@@ -1800,10 +1800,10 @@ function dsBody(){const h=(t,s)=>'<div class="ds-h"><b>'+t+'</b><small>'+(s||'')
 function dsRender(){const o=$('dshop');if(!o)return;const T=[['offer','\u2728 Neu'],['fr','Rahmen'],['ball','B\u00e4lle'],['em','Embleme'],['bg','Hintergr\u00fcnde']];
   o.querySelector('.ds-tabs').innerHTML=T.map(t=>'<button class="ds-tab'+(t[0]===dsTab?' on':'')+'" data-ds-tab="'+t[0]+'">'+t[1]+'</button>').join('');o.querySelector('.ds-body').innerHTML=dsBody()}
 function openDShop(tab){let o=$('dshop');if(!o){o=document.createElement('div');o.className='ov';o.id='dshop';o.innerHTML='<div class="dsw"><div class="ds-top"><h2>SHOP</h2><button class="ds-x" data-ds-x>\u2715</button></div><div class="ds-scroll"><div class="ds-hero"><img src="img/shop/gameplay.jpg" alt=""><video src="img/shop/gameplay.mp4" muted autoplay loop playsinline preload="auto" poster="img/shop/gameplay.jpg"></video><span class="tag">BALD</span><div class="ht"><b>Mach dein Spiel einzigartig</b><small>Animierte Rahmen, B\u00e4lle, Embleme & Hintergr\u00fcnde</small></div></div><div class="ds-tabs"></div><div class="ds-body"></div></div></div>';$('app').appendChild(o)}
-  if(tab)dsTab=tab;dsRender();o.classList.add('on');o.querySelector('.ds-scroll').scrollTop=0;const v=o.querySelector('video');try{v&&v.play().catch(()=>{})}catch(e){}}
+  if(tab)dsTab=tab;shopMusic(true);dsRender();o.classList.add('on');o.querySelector('.ds-scroll').scrollTop=0;const v=o.querySelector('video');try{v&&v.play().catch(()=>{})}catch(e){}}
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-ds-tab],[data-ds-x]');if(!t)return;sfx('ui');
   if(t.dataset.dsTab){dsTab=t.dataset.dsTab;dsRender();return}
-  if(t.hasAttribute('data-ds-x')){const o=$('dshop');o.classList.remove('on');try{o.querySelector('video').pause()}catch(_){};return}
+  if(t.hasAttribute('data-ds-x')){const o=$('dshop');o.classList.remove('on');shopMusic(false);try{o.querySelector('video').pause()}catch(_){};return}
 });
 $('dsb').onclick=()=>{try{sfx('tab')}catch(e){}openDShop('offer')};
 setInterval(()=>{const e=document.querySelector('[data-ds-cd]');if(e&&$('dshop')&&$('dshop').classList.contains('on'))e.textContent=dsCountdown()},1000);
@@ -2101,6 +2101,12 @@ let finSrc=null,finG=null;
 function amFinal(){if(!ac)return;if(!SB.finale){try{amSrc&&amSrc.playbackRate.setTargetAtTime(1.07,ac.currentTime,.4)}catch(e){}return}if(finSrc)return;
   try{if(!finG){finG=ac.createGain();finG.connect(master)}finSrc=ac.createBufferSource();finSrc.buffer=(SB.finale2&&Math.random()<.5)?SB.finale2:SB.finale;finSrc.loop=true;finSrc.connect(finG);const t=ac.currentTime;finG.gain.cancelScheduledValues(t);finG.gain.setValueAtTime(0,t);finG.gain.linearRampToValueAtTime(musV()*1.1,t+1.2);finSrc.start(t+.15);
     if(amSrc&&musG){musG.gain.cancelScheduledValues(t);musG.gain.setValueAtTime(musG.gain.value,t);musG.gain.linearRampToValueAtTime(0,t+1)}}catch(e){finSrc=null}}
+// 1.25: leise Shop-Musik (nur solange der Shop offen ist)
+let shopSrc=null,shopG=null,shopOn=false;const SHB={};
+function shopMusic(on){shopOn=on;if(!on){if(shopSrc&&ac){const s2=shopSrc;shopSrc=null;try{shopG.gain.cancelScheduledValues(ac.currentTime);shopG.gain.setValueAtTime(shopG.gain.value,ac.currentTime);shopG.gain.linearRampToValueAtTime(0,ac.currentTime+.6);setTimeout(()=>{try{s2.stop()}catch(e){}},700)}catch(e){}}try{if($('start').classList.contains('on'))musicStart()}catch(e){}return}
+  try{unlock()}catch(e){}if(!ac||muted)return;try{musicStop()}catch(e){}const k=Math.random()<.5?'shop':'shop2';
+  const play=b=>{if(!shopOn||shopSrc||!b)return;try{if(!shopG){shopG=ac.createGain();shopG.connect(master)}shopSrc=ac.createBufferSource();shopSrc.buffer=b;shopSrc.loop=true;shopSrc.connect(shopG);const t=ac.currentTime;shopG.gain.cancelScheduledValues(t);shopG.gain.setValueAtTime(0,t);shopG.gain.linearRampToValueAtTime(muted?0:.14*volM,t+1.5);shopSrc.start(t)}catch(e){shopSrc=null}};
+  if(SHB[k])play(SHB[k]);else fetch('snd/'+k+'.mp3').then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(a=>new Promise((res,rej)=>ac.decodeAudioData(a,res,rej))).then(b=>{SHB[k]=b;play(b)}).catch(()=>{})}
 function finStop(){if(!finSrc||!ac)return;const s2=finSrc;finSrc=null;try{finG.gain.cancelScheduledValues(ac.currentTime);finG.gain.setValueAtTime(finG.gain.value,ac.currentTime);finG.gain.linearRampToValueAtTime(0,ac.currentTime+.6);setTimeout(()=>{try{s2.stop()}catch(e){}},700)}catch(e){}}
 function volApply(){if(sfxG&&ac)sfxG.gain.setTargetAtTime(volS,ac.currentTime,.05);if(musG&&ac&&amSrc)musG.gain.setTargetAtTime(musV(),ac.currentTime,.05);if(mg&&ac&&musicOn)mg.gain.setTargetAtTime(muted?0:.3*volM,ac.currentTime,.05);if(finG&&ac&&finSrc)finG.gain.setTargetAtTime(musV()*1.1,ac.currentTime,.05)}
 const SMAP={tnt:['tnt',1],rocket:['rocket',.85],coin:['coin',.9],win:['win',1],lose:['lose',.9],elim:['out',.8],final:['final',.95]};
