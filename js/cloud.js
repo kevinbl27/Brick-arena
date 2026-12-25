@@ -159,6 +159,31 @@
       if (q.error) return 0;
       return Math.max(0, +q.data || 0);
     },
+    // 1.27: technische Fehlermeldungen aus dem Spiel sammeln (ohne persönliche Daten)
+    logErr: async function (msg, src, line, ver) {
+      var c = await start(); if (!c) return;
+      try { await c.sb.from('ba_errors').insert({ user_id: c.uid, msg: String(msg || '').slice(0, 300) || '?', src: String(src || '').slice(0, 200), line: +line || null, ver: String(ver || '').slice(0, 20), dev: String(navigator.userAgent || '').replace(/\([^)]*\)/, function (m) { return m.slice(0, 60); }).slice(0, 120) }); } catch (e) {}
+    },
+    // 1.27: Diamanten-Shop (Kontostand, Inventar, Kaufen, Bezahlen über Stripe – nur für Tester bzw. wenn live)
+    shopState: async function () {
+      var c = await start(); if (!c) return null;
+      var q = await c.sb.rpc('ba_shop_state');
+      return q.error ? null : q.data;
+    },
+    shopBuy: async function (item) {
+      var c = await start(); if (!c) return { ok: false, err: 'offline' };
+      var q = await c.sb.rpc('ba_shop_buy', { item: String(item || '') });
+      return q.error ? { ok: false, err: 'db' } : q.data;
+    },
+    shopPay: async function (action, arg) {
+      var c = await start(); if (!c) return { ok: false, err: 'offline' };
+      try {
+        var body = action === 'checkout' ? { action: 'checkout', pack: arg } : { action: 'confirm', sid: arg };
+        var q = await c.sb.functions.invoke('shop', { body: body });
+        if (q.error) { var d = null; try { d = await q.error.context.json(); } catch (e) {} return d || { ok: false, err: 'net' }; }
+        return q.data;
+      } catch (e) { return { ok: false, err: 'net' }; }
+    },
     // 1.22: Namen ändern über die Datenbank ('ok' | 'taken' | 'wait:<s>' | 'bad'); ohne Datenbank-Update immer 'ok'
     rename: async function (n) {
       var c = await start(); if (!c) return 'offline';

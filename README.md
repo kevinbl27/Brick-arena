@@ -13,6 +13,7 @@ Updates werden mit Claude gebaut und hier hochgeladen.
 
 | Version | Datum | Was ist neu |
 | --- | --- | --- |
+| 1.27 | 25.12.2026 | Diamanten-Shop fertig im Testmodus (Supabase: ba_wallet/ba_inventory/ba_shop_items/ba_packs/ba_purchases, Edge Functions shop + shop-webhook, Stripe Sandbox), Shop kompakter, Münzen- und Diamanten-Reiter, Fehler-Meldungen (ba_errors) |
 | 1.26.3 | 25.12.2026 | Start-Jingle (Higgsfield, snd/start.mp3) beim Tippen auf den Ladebildschirm, Menü-Musik startet danach automatisch |
 | 1.26.2 | 25.12.2026 | Ladebildschirm erneut nach 3 Min. ohne Eingabe im Startmenü, nach >5 Min. weg (Tab/App) und bei Zurück-Cache; boot.js versioniert |
 | 1.26.1 | 25.12.2026 | Code-Feld beim E-Mail-Login nimmt 8-stellige Codes (Supabase schickt 8 Ziffern) |
