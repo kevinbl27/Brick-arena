@@ -227,6 +227,39 @@
       try { var q = await c.sb.rpc('ba_match_report', { ids: ids, places: places }); return q.error ? 0 : (+q.data || 0); } catch (e) { return 0; }
     },
     // 1.23: Freunde und Postfach
+    // 1.40: Live (Supabase Realtime) – wer ist online/in der Arena, Zuschauen, Arena mit Freunden
+    live: {
+      chans: {},
+      me: async function () { var c = await start(); return c ? c.uid : null; },
+      // eigener Online-Status (alle Spieler auf einem gemeinsamen Kanal)
+      online: async function (info, onSync) {
+        var c = await start(); if (!c) return null; var L = window.BA_NET.live;
+        if (!L.on) {
+          L.on = c.sb.channel('ba-online', { config: { presence: { key: c.uid } } });
+          L.on.on('presence', { event: 'sync' }, function () { try { onSync && onSync(L.state()); } catch (e) {} });
+          await new Promise(function (r) { var d = 0; L.on.subscribe(function (st) { if (!d && (st === 'SUBSCRIBED' || st === 'CHANNEL_ERROR' || st === 'TIMED_OUT')) { d = 1; r(); } }); setTimeout(function () { if (!d) { d = 1; r(); } }, 8000); });
+        }
+        try { await L.on.track(info || {}); } catch (e) {}
+        return c.uid;
+      },
+      state: function () { var L = window.BA_NET.live, out = {}; if (!L.on) return out; var st = L.on.presenceState(); for (var k in st) { var a = st[k]; if (a && a.length) out[k] = a[a.length - 1]; } return out; },
+      // beliebiger Kanal: abonnieren + Nachrichten empfangen
+      sub: async function (name, onMsg) {
+        var c = await start(); if (!c) return null; var L = window.BA_NET.live;
+        if (L.chans[name]) { L.chans[name].cb = onMsg; return L.chans[name].ch; }
+        var ch = c.sb.channel(name, { config: { broadcast: { self: false } } }), rec = { ch: ch, cb: onMsg };
+        ch.on('broadcast', { event: '*' }, function (m) { try { rec.cb && rec.cb(m.event, m.payload || {}); } catch (e) {} });
+        L.chans[name] = rec;
+        await new Promise(function (r) { var d = 0; ch.subscribe(function (st) { if (!d && (st === 'SUBSCRIBED' || st === 'CHANNEL_ERROR' || st === 'TIMED_OUT')) { d = 1; r(); } }); setTimeout(function () { if (!d) { d = 1; r(); } }, 8000); });
+        return ch;
+      },
+      send: async function (name, ev, payload) {
+        var L = window.BA_NET.live, rec = L.chans[name];
+        if (!rec) { await L.sub(name, null); rec = L.chans[name]; }
+        try { await rec.ch.send({ type: 'broadcast', event: ev, payload: payload || {} }); return true; } catch (e) { return false; }
+      },
+      unsub: async function (name) { var L = window.BA_NET.live, rec = L.chans[name]; if (!rec) return; delete L.chans[name]; try { var c = await start(); c && c.sb.removeChannel(rec.ch); } catch (e) {} }
+    },
     friends: async function () {
       var c = await start(); if (!c) return null;
       var q = await c.sb.rpc('ba_friends_get'); if (q.error) return null;
