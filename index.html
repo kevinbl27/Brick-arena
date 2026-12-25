@@ -51,6 +51,8 @@
 .lev{display:inline-flex;align-items:center;gap:3px;font-size:8.5px;color:#ff8a8a;border:1px solid rgba(255,95,95,.5);border-radius:99px;padding:0 5px;margin-left:4px;vertical-align:1px}.lev i{width:5px;height:5px;border-radius:50%;background:#ff4d4d;display:inline-block}
 .lev2{display:flex;justify-content:center;gap:10px;font-size:9.5px;font-weight:700;color:#cfe0ff;margin-top:3px}.lev2 b{color:#fff}.lev2 .coin{width:10px;height:10px;vertical-align:-1px}
 #trv .trv-n .evx{background:none;padding:0;font-size:10px}
+/* 1.40.2: Copyright klein unter dem Impressum */
+#sfoot .cpy{font-size:9.5px;color:var(--mut);opacity:.55;letter-spacing:.4px;margin-top:2px}
 /* 1.40: TikTok-Link unten rechts */
 #ttl{position:absolute;right:12px;bottom:14px;z-index:3;width:36px;height:36px;border-radius:50%;background:#000;border:1px solid rgba(255,255,255,.25);display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.4)}#ttl svg{width:18px;height:18px}body:not(:has(#start.on)) #ttl,body:has(.ov.on:not(#start)) #ttl{display:none}
 /* 1.40: Live – Zuschauen und Arena mit Freunden */
@@ -1299,7 +1301,7 @@ body:has(.ov.on:not(#start)) #start *,body:has(.ov.on:not(#start)) #start::befor
 </style>
 </head>
 <body>
-<div id="boot" style="position:fixed;inset:0;z-index:99999;background:#0a0f2c;touch-action:none;cursor:pointer"><canvas style="display:block;width:100%;height:100%"></canvas></div><script src="js/boot.js?v=1.40.1"></script><script>/* 1.27: Fehler automatisch melden (max. 5 pro Besuch) */(function(){let n=0;const seen={};function rep(m,s,l){try{m=String(m||'');if(!m||/^Script error/.test(m)||n>=5)return;const k=m+'|'+l;if(seen[k])return;seen[k]=1;n++;const go=()=>window.BA_NET&&window.BA_NET.logErr?window.BA_NET.logErr(m,String(s||'').split('/').pop(),l,window.BA_VERSION):setTimeout(go,3000);setTimeout(go,500)}catch(e){}}
+<div id="boot" style="position:fixed;inset:0;z-index:99999;background:#0a0f2c;touch-action:none;cursor:pointer"><canvas style="display:block;width:100%;height:100%"></canvas></div><script src="js/boot.js?v=1.40.2"></script><script>/* 1.27: Fehler automatisch melden (max. 5 pro Besuch) */(function(){let n=0;const seen={};function rep(m,s,l){try{m=String(m||'');if(!m||/^Script error/.test(m)||n>=5)return;const k=m+'|'+l;if(seen[k])return;seen[k]=1;n++;const go=()=>window.BA_NET&&window.BA_NET.logErr?window.BA_NET.logErr(m,String(s||'').split('/').pop(),l,window.BA_VERSION):setTimeout(go,3000);setTimeout(go,500)}catch(e){}}
 addEventListener('error',e=>{if(e&&e.message)rep(e.message,e.filename,e.lineno)});addEventListener('unhandledrejection',e=>{const r=e&&e.reason;rep('Promise: '+(r&&(r.message||r))||'?','',0)})})();</script>
 
 <div id="app">
@@ -1324,7 +1326,7 @@ addEventListener('error',e=>{if(e&&e.message)rep(e.message,e.filename,e.lineno)}
     <button id="prof"><span class="pm"></span><span class="pt"><b id="pn">Spieler</b><small id="pl">Bronze I</small></span><span id="pc"></span></button><div id="logo"><h1>BRICK<br>ARENA</h1><span class="beta">BETA</span></div><div id="stcan" aria-hidden="true"><i class="glow"></i><i class="o o1"></i><i class="o o2"></i><i class="o o3"></i><i class="o o4"></i><img src="img/cannon.webp" alt="" draggable="false"></div>
     <input id="nm" maxlength="16" placeholder="Dein Name" autocomplete="off">
     <div class="tabs" id="mtabs"><button class="seg" data-m="solo"><img class="mdi" src="img/md_solo.webp" alt="" draggable="false"><span>Solo</span></button><button class="seg" data-m="arena" id="segA"><img class="mdi" src="img/md_arena.webp" alt="" draggable="false"><span>Arena</span></button><button class="seg ssn" id="segS" type="button"><img class="mdi" src="img/md_seasons.webp" alt="" draggable="false"><span>Seasons</span><small class="cs">Coming soon</small></button></div><div class="tabs" id="dtabs"><button class="seg" data-d="easy">Leicht</button><button class="seg" data-d="mid">Mittel</button><button class="seg" data-d="hard">Schwer</button></div><div id="hint" style="font-size:13px;color:var(--mut);max-width:300px"></div><button class="btn" id="resume" style="display:none"></button><button class="btn" id="go">Start</button>
-    <div id="lbt">Rangliste</div><div id="lb"></div><div id="sfoot"><div id="cs" style="color:var(--mut);font-size:14px"></div><div id="cl" style="color:var(--mut);font-size:12px"></div><div style="color:var(--mut);font-size:11px;opacity:.75">Version <span id="verl"></span> · <u id="newsl" style="cursor:pointer">Was ist neu?</u> · <u id="fbl" style="cursor:pointer">Feedback</u> · <u id="lgl" style="cursor:pointer">Impressum &amp; Datenschutz</u></div></div><div id="pquest"></div><div id="ptrop"></div><div class="tabs" id="snav"><button class="nv on" data-p="play"><svg viewBox="0 0 24 24"><path d="M6 8h12a4 4 0 014 4v1a4 4 0 01-7 2.6L14 14h-4l-1 1.6A4 4 0 012 13v-1a4 4 0 014-4zM7 10v4M5 12h4M16 11h.01M18 13h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Spielen</button><button class="nv" data-p="quest"><svg viewBox="0 0 24 24"><path d="M4 10h16v10H4zM2 7h20v3H2zM12 7v13M12 7c-2-4-6-4-6-1s6 1 6 1zm0 0c2-4 6-4 6-1s-6 1-6 1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Belohnungen<i id="qdot"></i></button><button class="nv" data-p="trop"><svg viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 01-10 0zM7 6H4a3 3 0 003 4M17 6h3a3 3 0 01-3 4M12 14v4M8 21h8M9 18h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Arena<i id="rdot"></i></button></div>
+    <div id="lbt">Rangliste</div><div id="lb"></div><div id="sfoot"><div id="cs" style="color:var(--mut);font-size:14px"></div><div id="cl" style="color:var(--mut);font-size:12px"></div><div style="color:var(--mut);font-size:11px;opacity:.75">Version <span id="verl"></span> · <u id="newsl" style="cursor:pointer">Was ist neu?</u> · <u id="fbl" style="cursor:pointer">Feedback</u> · <u id="lgl" style="cursor:pointer">Impressum &amp; Datenschutz</u></div><div class="cpy">© 2026 Brick Team</div></div><div id="pquest"></div><div id="ptrop"></div><div class="tabs" id="snav"><button class="nv on" data-p="play"><svg viewBox="0 0 24 24"><path d="M6 8h12a4 4 0 014 4v1a4 4 0 01-7 2.6L14 14h-4l-1 1.6A4 4 0 012 13v-1a4 4 0 014-4zM7 10v4M5 12h4M16 11h.01M18 13h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Spielen</button><button class="nv" data-p="quest"><svg viewBox="0 0 24 24"><path d="M4 10h16v10H4zM2 7h20v3H2zM12 7v13M12 7c-2-4-6-4-6-1s6 1 6 1zm0 0c2-4 6-4 6-1s-6 1-6 1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Belohnungen<i id="qdot"></i></button><button class="nv" data-p="trop"><svg viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 01-10 0zM7 6H4a3 3 0 003 4M17 6h3a3 3 0 01-3 4M12 14v4M8 21h8M9 18h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Arena<i id="rdot"></i></button></div>
   </div>
   <div class="ov" id="over">
     <div id="nb" class="badge"></div><h2 id="gt">Spiel vorbei</h2>
@@ -1338,8 +1340,8 @@ addEventListener('error',e=>{if(e&&e.message)rep(e.message,e.filename,e.lineno)}
   </div>
 </div>
 </div>
-<script>window.BA_VERSION="1.40.1";</script>
-<script src="js/cloud.js?v=1.40.1"></script>
+<script>window.BA_VERSION="1.40.2";</script>
+<script src="js/cloud.js?v=1.40.2"></script>
 <script>
 (()=>{
 const COLS=8,ROWS=11,C=document.getElementById('c');let X=C.getContext('2d');
