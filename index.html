@@ -23,10 +23,15 @@
 #trv .trv-bar{width:100%;height:6px;border-radius:3px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:2px}#trv .trv-bar i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#6fd6ff,#ffd23f)}
 #trv .trv-ft{width:100%;display:flex;justify-content:space-between;font-size:10px;font-weight:700;color:#9fb0ff}
 #trv .trv-msg{min-height:18px;font-size:12px;color:#cfe0ff}#trv .trv-msg b{font-weight:900}#trv .trv-tap{font-size:9.5px;color:rgba(159,176,255,.55);margin-top:6px}
+/* 1.38: kleiner Hinweis mittig (z. B. Pause-Verfall) */
+#toast.sm{top:46%;font-size:11.5px;padding:5px 12px;border-radius:14px;font-weight:700}
+/* 1.38: Schnee auf dem Schriftzug (nur Winter) */
+#start h1.snowy{position:relative;--snowbg:radial-gradient(circle at 50% 0,#f6fbff 58%,transparent 62%) 0 15.5%/9px 7px repeat-x,radial-gradient(circle at 50% 0,#f6fbff 58%,transparent 62%) 4px 14%/14px 11px repeat-x,radial-gradient(circle at 50% 0,#f6fbff 58%,transparent 62%) 3px 64.5%/10px 7px repeat-x,radial-gradient(circle at 50% 0,#f6fbff 58%,transparent 62%) 7px 63%/15px 11px repeat-x,linear-gradient(180deg,transparent 0 4%,#fff 4%,#e6f2ff 15%,transparent 15% 54.5%,#fff 54.5%,#e6f2ff 64%,transparent 64%)}
+#start h1.snowy::after{content:"BRICK\A ARENA";white-space:pre;position:absolute;inset:0;pointer-events:none;color:transparent;-webkit-text-fill-color:transparent;background:var(--snowbg)!important;-webkit-background-clip:text!important;background-clip:text!important;filter:drop-shadow(0 1px 1px rgba(120,160,220,.6))}
 /* 1.38: Wochenend-Event */
-#evp{display:flex;align-items:center;gap:5px;align-self:flex-start;margin:5px 0 0 max(0px,calc(50% - 190px));padding:2px 8px 2px 6px;border-radius:999px;border:1px solid rgba(160,195,255,.3);background:rgba(16,32,110,.7);color:#cfe0ff;font:inherit;font-size:10px;font-weight:700;cursor:pointer;max-width:calc(100% - 20px);white-space:nowrap;line-height:1.3}
-#evp small{color:#9fb0ff;font-size:9px;font-weight:700}#evp .coin{width:10px;height:10px;vertical-align:-1px}#evp svg{vertical-align:-1px}#evp.on{border-color:rgba(255,95,95,.65);background:linear-gradient(90deg,rgba(150,20,40,.75),rgba(16,32,110,.8));color:#fff}
-#evp b{color:#ff6b6b;font-size:9px;letter-spacing:.5px}#evp .lv,#evov .lv{width:6px;height:6px;border-radius:50%;background:#ff4d4d;box-shadow:0 0 6px #ff4d4d;display:inline-block;animation:evb 1.4s infinite}@keyframes evb{50%{opacity:.35}}
+#evp{display:flex;align-items:center;gap:5px;align-self:flex-start;gap:4px;margin:4px 0 0 max(0px,calc(50% - 190px));padding:1px 7px 1px 5px;border-radius:999px;border:1px solid rgba(160,195,255,.3);background:rgba(16,32,110,.7);color:#cfe0ff;font:inherit;font-size:8.5px;font-weight:700;cursor:pointer;max-width:calc(100% - 20px);white-space:nowrap;line-height:1.3}
+#evp small{color:#9fb0ff;font-size:8px;font-weight:700}#evp .coin{width:8px;height:8px;vertical-align:-1px}#evp svg{width:9px;height:9px}#evp svg{vertical-align:-1px}#evp.on{border-color:rgba(255,95,95,.65);background:linear-gradient(90deg,rgba(150,20,40,.75),rgba(16,32,110,.8));color:#fff}
+#evp b{color:#ff6b6b;font-size:8px;letter-spacing:.4px}#evp .lv,#evov .lv{width:5px;height:5px;border-radius:50%;background:#ff4d4d;box-shadow:0 0 6px #ff4d4d;display:inline-block;animation:evb 1.4s infinite}@keyframes evb{50%{opacity:.35}}
 #evov{position:fixed!important;inset:0;z-index:9000;justify-content:center!important;border-radius:0!important;background:rgba(6,10,36,.8)!important}#evov .evbox{width:min(320px,88vw);background:linear-gradient(180deg,#1c2f9a,#0d1660);border:1.5px solid rgba(160,195,255,.5);border-radius:20px;padding:16px;text-align:center;color:#fff;display:flex;flex-direction:column;gap:6px;align-items:center}
 #evov .evh{font-size:11px;font-weight:800;letter-spacing:1px;color:#ff8a8a;display:flex;gap:6px;align-items:center}#evov .evi{width:64px;height:64px;object-fit:contain}#evov .evt{font-size:13px;font-weight:800;color:#ffd23f}#evov .evt .coin{width:13px;height:13px;vertical-align:-2px}#evov b{font-size:18px}#evov p{margin:0;font-size:13px;color:#cfe0ff}#evov small{color:#9fb0ff;font-size:11.5px}#evov .evn{opacity:.8}#evov .btn{margin-top:6px;padding:8px 20px;font-size:14px}
 /* 1.38: kleine Handys – Startmen\u00fc nicht \u00fcberladen */
@@ -1912,7 +1917,7 @@ function draw(){
 const FIRST=25,ELIM=15,FINAL=25,DF={easy:.42,mid:.75,hard:1.15},BOTN=['Nova','Blitz','Luna','Max','Kira','Rex','Mika','Zed','Juno','Pixel','Tilo','Ayla','Finn','Lotta','Ben','Emma','Noah','Mia','Leon','Sofie','Paul','Hanna','Luca','Lea','Jonas','Nele','Tim','Clara','Elias','Maja','Anton','Ida','Felix','Greta','Theo','Lina','Moritz','Zoe','Jakob','Frieda','Ole','Romy','Cem','Yara','Aiden','Milo','Nia','Kai','Ruby','Otto','Selma','Dario','Vega','Echo','Turbo','Bolt','Comet','Ninja','Rocket','Shadow','Jinx','Ziggy','Panda','Mango','Taco'];
 let mode=LS.get('bb_mode','arena'),diff=LS.get('bb_diff','mid'),arena=null;
 function esc(s){return String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}// 1.29.1: als Funktion, damit sie auch ganz am Anfang schon funktioniert
-function toast(m){if(over&&!$('start').classList.contains('on'))return;const t=$('toast');t.innerHTML=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2800)}
+function toast(m,cls){if(over&&!$('start').classList.contains('on'))return;const t=$('toast');t.innerHTML=m;t.className=cls||'';t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2800)}
 function mutIc(m,sz){return m?'<img class="mic" src="img/mut_'+m.id+'.webp" width="'+sz+'" height="'+sz+'" alt="" draggable="false">':''}
 const MUTS=[{id:'tnt2',i:'bomb',n:'Doppel-TNT',d:'Viel mehr TNT im Feld'},{id:'turbo',i:'bolt',n:'Turbo-Bälle',d:'Deine Bälle fliegen schneller'},{id:'rocket',i:'rocket',n:'Raketen-Regen',d:'Nur Raketen, dafür viele'},{id:'balls',i:'ball',n:'Ballflut',d:'Viel mehr +5-Bälle'},{id:'big',i:'rock',n:'Dicke Brocken',d:'Zähere Steine, dafür 5 Start-Bälle'}];
 function curLg(){try{return league(tro).name}catch(e){return 'Bronze I'}}
@@ -2145,7 +2150,7 @@ function arenaDecay(){try{if(!(tro>0)||!((stats.g_arena||0)>0))return;const real
   for(let k=D.n+1;k<=days;k++){if(D.sum>=DEC_MAX||tro<=D.fl){D.n=k;continue}const want=decLoss(k),p=Math.min(want,DEC_MAX-D.sum,tro-D.fl);tro-=p;D.sum+=p;D.n=k;lost+=p;
     trlog.unshift({t:la+k*DAY,place:0,gain:-p,ia:1})}
   stats.decay=D;if(!lost){stSave();return}trlog.sort((a,b)=>(b.t||0)-(a.t||0));trlog=trlog.slice(0,20);LS.set('bb_tro',tro);LS.set('bb_trlog',trlog);stSave();try{submitTro()}catch(e){}try{profSync()}catch(e){}try{renderProf()}catch(e){}
-  setTimeout(()=>{try{toast('\u23f3 \u2212'+lost+' Ruhm \u00b7 '+days+' Tage Pause')}catch(e){}},1500)}catch(e){}}
+  setTimeout(()=>{try{toast('\u23f3 \u2212'+lost+' Ruhm \u00b7 '+days+' Tage Pause','sm')}catch(e){}},1500)}catch(e){}}
 setTimeout(arenaDecay,4500);setInterval(arenaDecay,36e5);
 function applyTro(place){let sb=0;if(place===1){stats.streak=(stats.streak||0)+1;sb=stats.streak>=2?STK[tierNo(tro)][Math.min(2,stats.streak-2)]:0}else stats.streak=0;stats.sbest=Math.max(stats.sbest||0,tro);stSave();const gain=evRuhm(troGain(place,'mid')+sb),old=tro;tro=Math.max(0,tro+gain);const real=tro-old;trlog.unshift({t:Date.now(),place,gain:real,m:mut?mut.id:''});stats.sbest=Math.max(stats.sbest||0,tro);trlog=trlog.slice(0,20);stats.peakAll=Math.max(stats.peakAll||0,tro);stSave();roadDot();LS.set('bb_tro',tro);LS.set('bb_trlog',trlog);submitTro();lastTR={gain:real,old,new:tro,place,t:Date.now()};return{gain:real,old,new:tro,sb,st:stats.streak}}
 // 1.25.1: XP nach jeder Runde animiert anzeigen (Z\u00e4hler + Leiste, bei Aufstieg Level-Up mit M\u00fcnzen)
@@ -2370,7 +2375,7 @@ function evPill(){let el=$('evp');const pr=$('prof');if(!pr)return;if(!el){el=do
   el.innerHTML=w.on?'<i class="lv"></i><b>LIVE</b><span>'+evTags(w.ev)+'</span><small>'+fmtD(left)+'</small>':'<span>Event ab Fr</span><small>'+fmtD(left)+'</small>'}
 function evPop(){const w=wkEv();let o=$('evov');if(!o){o=document.createElement('div');o.id='evov';o.className='ov';o.onclick=e=>{if(e.target===o||e.target.closest('[data-x]'))o.classList.remove('on')};document.body.appendChild(o)}
   o.innerHTML='<div class="evbox"><div class="evh">'+(w.on?'<i class="lv"></i> LIVE-EVENT':'WOCHENEND-EVENT')+'</div><img class="evi" src="'+w.ev.img+'" alt=""><b>'+w.ev.t+'</b><div class="evt">'+evTags(w.ev)+'</div><p>'+w.ev.d+'</p><small>'+(w.on?'Noch '+fmtD(w.end-Date.now())+' \u2013 bis Sonntag 24 Uhr':'Startet Freitag 0 Uhr \u2013 in '+fmtD(w.start-Date.now()))+'</small><small class="evn">Jedes Wochenende Freitag bis Sonntag.'+'</small><button class="btn" data-x>Alles klar</button></div>';o.classList.add('on')}
-setTimeout(()=>{try{evPill()}catch(e){}},600);setInterval(()=>{try{evPill()}catch(e){}},6e4);
+setTimeout(()=>{try{evPill()}catch(e){}},600);try{if(WINTER_ON){const h=document.querySelector('#start h1');h&&h.classList.add('snowy')}}catch(e){}setInterval(()=>{try{evPill()}catch(e){}},6e4);
 
 // 1.38: Übergang nach dem Arena-Match – Ruhm-Balken zur nächsten Division
 let lastTR=null;
