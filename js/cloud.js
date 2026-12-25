@@ -260,6 +260,8 @@
       },
       unsub: async function (name) { var L = window.BA_NET.live, rec = L.chans[name]; if (!rec) return; delete L.chans[name]; try { var c = await start(); c && c.sb.removeChannel(rec.ch); } catch (e) {} }
     },
+    // 1.40.4: einmalige Ruhm-Korrektur durch den Admin abholen (-1 = nichts da)
+    troFix: async function () { var c = await start(); if (!c) return -1; var q = await c.sb.rpc('ba_tro_fix_take'); return q.error ? -1 : (+q.data); },
     friends: async function () {
       var c = await start(); if (!c) return null;
       var q = await c.sb.rpc('ba_friends_get'); if (q.error) return null;
