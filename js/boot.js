@@ -113,7 +113,15 @@ if(again||document.readyState==='complete')ready=true;else{addEventListener('loa
 function loop(){if(done)return;draw((performance.now()-t0)/1000);raf=requestAnimationFrame(loop)}loop();
 function go(){if(done||PR<1)return;done=true;cancelAnimationFrame(raf);removeEventListener('resize',fit);try{window.__bootDone&&window.__bootDone(again)}catch(e){}BO.style.transition='opacity .45s';BO.style.opacity='0';setTimeout(()=>{BO.remove()},480)}
 // 1.27.2: iPhone gibt Ton nur bei „click“/„touchend“ frei – deshalb darauf starten
-BO.addEventListener('click',go);BO.addEventListener('touchend',e=>{if(PR>=1&&!done){e.preventDefault();go()}},{passive:false});window.__bootT=()=>{ready=true;PR=1;go()};
+// 1.27.3: Ton so früh wie möglich – sofort, wenn der Browser es erlaubt; sonst beim ersten Tipp schon während des Ladens
+const SB=document.createElement('button');SB.type='button';SB.setAttribute('aria-label','Ton an');SB.textContent='\ud83d\udd07';SB.style.cssText='position:absolute;top:max(14px,env(safe-area-inset-top));right:14px;width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(255,220,140,.55);background:rgba(10,14,50,.6);color:#fff;font-size:20px;line-height:40px;padding:0;cursor:pointer;z-index:2;animation:bsnd 1.6s ease-in-out infinite';BO.appendChild(SB);
+if(!document.getElementById('bsndk')){const st=document.createElement('style');st.id='bsndk';st.textContent='@keyframes bsnd{50%{box-shadow:0 0 0 6px rgba(255,210,90,.25)}}';document.head.appendChild(st)}
+let sndOn=false;function sndChk(){try{if(window.__bootAudioOn&&window.__bootAudioOn()){sndOn=true;SB.style.display='none'}}catch(e){}}
+function sndTap(){try{window.__bootSound&&window.__bootSound()}catch(e){}setTimeout(sndChk,120)}
+function tryAuto(){try{window.__bootSound&&window.__bootSound(true)}catch(e){}setTimeout(sndChk,300)}
+if(document.readyState==='complete')setTimeout(tryAuto,50);else addEventListener('load',()=>setTimeout(tryAuto,50));
+const sChk=setInterval(()=>{if(done||sndOn){clearInterval(sChk);return}sndChk()},700);
+BO.addEventListener('click',e=>{if(PR<1||e.target===SB){sndTap();return}go()});BO.addEventListener('touchend',e=>{e.preventDefault();if(PR<1||e.target===SB){sndTap();return}if(!done)go()},{passive:false});window.__bootT=()=>{ready=true;PR=1;go()};
 }
 const first=document.getElementById('boot');if(first)run(first,false);
 /* Ladebildschirm erneut zeigen: nach langer Pause im Startmenü oder Rückkehr nach langer Abwesenheit */
