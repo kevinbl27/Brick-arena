@@ -903,7 +903,7 @@ body:has(#over.on) #elb{display:none!important}
 /* 1.27.2: Shop kompakter – alle Reiter ohne Wischen, Titelbild nur auf „Neu“, kleinere Karten */
 #dshop .ds-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;overflow:visible;padding:8px 0 8px}
 #dshop .ds-tab{justify-content:center;font-size:11.5px;padding:6px 2px;white-space:nowrap;min-width:0}
-#dshop .ds-tab.gem{grid-column:span 2}
+#dshop .ds-tab.t-bg{grid-column:span 2}
 #dshop .ds-hero{display:none!important}
 #dshop .ds-hero{aspect-ratio:748/250;border-radius:16px}
 #dshop .ds-grid{grid-template-columns:repeat(3,1fr);gap:7px}
@@ -981,6 +981,13 @@ body:has(#over.on) #elb{display:none!important}
 .ds-ban .bt small{font-size:10px;color:#e3dbff;letter-spacing:.4px;text-shadow:0 1px 4px rgba(0,0,0,.8)}
 .ds-ban .led{position:absolute;left:8px;right:8px;bottom:5px;height:3px;border-radius:3px;background:linear-gradient(90deg,#8a5cff,#ffcf3f,#ff5ad1,#5ab8ff,#8a5cff);background-size:300% 100%;animation:ledRun 4s linear infinite;box-shadow:0 0 8px rgba(255,200,90,.8),0 0 16px rgba(160,100,255,.6)}
 @keyframes ledRun{to{background-position:300% 0}}
+/* 1.28: Shop-Reiter mit kleinen Bildern, edler */
+#dshop .ds-tab{gap:5px;padding:5px 4px;font-size:11.5px;font-weight:700;letter-spacing:.3px;color:#e6e9ff;background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.03));border:1px solid rgba(170,180,255,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 2px 6px rgba(0,0,0,.3);border-radius:12px}
+#dshop .ds-tab .ti{width:18px;height:18px;object-fit:contain;flex:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
+#dshop .ds-tab .ti.bgt{object-fit:cover;border-radius:4px;width:15px}
+#dshop .ds-tab .ds-gem{width:15px;height:15px}
+#dshop .ds-tab.on{color:#4a2600;background:linear-gradient(180deg,#fff3b0,#ffcc3a 60%,#f0a52a);border-color:#ffe28a;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 3px 12px rgba(255,190,60,.45)}
+#dshop .ds-tab.gem:not(.on){border-color:rgba(120,220,255,.55);background:linear-gradient(180deg,rgba(90,190,255,.18),rgba(255,255,255,.03))}
 /* 1.28: Modus-Icons (Higgsfield) */
 #mtabs .seg .mdi{width:40px;height:40px;object-fit:contain;margin-top:-4px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.5));transition:transform .2s}
 #mtabs .seg{height:70px!important;gap:0!important}
@@ -2141,7 +2148,7 @@ function dsBody(){const h=(t,s)=>'<div class="ds-h"><b>'+t+'</b><small>'+(s||'')
   if(dsTab==='gems')return h('Diamanten','je gr\u00f6\u00dfer, desto mehr Bonus')+dsPacks()+note;
   return h('Embleme','mitten im Profilrahmen')+'<div class="ds-grid g3">'+DSX('em').map(x=>dsCard(x,'em')).join('')+'</div>'+note}
 function dsRender(){const o=$('dshop');if(!o)return;const T=[['offer','\u2728 Neu'],['fr','Rahmen'],['ball','B\u00e4lle'],['em','Embleme'],['bg','Hintergr\u00fcnde'],['coins','M\u00fcnzen'],['gems','Diamanten']];
-  o.className='ov'+(o.classList.contains('on')?' on':'')+' t-'+dsTab;o.querySelector('.ds-tabs').innerHTML=T.map(t=>'<button class="ds-tab'+(t[0]===dsTab?' on':'')+(t[0]==='gems'?' gem':'')+'" data-ds-tab="'+t[0]+'">'+(t[0]==='gems'?GEM+' ':'')+t[1]+'</button>').join('');o.querySelector('.ds-body').innerHTML=dsBody();
+  o.className='ov'+(o.classList.contains('on')?' on':'')+' t-'+dsTab;const TI={offer:'shop/em_sternenkoenig',fr:'shop/fr_sakura',ball:'shop/ball_galaxie',em:'shop/em_phoenix',bg:'shop/bgs_sturm',coins:'chest_5'};o.querySelector('.ds-tabs').innerHTML=T.map(t=>'<button class="ds-tab t-'+t[0]+(t[0]===dsTab?' on':'')+(t[0]==='gems'?' gem':'')+'" data-ds-tab="'+t[0]+'">'+(t[0]==='gems'?GEM:'<img class="ti'+(t[0]==='bg'?' bgt':'')+'" src="img/'+TI[t[0]]+'.webp" alt="">')+'<span>'+t[1].replace('\u2728 ','')+'</span></button>').join('');o.querySelector('.ds-body').innerHTML=dsBody();
   const pl=o.querySelector('.ds-pill');if(pl){pl.style.display=dsCan()?'':'none';pl.innerHTML=GEM+' '+((DSS&&DSS.diamonds)||0).toLocaleString('de-DE')}
   const tg=o.querySelector('.ds-hero .tag');if(tg)tg.textContent=dsCan()?(DSS.live?'NEU':'TEST'):'BALD'}
 async function dsLoad(){const N=window.BA_NET;if(!N||!N.shopState)return;try{const r=await N.shopState();if(r){DSS=r;window.__DSO=r.owned||[];LS.set('bb_owned',window.__DSO);if($('dshop'))dsRender();try{const n=N.claimCoins?await N.claimCoins():0;if(n>0){addCoin(n);try{sfx('coin')}catch(_){}toast(gi('gift',18)+' +'+nf(n)+' M\u00fcnzen aus deinem Paket')}}catch(_){}}}catch(e){}}
