@@ -24,7 +24,7 @@
 #trv .trv-ft{width:100%;display:flex;justify-content:space-between;font-size:10px;font-weight:700;color:#9fb0ff}
 #trv .trv-msg{min-height:18px;font-size:12px;color:#cfe0ff}#trv .trv-msg b{font-weight:900}#trv .trv-tap{font-size:9.5px;color:rgba(159,176,255,.55);margin-top:6px}
 /* 1.38: kleiner Hinweis mittig (z. B. Pause-Verfall) */
-#toast.sm{top:46%;font-size:11.5px;padding:5px 12px;border-radius:14px;font-weight:700}
+#toast.sm{top:max(86px,calc(env(safe-area-inset-top) + 80px));left:auto;right:10px;transform:none;font-size:9.5px;padding:3px 8px;border-radius:10px;font-weight:700;border-color:rgba(255,122,122,.5)}
 /* 1.38: Schnee auf dem Schriftzug (nur Winter) */
 #start h1.snowy{position:relative;--snowbg:radial-gradient(circle at 50% 0,#f6fbff 58%,transparent 62%) 0 15.5%/9px 7px repeat-x,radial-gradient(circle at 50% 0,#f6fbff 58%,transparent 62%) 4px 14%/14px 11px repeat-x,radial-gradient(circle at 50% 0,#f6fbff 58%,transparent 62%) 3px 64.5%/10px 7px repeat-x,radial-gradient(circle at 50% 0,#f6fbff 58%,transparent 62%) 7px 63%/15px 11px repeat-x,linear-gradient(180deg,transparent 0 4%,#fff 4%,#e6f2ff 15%,transparent 15% 54.5%,#fff 54.5%,#e6f2ff 64%,transparent 64%)}
 #start h1.snowy::after{content:"BRICK\A ARENA";white-space:pre;position:absolute;inset:0;pointer-events:none;color:transparent;-webkit-text-fill-color:transparent;background:var(--snowbg)!important;-webkit-background-clip:text!important;background-clip:text!important;filter:drop-shadow(0 1px 1px rgba(120,160,220,.6))}
@@ -45,7 +45,7 @@
 /* 1.38: kleine Handys – Startmen\u00fc nicht \u00fcberladen */
 @media (max-height:640px){#start .shint.dcl{display:none}#start #hint{font-size:11px!important;line-height:1.25}body #start #stcan{width:92px!important;height:92px!important;margin:-6px 0 -6px!important}body #start h1{font-size:40px!important}body #start #evp{margin-top:3px}}
 /* 1.38: Pause-Verfall */
-.dcy{padding:6px 9px!important}.dcy-h{display:flex;align-items:center;gap:5px;font-size:10.5px}.dcy-h .neg{margin-left:auto;font-weight:800;color:#ff7a7a}.dcy-h .neg.sm{margin-left:6px;opacity:.75;font-size:10px}.dcy-h .ok{margin-left:auto;color:#6dffa8;font-weight:800}.dcy.warn{border-color:rgba(255,122,122,.45)}
+.dcy{padding:6px 9px!important}.dcy-h{display:flex;align-items:center;gap:5px;font-size:10.5px}.dcy-h .neg{margin-left:auto;font-weight:800;color:#ff7a7a}.dcy-h .neg.sm{margin-left:6px;opacity:.75;font-size:10px}.dcy-h .ok{margin-left:auto;color:#6dffa8;font-weight:800}.dcy-h .cdn{margin-left:auto;font-weight:800;color:#cfe0ff}.dcd{font-variant-numeric:tabular-nums}.dcy.warn{border-color:rgba(255,122,122,.45)}
 .dtl{display:flex;align-items:center;margin:5px 0 4px}.dtl em{flex:1;height:2px;background:rgba(160,195,255,.25);min-width:4px}
 .dcy .dd{display:flex;flex-direction:column;align-items:center;gap:2px;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;min-width:0!important;width:auto!important}.dd i{font-style:normal;width:27px;height:17px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:800;background:rgba(255,255,255,.07);border:1px solid rgba(160,195,255,.3);color:#cfe0ff}.dd small{font-size:7.5px;color:#9fb0ff;font-weight:700}
 .dd.ok i{background:rgba(60,200,120,.25);border-color:#4fd08a;color:#9dffc4}.dd.lost i{background:rgba(230,60,80,.35);border-color:#ff6b7d;color:#fff}.dd.nx i{border:1.5px solid #ffd23f;color:#ffe27a;box-shadow:0 0 6px rgba(255,210,63,.5)}.dd.off{opacity:.35}
@@ -2145,11 +2145,13 @@ function decayInfo(){try{if(!((stats.g_arena||0)>0))return null;const real=(trlo
   const fl=D&&D.fl!=null?D.fl:divFloor(tro),sum=D?D.sum:0,room=Math.max(0,Math.min(DEC_MAX-sum,tro-fl));
   const nk=Math.max(3,days+1),next=Math.min(decLoss(nk),room),at=la+nk*DAY;
   return{days,sum,fl,room,next,at,stop:room<=0}}catch(e){return null}}
+function dcdFmt(ms){ms=Math.max(0,ms);const t=Math.floor(ms/1e3),dd=Math.floor(t/86400),h=Math.floor(t%86400/3600),m=Math.floor(t%3600/60),sc=t%60,z=n=>String(n).padStart(2,'0');return (dd?dd+'T\u00a0':'')+z(h)+':'+z(m)+':'+z(sc)}
+setInterval(()=>{try{const el=document.querySelectorAll('.dcd');if(!el.length)return;let re=0;el.forEach(e=>{const ms=+e.dataset.at-Date.now();if(ms<=0)re=1;e.textContent=dcdFmt(ms)});if(re){arenaDecay();if($('start').classList.contains('pt'))renderTrop()}}catch(e){}},1000);
 function decCard(){const d=decayInfo();if(!d)return '';const DAY=864e5,base=tro+d.sum,lo=Math.max(d.fl,base-DEC_MAX),cur=d.days;
   const steps=[1,2,3,4,5,6].map(k=>{const v=k<3?0:decLoss(k),past=k<=cur,nx=!d.stop&&k===Math.min(6,Math.max(cur+1,1))&&!(cur>=6);let c='dd'+(past?(v?' lost':' ok'):'')+(nx?' nx':'')+(d.stop&&k>cur?' off':'');
     return '<span class="'+c+'"><i>'+(k<3?(past?'\u2713':'\u00b7'):'\u2212'+v)+'</i><small>'+(k===6?'6+':k)+'</small></span>'}).join('<em></em>');
   const pc=base>lo?Math.max(0,Math.min(100,100*(tro-lo)/(base-lo))):100,h=Math.max(1,Math.round((d.at-Date.now())/36e5));
-  return '<div class="pf-card dcy'+(d.days>=2&&!d.stop?' warn':'')+'"><div class="dcy-h">\u23f3<b>Pause</b>'+(d.stop?'<span class="ok">gestoppt</span>':d.days>=2?'<span class="neg">\u2212'+d.next+' in '+(h<24?h+'\u00a0Std':Math.round(h/24)+'\u00a0T')+'</span>':'')+(d.sum?'<span class="neg sm">\u2212'+d.sum+'</span>':'')+'</div>'
+  return '<div class="pf-card dcy'+(d.days>=2&&!d.stop?' warn':'')+'"><div class="dcy-h">\u23f3<b>Pause</b>'+(d.stop?'<span class="ok">gestoppt</span>':'<span class="'+(d.days>=2?'neg':'cdn')+'">\u2212'+d.next+' in <span class="dcd" data-at="'+d.at+'">'+dcdFmt(d.at-Date.now())+'</span></span>')+(d.sum?'<span class="neg sm">\u2212'+d.sum+'</span>':'')+'</div>'
    +'<div class="dtl">'+steps+'</div>'
    +'<div class="dfl"><span>\ud83d\udee1\ufe0f '+lo+'</span><div class="dbar"><i style="width:'+pc+'%"></i></div><span>'+base+'</span></div></div>'}
 function decLine(){const d=decayInfo();if(!d||d.stop||d.at-Date.now()>36*36e5)return '';const h=Math.max(1,Math.round((d.at-Date.now())/36e5)),w=h<24?'in '+h+' Std.':h<48?'morgen':'in '+Math.round(h/24)+' Tagen';
