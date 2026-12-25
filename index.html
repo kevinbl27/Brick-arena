@@ -2036,7 +2036,7 @@ function dsPrice(id){const x=DSS&&DSS.items&&DSS.items.find(i=>i.id===id);return
 function dsOwned(id){return !!(DSS&&DSS.owned&&DSS.owned.indexOf(id)>=0)}
 function dsCan(){return !!(DSS&&DSS.can)}
 function dsBtn(id){if(!dsCan())return SOON;if(dsOwned(id))return '<span class="buy own">\u2713 Gekauft</span>';const pr=dsPrice(id);return '<button class="buy gold" data-ds-buy="'+id+'">'+GEM+' '+pr+'</button>'}
-function dsArt(cls,src,sz){if(cls==='fr'){const k=(src.match(/fr_([a-z]+)\.webp/)||[])[1]||'basic';return '<div class="ds-art fr2">'+avatar(($('nm').value||'').trim()||'Spieler',k,sz||88,{em:myEmb()})+'</div>'}
+function dsArt(cls,src,sz){if(cls==='fr'){const k=(src.match(/fr_([a-z]+)\.webp/)||[])[1]||'basic';return '<div class="ds-art fr2">'+avatar(($('nm').value||'').trim()||'Spieler',k,sz||88)+'</div>'}
   const sp=[[18,22],[78,30],[30,80],[70,74]].map((q,i)=>'<i class="sp" style="left:'+q[0]+'%;top:'+q[1]+'%;animation-delay:'+(i*.6)+'s"></i>').join('');
   return '<div class="ds-art '+cls+'"><img src="'+src+'" alt="" loading="lazy">'+(cls==='fr'?'<span class="av">'+esc((Array.from((($('nm').value||'').trim()||'K'))[0]||'K').toUpperCase())+'</span>':'')+sp+'</div>'}
 function dsCard(it,cls){const r=RAR[it.r],id=dsId(cls,it);
@@ -2069,7 +2069,7 @@ function dsBody(){const h=(t,s)=>'<div class="ds-h"><b>'+t+'</b><small>'+(s||'')
     return h('M\u00fcnzen','f\u00fcr Solo-Fortschritt')+'<div class="ds-grid">'+P.map((c,n)=>{const g=c.coins||c.c,bon=n?Math.round((g/c.price)/(P[0].coins||P[0].c)*P[0].price*100-100):0;
       return '<div class="ds-card ds-coin" style="--rc:#ffc93c">'+(bon>0?'<i class="ds-bon">+'+bon+'%</i>':'')+'<div class="ds-art em"><img src="img/chest_'+[2,3,5,7][n%4]+'.webp" alt=""></div><span class="nm">'+nf(g)+' M\u00fcnzen</span>'+(dsCan()&&c.id?'<button class="buy gold" data-ds-buy="'+c.id+'">'+GEM+' '+c.price+'</button>':SOON)+'</div>'}).join('')+'</div>'+note}
   if(dsTab==='gems')return h('Diamanten','je gr\u00f6\u00dfer, desto mehr Bonus')+dsPacks()+note;
-  return h('Embleme','am Profilrahmen')+'<div class="ds-grid g3">'+DSX('em').map(x=>dsCard(x,'em')).join('')+'</div>'+note}
+  return h('Embleme','mitten im Profilrahmen')+'<div class="ds-grid g3">'+DSX('em').map(x=>dsCard(x,'em')).join('')+'</div>'+note}
 function dsRender(){const o=$('dshop');if(!o)return;const T=[['offer','\u2728 Neu'],['fr','Rahmen'],['ball','B\u00e4lle'],['em','Embleme'],['bg','Hintergr\u00fcnde'],['coins','M\u00fcnzen'],['gems','Diamanten']];
   o.className='ov'+(o.classList.contains('on')?' on':'')+' t-'+dsTab;o.querySelector('.ds-tabs').innerHTML=T.map(t=>'<button class="ds-tab'+(t[0]===dsTab?' on':'')+(t[0]==='gems'?' gem':'')+'" data-ds-tab="'+t[0]+'">'+(t[0]==='gems'?GEM+' ':'')+t[1]+'</button>').join('');o.querySelector('.ds-body').innerHTML=dsBody();
   const pl=o.querySelector('.ds-pill');if(pl){pl.style.display=dsCan()?'':'none';pl.innerHTML=GEM+' '+((DSS&&DSS.diamonds)||0).toLocaleString('de-DE')}
@@ -2081,7 +2081,7 @@ function dsAsk(html,ok){const o=$('dshop');let m=o.querySelector('.ds-ask');if(!
   m.innerHTML='<div class="box">'+html+'<div class="row"><button class="buy soon2" data-ds-no>Abbrechen</button><button class="buy gold" data-ds-yes>Kaufen</button></div></div>';m.classList.add('on');
   m.onclick=e=>{if(e.target.closest('[data-ds-yes]')){m.classList.remove('on');ok()}else if(e.target.closest('[data-ds-no]')||e.target===m)m.classList.remove('on')}}
 const DSERR={funds:'Nicht genug Diamanten',owned:'Hast du schon',closed:'Der Shop ist noch geschlossen',login:'Bitte kurz neu laden',offline:'Keine Verbindung',db:'Hat nicht geklappt \u2013 versuch es nochmal',net:'Keine Verbindung',nokey:'Bezahlen ist noch nicht eingerichtet',pack:'Paket nicht gefunden'};
-const DSV={fr:['Profil-Rahmen','Um deinen Avatar \u2013 sichtbar im Profil, in der Top 10, in der Lobby und bei Freunden.'],ball:['Ball','Dein Ball in Solo und Arena \u2013 nur Aussehen, kein Vorteil.'],em:['Emblem','Dein Abzeichen am Profilrahmen \u2013 das Seltenste im Spiel.'],bg:['Hintergrund','Hinter deinem Profil und als erste Solo-Welt.']};
+const DSV={fr:['Profil-Rahmen','Um deinen Avatar \u2013 sichtbar im Profil, in der Top 10, in der Lobby und bei Freunden.'],ball:['Ball','Dein Ball in Solo und Arena \u2013 nur Aussehen, kein Vorteil.'],em:['Emblem','Sitzt mitten in deinem Profilrahmen \u2013 sichtbar f\u00fcr alle.'],bg:['Hintergrund','Hinter deinem Profil und als erste Solo-Welt.']};
 function dsView(cls,k){const it=(DSI[cls]||[]).find(x=>x.k===k);if(!it)return;const r=RAR[it.r],id=dsId(cls,it),o=$('dshop');let m=o.querySelector('.ds-view');if(!m){m=document.createElement('div');m.className='ds-view';o.querySelector('.dsw').appendChild(m)}
   const art=cls==='bg'?'<div class="vbg" style="background-image:url(img/shop/bgs_'+k+'.webp)"></div>':'<div class="vart">'+dsArt(cls,'img/shop/'+cls+'_'+k+'.webp',150)+'</div>';
   m.innerHTML='<div class="vbox" style="--rc:'+r[1]+'"><button class="ds-x vx" data-ds-vx>\u2715</button>'+art+'<span class="rar">'+r[0]+' \u00b7 '+DSV[cls][0]+'</span><b class="vn">'+it.n+'</b><p>'+DSV[cls][1]+'</p><div class="vbuy">'+dsBtn(id)+'</div></div>';
@@ -2115,13 +2115,13 @@ setTimeout(admLoad,4000);setInterval(admLoad,60000);document.addEventListener('v
 // ---------- 1.27: „Mein Stil“ – Rahmen, Emblem, Hintergrund und Ball an einem Ort ----------
 function stilTile(sel,lock,img,name,data,cls){return '<button class="st-t'+(sel?' on':'')+(lock?' lock':'')+(cls?' '+cls:'')+'" '+data+'>'+(img||'')+'<span>'+name+'</span>'+(lock?'<i class="st-l">'+gi('lock',12)+'</i>':'')+'</button>'}
 function stilHTML(){const nm2=($('nm').value||'').trim()||'Spieler',cur=myFrame(),E=myEmb(),B=myPbg(),Bl=myBall();
-  const fr=FRAMES.map(f=>stilTile(f.id===cur,!f.ok(),avatar(nm2,f.id,46,{em:E}),f.n,'data-st="fr" data-k="'+f.id+'"')).join('');
+  const fr=FRAMES.map(f=>stilTile(f.id===cur,!f.ok(),avatar(nm2,f.id,46),f.n,'data-st="fr" data-k="'+f.id+'"')).join('');
   const em=stilTile(!E,0,'<span class="st-none">\u2014</span>','Keins','data-st="em" data-k=""')+DSI.em.map(x=>stilTile(E===x.k,!owns('em_'+x.k),'<img src="img/shop/em_'+x.k+'.webp" alt="">',x.n,'data-st="em" data-k="'+x.k+'"')).join('');
   const bg=stilTile(!B,0,'<span class="st-bgd"></span>','Standard','data-st="bg" data-k=""','bgt')+DSI.bg.map(x=>stilTile(B===x.k,!owns('bg_'+x.k),'<span class="st-bgi" style="background-image:url(img/shop/bgs_'+x.k+'.webp)"></span>',x.n,'data-st="bg" data-k="'+x.k+'"','bgt')).join('');
   const bl=stilTile(!Bl,0,'<img src="img/ball_winter.webp" alt="">','Welt-B\u00e4lle','data-st="ball" data-k=""')+DSI.ball.map(x=>stilTile(Bl===x.k,!owns('ball_'+x.k),'<img src="img/shop/ball_'+x.k+'.webp" alt="">',x.n,'data-st="ball" data-k="'+x.k+'"')).join('');
   const sec=(t,s,h)=>'<div class="st-s"><div class="st-h"><b>'+t+'</b><small>'+s+'</small></div><div class="st-row">'+h+'</div></div>';
   return '<div class="st-prev'+(BGV[B]?' hasv':'')+'" style="'+pbgCss(B)+'">'+pbgVidHTML(B)+avatar(nm2,cur,96,{em:E})+'<b>'+esc(nm2)+'</b></div>'
-   +sec('Rahmen','um deinen Avatar',fr)+sec('Emblem','am Rahmen',em)+sec('Hintergrund','Profil &amp; erste Solo-Welt',bg)+sec('Ball','Solo &amp; Arena',bl)
+   +sec('Rahmen','um deinen Avatar',fr)+sec('Emblem','im Rahmen',em)+sec('Hintergrund','Profil &amp; erste Solo-Welt',bg)+sec('Ball','Solo &amp; Arena',bl)
    +'<div class="st-note">Gesperrte Sachen bekommst du durch Spielen oder bald im Shop.</div>'}
 function openStil(){let o=$('stilov');if(!o){o=document.createElement('div');o.className='ov';o.id='stilov';o.innerHTML='<h2>Mein Stil</h2><div class="stw" id="stb"></div><button class="btn" id="stx">Fertig</button>';$('app').appendChild(o);
   $('stx').onclick=()=>{o.classList.remove('on');if($('profov').classList.contains('on'))openProf()}}
