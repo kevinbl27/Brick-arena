@@ -1,7 +1,9 @@
 /* Brick Arena – Ladebildschirm (1.26) */
 
 (()=>{
-const BO=document.getElementById('boot');if(!BO)return;if(navigator.webdriver||/noboot/.test(location.search)){BO.remove();return}const cv=BO.querySelector('canvas'),x=cv.getContext('2d');
+const OFF=navigator.webdriver||/noboot/.test(location.search);
+function run(BO,again){
+if(OFF){BO.remove();return}const cv=BO.querySelector('canvas'),x=cv.getContext('2d');
 let W,H,S;
 function fit(){const d=Math.min(2,devicePixelRatio||1);W=BO.clientWidth||innerWidth;H=BO.clientHeight||innerHeight;cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0);S=Math.min(W/390,H/760)}
 addEventListener('resize',fit);fit();
@@ -107,8 +109,19 @@ function shards(cx,cy,d,sk,id){if(d>1.1)return;const c=COL[sk];
  if(d<.9){x.font='700 '+(16*S)+'px Fredoka,"Trebuchet MS",system-ui,sans-serif';x.textAlign='center';x.fillStyle='rgba(255,230,140,'+(1-d/.9)+')';x.fillText('+'+(10+id%5*5),cx,cy-d*50*S)}
 }
 let ready=false,PR=0,done=false,raf=0;const t0=performance.now();
-addEventListener('load',()=>{ready=true});setTimeout(()=>{ready=true},9000);
+if(again||document.readyState==='complete')ready=true;else{addEventListener('load',()=>{ready=true});setTimeout(()=>{ready=true},9000)}
 function loop(){if(done)return;draw((performance.now()-t0)/1000);raf=requestAnimationFrame(loop)}loop();
-function go(){if(done||PR<1)return;done=true;cancelAnimationFrame(raf);BO.style.transition='opacity .45s';BO.style.opacity='0';setTimeout(()=>{BO.remove()},480)}
+function go(){if(done||PR<1)return;done=true;cancelAnimationFrame(raf);removeEventListener('resize',fit);try{window.__bootDone&&window.__bootDone(again)}catch(e){}BO.style.transition='opacity .45s';BO.style.opacity='0';setTimeout(()=>{BO.remove()},480)}
 BO.addEventListener('pointerup',go);window.__bootT=()=>{ready=true;PR=1;go()};
+}
+const first=document.getElementById('boot');if(first)run(first,false);
+/* Ladebildschirm erneut zeigen: nach langer Pause im Startmenü oder Rückkehr nach langer Abwesenheit */
+function show(){if(OFF||document.getElementById('boot'))return;const d=document.createElement('div');d.id='boot';d.style.cssText='position:fixed;inset:0;z-index:99999;background:#0a0f2c;touch-action:none;cursor:pointer';d.innerHTML='<canvas style="display:block;width:100%;height:100%"></canvas>';document.body.appendChild(d);run(d,true)}
+window.__bootShow=show;
+function inMenu(){const st=document.getElementById('start');if(!st||!st.classList.contains('on'))return false;return document.querySelectorAll('.ov.on').length<=1}
+let last=Date.now(),hidAt=0;const IDLE=180000,AWAY=300000;
+['pointerdown','keydown','wheel','touchstart'].forEach(e=>addEventListener(e,()=>{last=Date.now()},{passive:true,capture:true}));
+setInterval(()=>{if(!document.hidden&&Date.now()-last>IDLE&&inMenu()){last=Date.now();show()}},10000);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)hidAt=Date.now();else{if(hidAt&&Date.now()-hidAt>AWAY&&inMenu())show();hidAt=0;last=Date.now()}});
+addEventListener('pageshow',e=>{if(e.persisted&&inMenu())show()});
 })();

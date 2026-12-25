@@ -13,6 +13,7 @@ Updates werden mit Claude gebaut und hier hochgeladen.
 
 | Version | Datum | Was ist neu |
 | --- | --- | --- |
+| 1.26.2 | 25.12.2026 | Ladebildschirm erneut nach 3 Min. ohne Eingabe im Startmenü, nach >5 Min. weg (Tab/App) und bei Zurück-Cache; boot.js versioniert |
 | 1.26.1 | 25.12.2026 | Code-Feld beim E-Mail-Login nimmt 8-stellige Codes (Supabase schickt 8 Ziffern) |
 | 1.26 | 24.12.2026 | Animierter Ladebildschirm (js/boot.js, Higgsfield-Hintergrund), E-Mail-Login an (Resend + Supabase SMTP), Impressum & Datenschutz, Schrift und supabase-js selbst gehostet (kein Google Fonts/jsDelivr), Shop-Video größer, Shop-Musik leiser, Arena ohne Weltwechsel |
 | 1.25.1 | 24.12.2026 | Eigener Platz unter der Top 10 (sql/rang-solo.sql), Shop ohne Glanzstreifen + leise Shop-Musik + Video halb so hoch, linke Knöpfe kleiner, Freundes-Status bei zweitem Konto, Solo-Basic-Welt ab Winter-Ende (WINTER_ON) |
