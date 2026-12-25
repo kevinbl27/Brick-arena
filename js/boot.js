@@ -17,10 +17,7 @@ const bricks=[];for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){const i=r*COLS+c;
 // shots: which bricks get destroyed and when
 const shots=[[13,1.75],[14,1.9],[7,2.05],[16,2.2],[8,2.35],[10,2.5],[19,2.62],[2,2.74]];
 const hitAt={};shots.forEach(([b,t])=>hitAt[b]=t);
-const TIPS=['Lade Arena …','Steine werden gestapelt …','Gleich geht\u2019s los …'];
-// 1.27: Spieltipps – bei jedem Start ein anderer, alle 4 Sekunden wechselnd
-const GT=['Schieß flach an die Wand \u2013 der Ball kommt hinten rein.','Gr\u00fcne +1-Ringe geben dir mehr B\u00e4lle.','TNT r\u00e4umt alle Steine drumherum ab.','Der Doppelpfeil spult die B\u00e4lle schneller ab.','Glitzernde Goldsteine geben 10 M\u00fcnzen.','In der Arena fliegt regelm\u00e4\u00dfig der Letzte raus.','Im Finale sind nur noch 3 \u00fcbrig \u2013 gib alles!','Viele Treffer am St\u00fcck starten eine Combo.','Sichere deinen Spielstand mit E-Mail \u2013 +100 M\u00fcnzen.','T\u00e4gliche Aufgaben bringen M\u00fcnzen und XP.','Mehr Ruhm = h\u00f6here Liga. Ab 2000 bist du Unreal.','Im Profil unter \u201eMein Stil\u201c stellst du Rahmen und Ball ein.','Zielen abbrechen: Finger zur\u00fcck auf die Kanone.','Lass Steine nicht bis ganz unten kommen!'];
-let gtI=Math.floor(Math.random()*GT.length);
+const TIPS=['Lade Arena …','Steine werden gestapelt …','Tipp: Combos bringen mehr Punkte!','Bereit!'];
 function ease(t){t=Math.max(0,Math.min(1,t));return 1-Math.pow(1-t,3)}
 function bounce(t){t=Math.max(0,Math.min(1,t));const n=7.5625,d=2.75;if(t<1/d)return n*t*t;if(t<2/d)return n*(t-=1.5/d)*t+.75;if(t<2.5/d)return n*(t-=2.25/d)*t+.9375;return n*(t-=2.625/d)*t+.984375}
 let hex=null,OC=null;
@@ -97,11 +94,7 @@ function draw(t){
   x.globalAlpha=.18;x.fillStyle='#fff';for(let s=-2;s<bwB/12;s++){const sx=bx0+s*12+(t*30)%12;x.beginPath();x.moveTo(sx,by0+bh);x.lineTo(sx+6,by0+bh);x.lineTo(sx+12,by0);x.lineTo(sx+6,by0);x.fill()}x.globalAlpha=1;x.restore();
   x.shadowColor='#ffd35a';x.shadowBlur=14*S;x.fillStyle='#fff3c4';x.beginPath();x.arc(bx0+bwB*pr,by0+bh/2,bh*.42,0,7);x.fill();x.shadowBlur=0}
  x.font='600 '+(14*S)+'px Fredoka,"Trebuchet MS",system-ui,sans-serif';x.textAlign='center';x.textBaseline='alphabetic';
- {const gi=(gtI+Math.floor(tt/4))%GT.length,ph=(tt%4),ga=Math.min(1,ph/.35,(4-ph)/.35);x.save();x.globalAlpha=Math.max(0,ga)*.95;x.font='500 '+(12.5*S)+'px Fredoka,"Trebuchet MS",system-ui,sans-serif';x.textAlign='center';
-  const tw=x.measureText(GT[gi]).width,mw=Math.min(W*.92,tw+40*S),ty=by0+bh+30*S;x.fillStyle='rgba(8,12,40,.55)';rr(W/2-mw/2,ty-16*S,mw,24*S,12*S);x.fill();x.strokeStyle='rgba(255,210,120,.28)';x.lineWidth=1;x.stroke();
-  x.fillStyle='#ffe08a';x.fillText('\ud83d\udca1 ',W/2-tw/2-6*S,ty+1*S);x.fillStyle='rgba(235,240,255,.95)';x.fillText(GT[gi],W/2+8*S,ty+1*S);x.restore();
-  x.font='600 '+(14*S)+'px Fredoka,"Trebuchet MS",system-ui,sans-serif';x.textAlign='center'}
- if(pr<1){const ti=TIPS[Math.min(2,Math.floor(tt/1.6))];x.fillStyle='rgba(220,230,255,.85)';x.fillText(ti+'  '+Math.round(pr*100)+' %',W/2,by0-10*S)}
+ if(pr<1){const ti=TIPS[Math.min(2,Math.floor(tt/1.6))];x.fillStyle='rgba(220,230,255,.85)';x.fillText(ti,W/2,by0-10*S);x.fillStyle='rgba(255,224,138,.9)';x.fillText(Math.round(pr*100)+' %',W/2,by0+bh+20*S)}
  else{const a=.55+.45*Math.sin(t*5);x.font='700 '+(19*S)+'px Fredoka,"Trebuchet MS",system-ui,sans-serif';x.fillStyle='rgba(255,236,170,'+a+')';x.shadowColor='rgba(255,190,70,.8)';x.shadowBlur=12*S;x.fillText('Tippen zum Starten',W/2,by0-10*S);x.shadowBlur=0}
  if(tt<.25){x.fillStyle='rgba(10,15,44,'+(1-tt/.25)+')';x.fillRect(0,0,W,H)}
 }
