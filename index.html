@@ -1811,13 +1811,13 @@ function draw(){
   // Partikel
   for(const p of parts){X.globalAlpha=Math.max(0,Math.min(1,p.l*2));X.fillStyle=p.k;X.globalCompositeOperation=(p.sq||p.pf)?'source-over':'lighter';if(p.sq){X.save();X.translate(p.x*S,p.y*S);X.rotate(p.ro);X.fillRect(-p.sz*S/2,-p.sz*S/2,p.sz*S,p.sz*S);X.restore()}else if(p.pf){X.globalAlpha=Math.max(0,p.l)*.42;X.beginPath();X.arc(p.x*S,p.y*S,S*p.sz*(1.8-p.l),0,6.283);X.fill()}else{X.beginPath();X.arc(p.x*S,p.y*S,S*.06,0,6.283);X.fill()}}
   X.globalAlpha=1;X.globalCompositeOperation='source-over';
-  // Bälle mit Leuchtspur
-  X.globalCompositeOperation='lighter';for(const b of balls){if(b.tr&&!b.done&&balls.length<=40)b.tr.forEach((q,i)=>{X.globalAlpha=i/b.tr.length*.3;X.fillStyle=bcol()[1];X.beginPath();X.arc(q.x*S,q.y*S,R*S*(.4+i/b.tr.length*.6),0,6.283);X.fill()});X.globalAlpha=1}X.globalCompositeOperation='source-over';
+  // Bälle mit Leuchtspur (1.34: aus \u2013 die B\u00e4lle sollen beim Spielen sauber aussehen, ohne wei\u00dfen Schein)
+  X.globalCompositeOperation='lighter';for(const b of balls){if(BALL_CLEAN)break;if(b.tr&&!b.done&&balls.length<=40)b.tr.forEach((q,i)=>{X.globalAlpha=i/b.tr.length*.3;X.fillStyle=bcol()[1];X.beginPath();X.arc(q.x*S,q.y*S,R*S*(.4+i/b.tr.length*.6),0,6.283);X.fill()});X.globalAlpha=1}X.globalCompositeOperation='source-over';
   if(balls.length>30&&!(balls.length<=320&&!fever&&imgOK('ball_'+ballSk()))){const bc=bcol(),rB=R*S*1.05;if(balls.length<=90){X.globalCompositeOperation='lighter';X.globalAlpha=.18;X.fillStyle=bc[1];X.beginPath();for(const b of balls){if(b.done&&state!=='fly')continue;const x=b.x*S,y=b.y*S;X.moveTo(x+rB*2,y);X.arc(x,y,rB*2,0,6.283)}X.fill();X.globalAlpha=1;X.globalCompositeOperation='source-over'}X.fillStyle=bc[1];X.beginPath();for(const b of balls){if(b.done&&b.y>=ROWS+.9-R-.01&&state!=='fly')continue;const bx=b.done&&firstLand!=null?b.x+(firstLand-b.x)*Math.min(1,(turnT-b.lt)*5):b.x;X.moveTo(bx*S+rB,b.y*S);X.arc(bx*S,b.y*S,rB,0,6.283)}X.fill();X.fillStyle='rgba(255,255,255,.75)';X.beginPath();for(const b of balls){if(b.done)continue;X.moveTo(b.x*S-rB*.2,b.y*S-rB*.3);X.arc(b.x*S-rB*.3,b.y*S-rB*.3,rB*.3,0,6.283)}X.fill()}
   else
   for(const b of balls){if(b.done&&b.y>=ROWS+.9-R-.01&&state!=='fly')continue;
     const bx=b.done&&firstLand!=null?b.x+(firstLand-b.x)*Math.min(1,(turnT-b.lt)*5):b.x;const x=bx*S,y=b.y*S;
-    const big=balls.length<=30,g=big?X.createRadialGradient(x,y,0,x,y,S*.3):null;if(big){const bk=bcol()[3];g.addColorStop(0,'rgba('+bk+',.55)');g.addColorStop(1,'rgba('+bk+',0)')}
+    const big=!BALL_CLEAN&&balls.length<=30,g=big?X.createRadialGradient(x,y,0,x,y,S*.3):null;if(big){const bk=bcol()[3];g.addColorStop(0,'rgba('+bk+',.55)');g.addColorStop(1,'rgba('+bk+',0)')}
     if(big){X.globalCompositeOperation='lighter';X.fillStyle=g;X.beginPath();X.arc(x,y,S*.3,0,6.283);X.fill();X.globalCompositeOperation='source-over'}
     ballG(x,y,R*S*1.05);
     }
@@ -2867,7 +2867,7 @@ function ballSk(){const mb=myBall();if(mb){lazyImg('ball_S'+mb,'img/shop/ball_'+
 const BCROP={Sgalaxie:.86,Splasma:.86};const BCC={};
 function ballClip(bk){const k=bk.slice(5);if(!BCROP[k])return null;if(BCC[k])return BCC[k];const im=IMGS[bk];if(!im||!im.naturalWidth)return null;const f=im.naturalWidth/256,R=90*BCROP[k]*f,c=document.createElement('canvas');c.width=c.height=160;const g=c.getContext('2d');g.beginPath();g.arc(80,80,79,0,6.283);g.clip();g.drawImage(im,im.naturalWidth/2-R,im.naturalHeight/2-R,2*R,2*R,0,0,160,160);BCC[k]=c;return c}
 // 1.34: Shop-B\u00e4lle leben \u2013 Galaxie dreht sich, Plasma flackert und dreht, Diamant blitzt, Drachenauge gl\u00fcht (bei sehr vielen B\u00e4llen ohne Extras, damit es fl\u00fcssig bleibt)
-const BFX={Sgalaxie:'spin',Splasma:'zap',Sdiamant:'glint',Sdrache:'glow'};
+const BALL_CLEAN=true;const BFX={Sgalaxie:'spin',Splasma:'zap',Sdiamant:'glint',Sdrache:'glow'};
 function ballG(x,y,r){const bk='ball_'+ballSk();if(!fever&&imgOK(bk)){const cc=ballClip(bk),fx=BFX[bk.slice(5)],t=performance.now()/1000,lite=balls.length>60;
     const im=cc||IMGS[bk],d=cc?r*1.62:r*2.3,ph=(x*.013+y*.007);
     if(fx&&!lite&&(fx==='spin'||fx==='zap')){X.save();X.translate(x,y);X.rotate(t*(fx==='spin'?1.6:-.9)+ph);X.drawImage(im,-d/2,-d/2,d,d);X.restore()}else X.drawImage(im,x-d/2,y-d/2,d,d);
