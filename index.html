@@ -1215,6 +1215,14 @@ body:has(.ov.on:not(#start)) #start *,body:has(.ov.on:not(#start)) #start::befor
 /* 1.36: Erkl\u00e4rung der Duell-Zeile beim ersten Arena-Match */#arena{position:relative}#arena:has(#dhint){z-index:20}body:has(#gmenu.on) #dhint{display:none}#dhint{position:absolute;left:10px;right:10px;top:100%;margin-top:6px;z-index:6;background:rgba(10,16,62,.97);border:2px solid #ffd23f;border-radius:14px;padding:8px 8px 5px;box-shadow:0 8px 20px rgba(0,0,0,.5);animation:dhIn .35s cubic-bezier(.2,1.4,.4,1) both;cursor:pointer;text-align:center}#dhint::before{content:'';position:absolute;left:50%;top:-9px;margin-left:-8px;border:8px solid transparent;border-top:0;border-bottom:9px solid #ffd23f}#dhint .dhr{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}#dhint span{font-size:10.5px;line-height:1.25;color:#dbe6ff}#dhint b{display:block;font-size:11.5px;color:#ffd23f;margin-bottom:1px}#dhint small{display:block;font-size:9px;color:#9fb0ff;margin-top:4px}#dhint.out{opacity:0;transform:translateY(-6px);transition:.25s}@keyframes dhIn{from{opacity:0;transform:translateY(-8px)}}
 
 /* 1.36: Gegnersuche mit Stadion-Tunnel als Hintergrund */#mm{background:linear-gradient(180deg,rgba(5,8,30,.55),rgba(5,8,30,.25) 35%,rgba(5,8,30,.55) 70%,rgba(5,8,30,.9)),url(img/mm_bg.webp) center/cover no-repeat,#070b2c!important}#mm::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(40% 25% at 50% 42%,rgba(120,170,255,.25),transparent 70%);animation:mmGlow 2.4s ease-in-out infinite alternate}@keyframes mmGlow{to{opacity:.35}}
+
+/* 1.38: kleiner und sauberer – Solo-Anzeige wie die Arena-Leiste, kleineres Logo auf Belohnungen/Arena, ruhigere Texte */
+#app:not(.arn) header{margin:10px 10px 0;width:calc(100% - 20px);padding:4px!important;gap:0!important;border-radius:18px;background:linear-gradient(180deg,rgba(46,78,210,.9),rgba(16,28,110,.95));border:2px solid rgba(130,180,255,.75);box-shadow:0 0 14px rgba(80,130,255,.45),inset 0 1px 0 rgba(255,255,255,.25)}
+#app:not(.arn) header>div{background:none!important;border:0!important;box-shadow:none!important;min-width:0;flex:1;text-align:center!important;padding:2px 4px!important;border-radius:0!important;position:relative}
+#app:not(.arn) header>div+div::before{content:'';position:absolute;left:0;top:18%;bottom:18%;width:1px;background:rgba(160,195,255,.35)}
+#app:not(.arn) header .big{font-size:22px!important;line-height:1.1}
+#app:not(.arn) header small{font-size:10px!important}
+#start.pq #logo,#start.pt #logo{zoom:.6;margin-bottom:-4px}
 </style>
 </head>
 <body>
@@ -1988,7 +1996,7 @@ function syncSeg(){renderBoard();pane('play');renderProf();document.querySelecto
   $('dtabs').style.display='none';$('lbt').style.display=$('lb').style.display='';
   const sv=LS.get('bb_save',null);$('resume').style.display=(mode==='solo'&&sv)?'':'none';if(sv)$('resume').textContent='▶ Weiter · Runde '+sv.round+' · '+sv.score+' Pkt';$('go').textContent=(mode==='solo'&&sv)?'Neues Spiel':'Spielen';$('cs').innerHTML='<i class="coin"></i>'+coins+' Münzen';
   $('start').classList.toggle('ssv',ssnPeek);if(ssnPeek){$('hint').innerHTML='<i class="sst1">Die Arena war erst der Anfang \u2026</i><b class="sst2">Echte Champions. Echte Belohnungen. Bald.</b>';$('hint').classList.add('ssh');document.querySelectorAll('#mtabs .seg').forEach(b=>b.classList.toggle('on',b.id==='segS'));$('go').classList.add('ssoff');$('start').classList.add('ssp');return}$('start').classList.remove('ssp');$('hint').classList.remove('ssh');$('go').classList.remove('ssoff');$('segS').classList.remove('on');
-  $('hint').textContent=mode==='arena'?'Du gegen 9 Gegner · jedes Match mit Mutator · Gegner passen sich deiner Liga an ('+curLg()+')':'Allein auf Rekordjagd · dein Spiel wird automatisch gespeichert'}
+  $('hint').textContent=mode==='arena'?'Du gegen 9 Gegner deiner Liga ('+curLg()+') · mit Mutator':'Allein auf Rekordjagd · wird automatisch gespeichert'}
 let ssnPeek=false;
 document.querySelectorAll('.seg').forEach(b=>b.onclick=()=>{if(b.id==='segS'){ssnPeek=true;try{sfx('ui')}catch(e){}syncSeg();return}ssnPeek=false;if(b.dataset.m)mode=b.dataset.m;if(b.dataset.d)diff=b.dataset.d;LS.set('bb_mode',mode);LS.set('bb_diff',diff);syncSeg()});
 syncSeg();
