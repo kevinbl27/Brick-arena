@@ -1554,8 +1554,8 @@ const R=.15;let SP=13;let slideY=0,rings=[],combo=0,lastKill=-9,comboShow=null,b
 // 1.16: zwei Arena-Maps, pro Match zuf\u00e4llig
 // 1.24: 4 neue animierte Arena-Maps, jedes Match zuf\u00e4llig (Winter-Maps bis 7.1. zus\u00e4tzlich im Topf)
 // 1.34: Arena-Maps nach Liga \u2013 Bronze/Silber: Dschungel, Vulkan, Schnee \u00b7 Gold: Neon, Kosmos, Olymp (2x), Schnee \u00b7 ab Diamant: Diamant-Kolosseum (meistens) oder Schnee
-const ARENA_MAPS=[{u:'img/am_vulkan.webp',fx:'ember2',n:'Vulkan-Schmiede'},{u:'img/am_neon.webp',fx:'neon2',n:'Neon-Stadion'},{u:'img/am_dschungel.webp',fx:'jungle',n:'Dschungel-Tempel'},{u:'img/am_kosmos.webp',fx:'cosmic',n:'Kosmos-Arena'},{u:'img/map_f1f690c2.webp',fx:'arena',n:'Eispalast'},{u:'img/am_olymp_a.webp',fx:'arena',n:'Olymp'},{u:'img/am_olymp_b.webp',fx:'arena',n:'Olymp-Krone'},{u:'img/am_diamant.webp',fx:'cosmic',n:'Diamant-Kolosseum'},{u:'img/am_vulkan.webp',v:'am_krieg',fx:'ember2',n:'Gro\u00dfschlacht'}];
-const ARENA_POOL_L=[[2,0,4],[2,0,4],[1,3,5,6,4],[8,8,8,4],[8,8,8,4],[8,8,8,4]];
+const ARENA_MAPS=[{u:'img/am_vulkan.webp',fx:'ember2',n:'Vulkan-Schmiede'},{u:'img/am_neon.webp',fx:'neon2',n:'Neon-Stadion'},{u:'img/am_dschungel.webp',fx:'jungle',n:'Dschungel-Tempel'},{u:'img/am_kosmos.webp',fx:'cosmic',n:'Kosmos-Arena'},{u:'img/map_f1f690c2.webp',fx:'arena',n:'Eispalast'},{u:'img/am_olymp_a.webp',fx:'arena',n:'Olymp'},{u:'img/am_olymp_b.webp',fx:'arena',n:'Olymp-Krone'},{u:'img/am_diamant.webp',fx:'cosmic',n:'Diamant-Kolosseum'},{u:'img/am_vulkan.webp',v:'am_krieg',fx:'ember2',n:'Gro\u00dfschlacht'},{u:'img/am_kosmos.webp',v:'am_glas',fx:'cosmic',n:'Schlacht unter Glas'}];
+const ARENA_POOL_L=[[2,0,4],[2,0,4],[1,3,5,6,4],[9,9,8,4],[9,9,8,4],[9,9,8,4]];
 // Liga-Maps erst aktiv, wenn Olymp- und Top-Map-Bilder da sind \u2013 bis dahin wie bisher alle normalen Maps + Eispalast
 const MAPS_BY_LEAGUE=false,ARENA_POOL=MAPS_BY_LEAGUE?ARENA_POOL_L:[0,1,2,3,4].map(()=>[0,1,2,3,4]);
 const ARENA_URLS=ARENA_MAPS.map(m=>m.u);function pickArenaMap(){const P=ARENA_POOL[tierNo(tro)]||ARENA_POOL[0],last=LS.get('bb_lastmap',-1);let i=P[Math.floor(Math.random()*P.length)];if(new Set(P).size>1&&i===last)i=P.filter(x=>x!==last)[Math.floor(Math.random()*P.filter(x=>x!==last).length)];LS.set('bb_lastmap',i);return i}let arenaMapI=Math.floor(Math.random()*ARENA_MAPS.length);const IMGS={};['flames','cannon','combo','map_arena_winter','map_solo_winter'].forEach(k=>{const i=new Image();i.src='img/'+k+'.webp';IMGS[k]=i});const imgOK=k=>IMGS[k]&&IMGS[k].complete&&IMGS[k].naturalWidth>0;
@@ -1771,7 +1771,7 @@ function draw(){
   const sx=shake?(Math.random()-.5)*shake*8:0,sy=shake?(Math.random()-.5)*shake*8:0;
   X.save();X.translate(ox+sx,oy+sy);
   // Raster
-  X.fillStyle=wmap==='map_solo_winter'?'rgba(6,14,50,.5)':wmap==='map_arena_winter'?'rgba(4,8,30,.34)':wmap?'rgba(4,8,30,.42)':'rgba(4,8,30,.28)';rr(0,0,COLS*S,(ROWS+1.6)*S,S*.25);X.fill();
+  X.fillStyle=vmap&&arena?'rgba(4,8,30,.24)':wmap==='map_solo_winter'?'rgba(6,14,50,.5)':wmap==='map_arena_winter'?'rgba(4,8,30,.34)':wmap?'rgba(4,8,30,.42)':'rgba(4,8,30,.28)';rr(0,0,COLS*S,(ROWS+1.6)*S,S*.25);X.fill();
   X.fillStyle=T.s;X.globalAlpha=.16;X.beginPath();for(let i=1;i<COLS;i++)for(let j=1;j<=ROWS;j++){X.moveTo(i*S+1.6,j*S);X.arc(i*S,j*S,1.6,0,6.283)}X.fill();X.globalAlpha=1;
   X.strokeStyle=T.l;X.lineWidth=1;X.beginPath();for(let i=1;i<COLS;i++){X.moveTo(i*S,0);X.lineTo(i*S,ROWS*S)}X.globalAlpha=.5;X.stroke();X.globalAlpha=1;
   // Warnlinie (1.11: gemalte, flackernde Flammen \u00fcber einer Goldschiene)
