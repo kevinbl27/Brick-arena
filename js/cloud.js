@@ -189,6 +189,17 @@
       var q = await c.sb.rpc('ba_claim_coins');
       return q.error ? 0 : (+q.data || 0);
     },
+    // 1.32: Freunde werben – eigener Code + Liste der Geworbenen (zahlt fällige Belohnungen aus), Beitritt per Code
+    refState: async function () {
+      var c = await start(); if (!c) return null;
+      var q = await c.sb.rpc('ba_ref_state');
+      return q.error ? null : q.data;
+    },
+    refJoin: async function (code) {
+      var c = await start(); if (!c) return 'offline';
+      var q = await c.sb.rpc('ba_ref_join', { code: String(code || '').slice(0, 12) });
+      return q.error ? 'offline' : String(q.data || '');
+    },
     shopBuy: async function (item) {
       var c = await start(); if (!c) return { ok: false, err: 'offline' };
       var q = await c.sb.rpc('ba_shop_buy', { item: String(item || '') });
