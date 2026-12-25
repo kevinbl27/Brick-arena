@@ -273,7 +273,7 @@
     saveProfile: async function (p) {
       var c = await start(); if (!c) return;
       var row = { user_id: c.uid, name: clampName(p.name), frame: String(p.fr || 'basic').slice(0, 12), trophies: int(p.tro), peak: int(p.peak), swins: int(p.swins), wins: int(p.wins), games: int(p.games), best_solo: int(p.best), max_round: int(p.round), updated_at: new Date().toISOString() };
-      var row2 = Object.assign({ xp: int(p.xp), last5: Array.isArray(p.l5) ? p.l5.slice(0, 5) : [], emb: p.em ? String(p.em).slice(0, 20) : null, pbg: p.pbg ? String(p.pbg).slice(0, 20) : null, title: p.ti ? String(p.ti).slice(0, 20) : null, vit: Array.isArray(p.vit) ? p.vit.slice(0, 3) : null }, row);
+      var row2 = Object.assign({ xp: int(p.xp), last5: Array.isArray(p.l5) ? p.l5.slice(0, 10) : [], emb: p.em ? String(p.em).slice(0, 20) : null, pbg: p.pbg ? String(p.pbg).slice(0, 20) : null, title: p.ti ? String(p.ti).slice(0, 20) : null, vit: Array.isArray(p.vit) ? p.vit.slice(0, 3) : null }, row);
       var q = await c.sb.from('profiles').upsert(row2);
       if (q.error) q = await c.sb.from('profiles').upsert(row);
       if (q.error) throw q.error;
