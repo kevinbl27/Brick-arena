@@ -44,8 +44,13 @@ Deno.serve(async (req) => {
     const b = await req.json().catch(() => ({}));
 
     if (b.action === "checkout") {
-      const { data: p } = await userDb.from("ba_packs").select("id,stripe_price,diamonds").eq("id", String(b.pack || "")).maybeSingle();
+      const { data: p } = await userDb.from("ba_packs").select("id,stripe_price,diamonds,once").eq("id", String(b.pack || "")).maybeSingle();
       if (!p?.stripe_price) return json({ ok: false, err: "pack" }, 400);
+      if (p.once) {
+        const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
+        const { data: had } = await admin.from("ba_purchases").select("id").eq("user_id", u.user.id).eq("ref", p.id).limit(1);
+        if (had && had.length) return json({ ok: false, err: "owned" }, 409);
+      }
       const q = new URLSearchParams();
       q.set("mode", "payment");
       q.set("line_items[0][price]", p.stripe_price);

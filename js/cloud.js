@@ -176,6 +176,12 @@
       var q = await c.sb.rpc('ba_shop_state');
       return q.error ? null : q.data;
     },
+    // 1.27.2: Münzen aus gekauften Paketen abholen (Server zählt sie nur einmal aus)
+    claimCoins: async function () {
+      var c = await start(); if (!c) return 0;
+      var q = await c.sb.rpc('ba_claim_coins');
+      return q.error ? 0 : (+q.data || 0);
+    },
     shopBuy: async function (item) {
       var c = await start(); if (!c) return { ok: false, err: 'offline' };
       var q = await c.sb.rpc('ba_shop_buy', { item: String(item || '') });

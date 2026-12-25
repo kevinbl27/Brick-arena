@@ -112,7 +112,8 @@ let ready=false,PR=0,done=false,raf=0;const t0=performance.now();
 if(again||document.readyState==='complete')ready=true;else{addEventListener('load',()=>{ready=true});setTimeout(()=>{ready=true},9000)}
 function loop(){if(done)return;draw((performance.now()-t0)/1000);raf=requestAnimationFrame(loop)}loop();
 function go(){if(done||PR<1)return;done=true;cancelAnimationFrame(raf);removeEventListener('resize',fit);try{window.__bootDone&&window.__bootDone(again)}catch(e){}BO.style.transition='opacity .45s';BO.style.opacity='0';setTimeout(()=>{BO.remove()},480)}
-BO.addEventListener('pointerup',go);window.__bootT=()=>{ready=true;PR=1;go()};
+// 1.27.2: iPhone gibt Ton nur bei „click“/„touchend“ frei – deshalb darauf starten
+BO.addEventListener('click',go);BO.addEventListener('touchend',e=>{if(PR>=1&&!done){e.preventDefault();go()}},{passive:false});window.__bootT=()=>{ready=true;PR=1;go()};
 }
 const first=document.getElementById('boot');if(first)run(first,false);
 /* Ladebildschirm erneut zeigen: nach langer Pause im Startmenü oder Rückkehr nach langer Abwesenheit */
