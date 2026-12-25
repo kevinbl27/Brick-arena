@@ -13,6 +13,7 @@ Updates werden mit Claude gebaut und hier hochgeladen.
 
 | Version | Datum | Was ist neu |
 | --- | --- | --- |
+| 1.26.3 | 25.12.2026 | Start-Jingle (Higgsfield, snd/start.mp3) beim Tippen auf den Ladebildschirm, Menü-Musik startet danach automatisch |
 | 1.26.2 | 25.12.2026 | Ladebildschirm erneut nach 3 Min. ohne Eingabe im Startmenü, nach >5 Min. weg (Tab/App) und bei Zurück-Cache; boot.js versioniert |
 | 1.26.1 | 25.12.2026 | Code-Feld beim E-Mail-Login nimmt 8-stellige Codes (Supabase schickt 8 Ziffern) |
 | 1.26 | 24.12.2026 | Animierter Ladebildschirm (js/boot.js, Higgsfield-Hintergrund), E-Mail-Login an (Resend + Supabase SMTP), Impressum & Datenschutz, Schrift und supabase-js selbst gehostet (kein Google Fonts/jsDelivr), Shop-Video größer, Shop-Musik leiser, Arena ohne Weltwechsel |
