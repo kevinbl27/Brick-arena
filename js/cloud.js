@@ -164,6 +164,12 @@
       var c = await start(); if (!c) return;
       try { await c.sb.from('ba_errors').insert({ user_id: c.uid, msg: String(msg || '').slice(0, 300) || '?', src: String(src || '').slice(0, 200), line: +line || null, ver: String(ver || '').slice(0, 20), dev: String(navigator.userAgent || '').replace(/\([^)]*\)/, function (m) { return m.slice(0, 60); }).slice(0, 120) }); } catch (e) {}
     },
+    // 1.27: nur für Admins (Server prüft das): wie viele spielen gerade
+    adminStats: async function () {
+      var c = await start(); if (!c) return null;
+      var q = await c.sb.rpc('ba_admin_stats');
+      return q.error ? null : q.data;
+    },
     // 1.27: Diamanten-Shop (Kontostand, Inventar, Kaufen, Bezahlen über Stripe – nur für Tester bzw. wenn live)
     shopState: async function () {
       var c = await start(); if (!c) return null;
