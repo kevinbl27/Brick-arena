@@ -918,6 +918,9 @@ body:has(#over.on) #elb{display:none!important}
 .ds-view .vbox{width:min(290px,84%);padding:12px 12px 12px}.ds-view .vart{width:56%}.ds-view .vn{font-size:17px}.ds-view .vbg{aspect-ratio:4/5;width:78%;margin:0 auto}
 /* 1.27.2: Rahmen im Shop exakt mittig (echter Avatar statt Platzhalter) + sanft leuchtende Shop-Rahmen */
 .ds-art.fr2 .av{margin:auto}
+#dshop .ds-art{margin-left:auto;margin-right:auto}
+#dshop .ds-art.fr2 .av img.avf{position:absolute;inset:0;width:100%!important;height:100%!important;filter:none}
+#dshop .ds-art.fr2 .av img.avemi{width:100%!important;height:100%!important;filter:drop-shadow(0 2px 3px rgba(0,0,0,.55))}
 .av.f-sakura .avf{animation:frP 3s ease-in-out infinite}.av.f-blitz .avf{animation:frB 1.6s ease-in-out infinite}.av.f-daemon .avf{animation:frD2 2.4s ease-in-out infinite}.av.f-regenbogen .avf{animation:frC 6s linear infinite}.av.f-sternenkoenig .avf{animation:frSK 3.2s ease-in-out infinite}
 @keyframes frP{50%{filter:drop-shadow(0 0 calc(var(--s)*.07) rgba(255,150,200,.95)) brightness(1.1)}}
 @keyframes frB{0%,100%{filter:drop-shadow(0 0 calc(var(--s)*.03) rgba(120,200,255,.6))}40%{filter:drop-shadow(0 0 calc(var(--s)*.1) rgba(140,220,255,1)) brightness(1.25)}45%{filter:drop-shadow(0 0 calc(var(--s)*.04) rgba(140,220,255,.7))}55%{filter:drop-shadow(0 0 calc(var(--s)*.09) rgba(140,220,255,1)) brightness(1.2)}}
