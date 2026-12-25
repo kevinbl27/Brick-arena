@@ -177,6 +177,13 @@
       return q.error ? null : q.data;
     },
     // 1.27.2: Münzen aus gekauften Paketen abholen (Server zählt sie nur einmal aus)
+    // 1.28: Abzeichen (z. B. CEO) – vergibt nur der Server
+    badges: async function () {
+      var c = await start(); if (!c) return null;
+      var q = await c.sb.rpc('ba_badges');
+      if (q.error || !q.data) return null;
+      return { map: q.data, me: q.data[c.uid] || '' };
+    },
     claimCoins: async function () {
       var c = await start(); if (!c) return 0;
       var q = await c.sb.rpc('ba_claim_coins');
