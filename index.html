@@ -895,10 +895,28 @@ body:has(#over.on) #elb{display:none!important}
 @keyframes dsKen{from{transform:scale(1.02)}to{transform:scale(1.12) translateY(-2%)}}
 @media (prefers-reduced-motion:reduce){#dshop *{animation:none!important}}
 /* 1.27: Shop kompakter und cleaner */
+.ds-card[data-ds-view]{cursor:pointer;transition:transform .12s}.ds-card[data-ds-view]:active{transform:scale(.96)}
+.ds-view{position:absolute;inset:0;z-index:18;display:none;align-items:center;justify-content:center;background:rgba(5,8,30,.72);backdrop-filter:blur(6px)}
+.ds-view.on{display:flex;animation:dsVin .22s ease-out}
+@keyframes dsVin{from{opacity:0}to{opacity:1}}
+.ds-view .vbox{position:relative;width:min(330px,88%);border-radius:20px;padding:16px 16px 14px;background:radial-gradient(circle at 50% 30%,color-mix(in srgb,var(--rc) 35%,#1c2266),#12164a 70%);border:1.5px solid var(--rc);box-shadow:0 0 30px color-mix(in srgb,var(--rc) 45%,transparent),0 16px 40px rgba(0,0,0,.6);text-align:center;animation:dsPop .3s cubic-bezier(.2,1.4,.4,1)}
+@keyframes dsPop{from{transform:scale(.6)}to{transform:scale(1)}}
+.ds-view .vx{position:absolute;top:8px;right:8px;z-index:3}
+.ds-view .vart{width:72%;margin:4px auto 6px}.ds-view .ds-art{background:none!important;box-shadow:none!important;border:0!important}.ds-view .vart .ds-art img{width:90%;height:90%}.ds-view .vart .ds-art.fr .av{font-size:34px}
+.ds-view .vbg{width:100%;aspect-ratio:3/4;border-radius:14px;background-size:cover;background-position:center;animation:dsKen 10s ease-in-out infinite alternate;box-shadow:inset 0 0 0 1px rgba(255,255,255,.15)}
+.ds-view .rar{display:inline-block;margin-top:8px;font-size:10px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--rc);background:rgba(0,0,0,.35);padding:2px 8px;border-radius:999px}
+.ds-view .vn{display:block;font-size:20px;margin:6px 0 2px}.ds-view p{margin:0 0 12px;color:#c9d2ff;font-size:12.5px;line-height:1.4}
+.ds-view .vbuy .buy{font-size:15px;padding:9px}
+
+.ds-pay{display:flex;flex-direction:column;align-items:center;gap:6px;margin:12px 4px 0}.ds-pay span{font-size:11px;color:#9fb0ff}.ds-pay small{font-size:10px;color:#7f8bd0}
+.ds-pay .dpm{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.ds-pay .dpm i{position:static;font-style:normal;display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 9px;border-radius:6px;font-size:12px;font-weight:700;background:#fff;color:#1a1f3a;letter-spacing:.2px;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.ds-pay .dpm .pp{color:#1d4fb0;font-style:italic}.ds-pay .dpm .ap{background:#000;color:#fff;font-family:-apple-system,system-ui,sans-serif}.ds-pay .dpm .gp{color:#3c4043}.ds-pay .dpm .kc{color:#1a1f3a}
+
 .ds-top{padding:10px 12px 6px}.ds-top h2{font-size:22px;flex:1}
 .ds-pill{font-size:14px;padding:4px 10px 4px 7px}
 .ds-x{width:32px;height:32px;line-height:32px;font-size:16px}
-.ds-hero{aspect-ratio:748/400;border-radius:18px}
+.ds-hero{aspect-ratio:748/365;border-radius:18px}
 .ds-hero .ht b{font-size:16px}.ds-hero .ht small{font-size:12px}
 .ds-tab{font-size:12.5px;padding:6px 11px}.ds-tab.gem{border-color:rgba(120,220,255,.6)}
 .ds-h{margin:6px 4px 6px}.ds-h b{font-size:15px}.ds-h small{font-size:11.5px}
@@ -917,7 +935,7 @@ body:has(#over.on) #elb{display:none!important}
 .ds-pack{border-radius:14px;padding:12px 6px 8px;gap:3px;border-width:1px}
 .ds-pack .amt{font-size:17px}.ds-pack .bon{font-size:10px;min-height:12px}.ds-pack .rb{font-size:8.5px;padding:2px 6px;border-radius:0 13px 0 10px}
 .ds-gem.big{width:40px;height:40px;animation:dsFloat 3s ease-in-out infinite}
-.ds-pay{margin:10px 4px 0;text-align:center;color:#cfd8ff;font-size:11.5px;opacity:.85}
+
 .ds-test{margin:12px 4px 0;padding:8px 10px;border-radius:10px;background:rgba(255,200,60,.12);border:1px dashed rgba(255,210,90,.55);color:#ffe7a0;font-size:11.5px;line-height:1.4;text-align:left}
 .ds-note{font-size:11.5px}
 .ds-toast{position:absolute;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;background:rgba(10,14,50,.95);border:1px solid rgba(160,200,255,.4);padding:9px 14px;border-radius:12px;font-size:13px;font-weight:600;max-width:86%;text-align:center;pointer-events:none;transition:.25s;z-index:20;box-shadow:0 8px 24px rgba(0,0,0,.5)}
@@ -1923,14 +1941,14 @@ function dsBtn(id){if(!dsCan())return SOON;if(dsOwned(id))return '<span class="b
 function dsArt(cls,src){const sp=[[18,22],[78,30],[30,80],[70,74]].map((q,i)=>'<i class="sp" style="left:'+q[0]+'%;top:'+q[1]+'%;animation-delay:'+(i*.6)+'s"></i>').join('');
   return '<div class="ds-art '+cls+'"><img src="'+src+'" alt="" loading="lazy">'+(cls==='fr'?'<span class="av">'+esc((Array.from((($('nm').value||'').trim()||'K'))[0]||'K').toUpperCase())+'</span>':'')+sp+'</div>'}
 function dsCard(it,cls){const r=RAR[it.r],id=dsId(cls,it);
-  if(cls==='bg')return '<div class="ds-card ds-bg" style="--rc:'+r[1]+'"><span class="bgi" style="--b:url(img/shop/bgs_'+it.k+'.webp)"></span><span class="rar">'+r[0]+'</span><span class="nm">'+it.n+'</span>'+dsBtn(id)+'</div>';
-  return '<div class="ds-card" style="--rc:'+r[1]+'"><span class="rar">'+r[0]+'</span>'+dsArt(cls,'img/shop/'+cls+'_'+it.k+'.webp')+'<span class="nm">'+it.n+'</span>'+dsBtn(id)+'</div>'}
+  if(cls==='bg')return '<div class="ds-card ds-bg" data-ds-view="bg|'+it.k+'" style="--rc:'+r[1]+'"><span class="bgi" style="--b:url(img/shop/bgs_'+it.k+'.webp)"></span><span class="rar">'+r[0]+'</span><span class="nm">'+it.n+'</span>'+dsBtn(id)+'</div>';
+  return '<div class="ds-card" data-ds-view="'+cls+'|'+it.k+'" style="--rc:'+r[1]+'"><span class="rar">'+r[0]+'</span>'+dsArt(cls,'img/shop/'+cls+'_'+it.k+'.webp')+'<span class="nm">'+it.n+'</span>'+dsBtn(id)+'</div>'}
 function dsCountdown(){const n=new Date(),e=new Date(n);e.setHours(24,0,0,0);const s=Math.max(0,Math.floor((e-n)/1000));return String(Math.floor(s/3600)).padStart(2,'0')+':'+String(Math.floor(s%3600/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
 function eur(c){return (c/100).toFixed(2).replace('.',',')+'\u00a0\u20ac'}
 function dsPacks(){const P=(DSS&&DSS.packs)||[{id:'p3',eur:300,diamonds:60},{id:'p5',eur:500,diamonds:110},{id:'p10',eur:1000,diamonds:240},{id:'p15',eur:1500,diamonds:380},{id:'p25',eur:2500,diamonds:675},{id:'p50',eur:5000,diamonds:1500}];
   const base=P[0].diamonds/P[0].eur;
   return '<div class="ds-grid g3">'+P.map((p,i)=>{const bon=Math.round((p.diamonds/p.eur/base-1)*100);return '<div class="ds-pack">'+(i===2?'<span class="rb">Beliebt</span>':i===5?'<span class="rb">Bester Wert</span>':'')+'<span class="gems">'+GEM.replace('ds-gem','ds-gem big')+'</span><span class="amt">'+p.diamonds.toLocaleString('de-DE')+'</span><span class="bon">'+(bon>0?'+'+bon+'\u00a0% Bonus':'')+'</span>'+(dsCan()?'<button class="buy eur" data-ds-pack="'+p.id+'">'+eur(p.eur)+'</button>':SOON)+'</div>'}).join('')+'</div>'
-   +'<div class="ds-pay">PayPal \u00b7 Apple Pay \u00b7 Google Pay \u00b7 Karte</div>'}
+   +'<div class="ds-pay"><span>Bezahlen mit</span><div class="dpm"><i class="pp">PayPal</i><i class="ap">Apple\u00a0Pay</i><i class="gp">Google\u00a0Pay</i><i class="kc"><svg viewBox=\"0 0 24 16\" width=\"18\" height=\"12\"><rect x=\".5\" y=\".5\" width=\"23\" height=\"15\" rx=\"2.5\" fill=\"none\" stroke=\"currentColor\"/><rect x=\"1\" y=\"4\" width=\"22\" height=\"2.6\" fill=\"currentColor\"/></svg> Karte</i></div><small>Sicher \u00fcber Stripe</small></div>'}
 function dsBody(){const h=(t,s)=>'<div class="ds-h"><b>'+t+'</b><small>'+(s||'')+'</small></div>';
   const note=dsCan()?(DSS&&!DSS.live?'<div class="ds-test">Testmodus \u2013 kein echtes Geld. Testkarte 4242 4242 4242 4242, beliebiges Datum in der Zukunft, beliebige Pr\u00fcfziffer.</div>':''):'<div class="ds-note">Der Shop ist noch in Arbeit \u2013 hier kannst du dir schon alles anschauen. Kaufen geht noch nicht.</div>';
   if(dsTab==='offer')return '<div class="ds-offer"><b class="t">\u2728 '+(dsCan()?'Neu im Shop':'Bald im Shop')+'</b><span class="cd">Animierte Rahmen, B\u00e4lle, Embleme &amp; Hintergr\u00fcnde</span><div class="its"><div><img src="img/shop/fr_daemon.webp" alt="">Schattend\u00e4mon</div><div><img src="img/shop/ball_galaxie.webp" alt="">Galaxie</div><div><img src="img/shop/em_phoenix.webp" alt="">Ph\u00f6nix</div></div></div>'
@@ -1951,14 +1969,19 @@ function dsAsk(html,ok){const o=$('dshop');let m=o.querySelector('.ds-ask');if(!
   m.innerHTML='<div class="box">'+html+'<div class="row"><button class="buy soon2" data-ds-no>Abbrechen</button><button class="buy gold" data-ds-yes>Kaufen</button></div></div>';m.classList.add('on');
   m.onclick=e=>{if(e.target.closest('[data-ds-yes]')){m.classList.remove('on');ok()}else if(e.target.closest('[data-ds-no]')||e.target===m)m.classList.remove('on')}}
 const DSERR={funds:'Nicht genug Diamanten',owned:'Hast du schon',closed:'Der Shop ist noch geschlossen',login:'Bitte kurz neu laden',offline:'Keine Verbindung',db:'Hat nicht geklappt \u2013 versuch es nochmal',net:'Keine Verbindung',nokey:'Bezahlen ist noch nicht eingerichtet',pack:'Paket nicht gefunden'};
+const DSV={fr:['Profil-Rahmen','Um deinen Avatar \u2013 sichtbar im Profil, in der Top 10, in der Lobby und bei Freunden.'],ball:['Ball','Dein Ball in Solo und Arena \u2013 nur Aussehen, kein Vorteil.'],em:['Emblem','Dein Abzeichen am Profilrahmen \u2013 das Seltenste im Spiel.'],bg:['Hintergrund','Hinter deinem Profil und als erste Solo-Welt.']};
+function dsView(cls,k){const it=(DSI[cls]||[]).find(x=>x.k===k);if(!it)return;const r=RAR[it.r],id=dsId(cls,it),o=$('dshop');let m=o.querySelector('.ds-view');if(!m){m=document.createElement('div');m.className='ds-view';o.querySelector('.dsw').appendChild(m)}
+  const art=cls==='bg'?'<div class="vbg" style="background-image:url(img/shop/bgs_'+k+'.webp)"></div>':'<div class="vart">'+dsArt(cls,'img/shop/'+cls+'_'+k+'.webp')+'</div>';
+  m.innerHTML='<div class="vbox" style="--rc:'+r[1]+'"><button class="ds-x vx" data-ds-vx>\u2715</button>'+art+'<span class="rar">'+r[0]+' \u00b7 '+DSV[cls][0]+'</span><b class="vn">'+it.n+'</b><p>'+DSV[cls][1]+'</p><div class="vbuy">'+dsBtn(id)+'</div></div>';
+  m.classList.add('on');m.onclick=e=>{if(e.target===m||e.target.closest('[data-ds-vx]'))m.classList.remove('on')}}
 function openDShop(tab){let o=$('dshop');if(!o){o=document.createElement('div');o.className='ov';o.id='dshop';o.innerHTML='<div class="dsw"><div class="ds-top"><h2>SHOP</h2><span class="ds-pill" style="display:none"></span><button class="ds-x" data-ds-x>\u2715</button></div><div class="ds-scroll"><div class="ds-hero"><img src="img/shop/gameplay.jpg" alt=""><video src="img/shop/gameplay.mp4" muted autoplay loop playsinline preload="auto" poster="img/shop/gameplay.jpg"></video><span class="tag">BALD</span><div class="ht"><b>Mach dein Spiel einzigartig</b><small>Animierte Rahmen, B\u00e4lle, Embleme & Hintergr\u00fcnde</small></div></div><div class="ds-tabs"></div><div class="ds-body"></div></div></div>';$('app').appendChild(o)}
   if(tab)dsTab=tab;shopMusic(true);dsRender();dsLoad();o.classList.add('on');o.querySelector('.ds-scroll').scrollTop=0;const v=o.querySelector('video');try{v&&v.play().catch(()=>{})}catch(e){}}
-document.addEventListener('click',async e=>{const t=e.target.closest&&e.target.closest('[data-ds-tab],[data-ds-x],[data-ds-buy],[data-ds-pack]');if(!t)return;sfx('ui');
+document.addEventListener('click',async e=>{let t=e.target.closest&&e.target.closest('[data-ds-tab],[data-ds-x],[data-ds-buy],[data-ds-pack]');if(!t){const cv=e.target.closest&&e.target.closest('[data-ds-view]');if(cv){sfx('ui');const q=cv.dataset.dsView.split('|');dsView(q[0],q[1])}return}sfx('ui');
   if(t.dataset.dsTab){dsTab=t.dataset.dsTab;dsRender();return}
   if(t.dataset.dsBuy){const id=t.dataset.dsBuy,it=DSS&&DSS.items.find(i=>i.id===id);if(!it||dsBusy)return;
     if(((DSS&&DSS.diamonds)||0)<it.price){dsToast('Nicht genug Diamanten \u2013 '+GEM+' '+(it.price-(DSS.diamonds||0))+' fehlen');dsTab='gems';dsRender();return}
     dsAsk('<b>'+esc(it.name)+'</b><p>f\u00fcr '+GEM+' '+it.price+' kaufen?</p>',async()=>{dsBusy=true;const r=await window.BA_NET.shopBuy(id);dsBusy=false;
-      if(r&&r.ok){if(r.coins)addCoin(r.coins);await dsLoad();try{sfx('coin')}catch(_){}dsToast('\u2713 '+esc(it.name)+(r.coins?'':' gekauft \u2013 bald im Profil unter \u201eMein Stil\u201c'))}else{dsToast(DSERR[r&&r.err]||'Hat nicht geklappt');dsLoad()}});return}
+      if(r&&r.ok){if(r.coins)addCoin(r.coins);const vw=$('dshop').querySelector('.ds-view');if(vw)vw.classList.remove('on');await dsLoad();try{sfx('coin')}catch(_){}dsToast('\u2713 '+esc(it.name)+(r.coins?'':' gekauft \u2013 bald im Profil unter \u201eMein Stil\u201c'))}else{dsToast(DSERR[r&&r.err]||'Hat nicht geklappt');dsLoad()}});return}
   if(t.dataset.dsPack){if(dsBusy)return;dsBusy=true;t.textContent='\u2026';const r=await window.BA_NET.shopPay('checkout',t.dataset.dsPack);dsBusy=false;
     if(r&&r.ok&&r.url){try{sessionStorage.setItem('ba_shop_back','1')}catch(_){}location.href=r.url}else{dsToast(DSERR[r&&r.err]||'Hat nicht geklappt');dsRender()}return}
   if(t.hasAttribute('data-ds-x')){const o=$('dshop');o.classList.remove('on');shopMusic(false);try{o.querySelector('video').pause()}catch(_){};return}
