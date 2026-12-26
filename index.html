@@ -227,7 +227,7 @@ header small{letter-spacing:.3px}
 /* 1.44 Vorschau: Wochen-Rekord */
 #wrp{display:flex;align-items:center;gap:4px;align-self:flex-start;margin:3px 0 0 max(0px,calc(50% - 190px));padding:1px 8px 1px 5px;border-radius:999px;border:1px solid rgba(255,210,63,.45);background:rgba(60,45,10,.6);color:#ffe9a3;font:inherit;font-size:9.5px;font-weight:700;cursor:pointer;white-space:nowrap;line-height:1.3}
 #wrp b{color:#fff;font-variant-numeric:tabular-nums}
-#wrp em{font-style:normal;color:#ffd23f;font-size:9px}
+#wrp .coin{width:10px;height:10px}#wrp .wrr{color:#cfd8ff;font-weight:600;padding-left:4px;border-left:1px solid rgba(255,210,63,.35)}#wrp em{font-style:normal;color:#ffd23f;font-size:9px}
 #wrov{z-index:12;justify-content:center}
 #wrov .wrb{width:100%;max-width:360px;display:flex;flex-direction:column;gap:8px}
 #wrov .wrb{padding:0 12px 12px;border-radius:20px;background:linear-gradient(180deg,#26206a 0%,#161a52 45%,#10143c 100%);border:1px solid rgba(255,210,63,.45);box-shadow:0 10px 30px rgba(0,0,0,.5)}
@@ -2757,7 +2757,7 @@ function wrRank(){const L=wrList();return L.findIndex(p=>p.me)+1}
 const WR_ON=/[?&]wr=1/.test(location.search);/* Vorschau – erst nach Kevins OK + Server-Teil live */
 function wrPill(){if(!WR_ON)return;let el=$('wrp');const ev=$('evp'),pr=$('prof');if(!pr)return;if(!el){el=document.createElement('button');el.id='wrp';el.type='button';el.onclick=wrPop}
   const anc=ev||pr;if(el.previousElementSibling!==anc)anc.parentNode.insertBefore(el,anc.nextSibling);const w=wrGet(),rk=w.b?wrRank():0;
-  el.innerHTML='<img class="g3" src="img/g3_trophy.webp" width="13" height="13" alt=""><span>Wochen-Rekord</span><b>'+(w.b?nf(w.b):'\u2013')+'</b>'+(rk?'<em>#'+rk+'</em>':'')}
+  el.innerHTML='<img class="g3" src="img/g3_trophy.webp" width="13" height="13" alt=""><span>W\u00f6chentliche Belohnung</span><i class="coin"></i><span class="wrr">Rekord <b>'+(w.b?nf(w.b):'\u2013')+'</b></span>'+(rk?'<em>#'+rk+'</em>':'')}
 function wrPop(){let o=$('wrov');if(!o){o=document.createElement('div');o.className='ov';o.id='wrov';{const fo=$('frov');(fo?fo.parentNode:document.body).appendChild(o)}o.addEventListener('click',e=>{if(e.target===o||e.target.closest('#wrx'))o.classList.remove('on')})}
   const L=wrList(),me=L.findIndex(p=>p.me),end=wrWeek()+6048e5,top=L.slice(0,10),rw=i=>{for(const[r,c] of WR_RW)if(i+1<=r)return c;return 0};
   o.innerHTML='<div class="wrb"><div class="wrart"><img src="img/wr_banner.webp" alt=""><div class="wrh">WOCHEN-REKORD</div></div><small class="wrs">Deine beste Punktzahl in <b>einem</b> Arena-Match dieser Woche z\u00e4hlt. Jeden Montag startet alles neu.</small>'
