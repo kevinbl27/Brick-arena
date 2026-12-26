@@ -222,9 +222,18 @@
       return String(q.data || 'ok');
     },
     // 1.22: Ergebnis eines Arena-Matches für die Bots aus der Lobby melden
-    report: async function (ids, places) {
+    report: async function (ids, places, scores) {
       var c = await start(); if (!c) return 0;
-      try { var q = await c.sb.rpc('ba_match_report', { ids: ids, places: places }); return q.error ? 0 : (+q.data || 0); } catch (e) { return 0; }
+      try {
+        var q = scores ? await c.sb.rpc('ba_match_report', { ids: ids, places: places, scores: scores.map(function (v) { return Math.max(0, Math.round(+v || 0)); }) }) : null;
+        if (!q || q.error) q = await c.sb.rpc('ba_match_report', { ids: ids, places: places });
+        return q.error ? 0 : (+q.data || 0);
+      } catch (e) { return 0; }
+    },
+    // 1.44.1: Wochen-Rekord (echte Wochen-Bestwerte aller Spieler + Bots, Auszahlung montags)
+    weekState: async function () {
+      var c = await start(); if (!c) return null;
+      try { var q = await c.sb.rpc('ba_week_state'); return q.error ? null : q.data; } catch (e) { return null; }
     },
     // 1.23: Freunde und Postfach
     // 1.40: Live (Supabase Realtime) – wer ist online/in der Arena, Zuschauen, Arena mit Freunden
