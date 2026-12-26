@@ -230,7 +230,14 @@ header small{letter-spacing:.3px}
 #wrp em{font-style:normal;color:#ffd23f;font-size:9px}
 #wrov{z-index:12;justify-content:center}
 #wrov .wrb{width:100%;max-width:360px;display:flex;flex-direction:column;gap:8px}
-#wrov .wrh{display:flex;align-items:center;justify-content:center;gap:6px;font-size:22px;font-weight:800;color:#ffd23f}
+#wrov .wrb{padding:0 12px 12px;border-radius:20px;background:linear-gradient(180deg,#26206a 0%,#161a52 45%,#10143c 100%);border:1px solid rgba(255,210,63,.45);box-shadow:0 10px 30px rgba(0,0,0,.5)}
+#wrov .wrart{position:relative;margin:0 -12px;height:150px;border-radius:20px 20px 0 0;overflow:hidden}
+#wrov .wrart img{width:100%;height:100%;object-fit:cover;object-position:50% 38%;display:block}
+#wrov .wrart:after{content:'';position:absolute;inset:auto 0 0 0;height:46px;background:linear-gradient(180deg,rgba(22,26,82,0),#1a1c5a)}
+#wrov .wrh{position:absolute;left:0;right:0;bottom:6px;z-index:1;text-align:center;font-size:22px;font-weight:900;letter-spacing:2px;color:#ffd23f;text-shadow:0 2px 0 #7a4a00,0 0 12px rgba(0,0,0,.6)}
+#wrov .wrb{max-height:calc(100% - 12px);overflow-y:auto;overscroll-behavior:contain}#wrov .wrb>*{flex-shrink:0}
+@media (max-height:720px){#wrov .wrart{height:96px}#wrov .wrh{font-size:18px}#wrov .wrl>div{padding:1px 4px}#wrov .wrs{font-size:11px}}
+#wrov .wrl .wn small{display:flex;align-items:center;gap:2px;font-size:9.5px;color:#9fb0ff;font-weight:600}
 #wrov .wrs{color:var(--mut);font-size:12px}
 #wrov .wrme{display:flex;gap:6px}
 #wrov .wrme span{flex:1;border-radius:12px;background:rgba(255,210,63,.12);border:1px solid rgba(255,210,63,.4);padding:5px}
@@ -2741,7 +2748,11 @@ function wrGet(){let w=LS.get('bb_wr',null);if(!w||w.w!==wrWeek())w={w:wrWeek(),
 function wrAdd(sc){const w=wrGet();if(sc>w.b){w.b=Math.floor(sc);LS.set('bb_wr',w);return true}return false}
 const WR_RW=[[1,500],[3,250],[10,100]];
 function wrList(){const me=wrGet(),pool=(botPool.list||[]).slice(0,40),seed=wrWeek()/864e5,h=x=>{const v=Math.sin(x*12.9898+seed*78.233)*43758.5453;return v-Math.floor(v)},el=Math.min(1,.25+(Date.now()-wrWeek())/6048e5*.9);
-  const L=pool.map(p=>({n:p.name,fr:p.fr,s:Math.round((900+(p.tro||0)*4.2)*(.75+h(p.id)*.6)*el)}));L.push({n:(name||'Du'),me:1,fr:myFrame(),s:me.b});L.sort((a,b)=>b.s-a.s);return L}
+  const L=pool.map(p=>({n:p.name,bid:p.id,t:p.tro||0,fr:(p.fr&&p.fr!=='basic')?p.fr:wrFr(p.tro||0,h(p.id+7)),s:Math.round((900+(p.tro||0)*4.2)*(.75+h(p.id)*.6)*el)}));
+  try{if(dsBeta())betaLookAll(L)}catch(e){}
+  L.push({n:(name||'Du'),me:1,t:tro,fr:myFrame(),em:myEmb(),s:me.b});L.sort((a,b)=>b.s-a.s);return L}
+/* 1.44.1: Wochen-Liste – feste Rahmen je Bot (passend zur Liga), nicht bei jedem Öffnen neu */
+function wrFr(t,r){const w=BFW[tierNo(t)];let k=0;for(;k<w.length-1;k++){if(r<w[k])break;r-=w[k]}return FRAMES[k].id}
 function wrRank(){const L=wrList();return L.findIndex(p=>p.me)+1}
 const WR_ON=/[?&]wr=1/.test(location.search);/* Vorschau – erst nach Kevins OK + Server-Teil live */
 function wrPill(){if(!WR_ON)return;let el=$('wrp');const ev=$('evp'),pr=$('prof');if(!pr)return;if(!el){el=document.createElement('button');el.id='wrp';el.type='button';el.onclick=wrPop}
@@ -2749,9 +2760,9 @@ function wrPill(){if(!WR_ON)return;let el=$('wrp');const ev=$('evp'),pr=$('prof'
   el.innerHTML='<img class="g3" src="img/g3_trophy.webp" width="13" height="13" alt=""><span>Wochen-Rekord</span><b>'+(w.b?nf(w.b):'\u2013')+'</b>'+(rk?'<em>#'+rk+'</em>':'')}
 function wrPop(){let o=$('wrov');if(!o){o=document.createElement('div');o.className='ov';o.id='wrov';{const fo=$('frov');(fo?fo.parentNode:document.body).appendChild(o)}o.addEventListener('click',e=>{if(e.target===o||e.target.closest('#wrx'))o.classList.remove('on')})}
   const L=wrList(),me=L.findIndex(p=>p.me),end=wrWeek()+6048e5,top=L.slice(0,10),rw=i=>{for(const[r,c] of WR_RW)if(i+1<=r)return c;return 0};
-  o.innerHTML='<div class="wrb"><div class="wrh"><img class="g3" src="img/g3_trophy.webp" width="30" height="30" alt="">Wochen-Rekord</div><small class="wrs">Deine beste Punktzahl in <b>einem</b> Arena-Match dieser Woche z\u00e4hlt. Jeden Montag startet alles neu.</small>'
+  o.innerHTML='<div class="wrb"><div class="wrart"><img src="img/wr_banner.webp" alt=""><div class="wrh">WOCHEN-REKORD</div></div><small class="wrs">Deine beste Punktzahl in <b>einem</b> Arena-Match dieser Woche z\u00e4hlt. Jeden Montag startet alles neu.</small>'
    +'<div class="wrme"><span><small>Dein Rekord</small><b>'+(L[me].s?nf(L[me].s):'noch keiner')+'</b></span><span><small>Platz</small><b>#'+(me+1)+'</b></span><span><small>Endet in</small><b>'+fmtD(end-Date.now())+'</b></span></div>'
-   +'<div class="wrl">'+top.map((p,i)=>'<div class="'+(p.me?'me':'')+'"><i>'+(i+1)+'</i>'+avatar(p.n,p.fr||'basic',22)+'<span class="wn">'+esc(p.n)+'</span><em>'+nf(p.s)+'</em><b><i class="coin"></i>'+rw(i)+'</b></div>').join('')+(me>=10?'<div class="me sep"><i>'+(me+1)+'</i>'+avatar(L[me].n,L[me].fr,22)+'<span class="wn">'+esc(L[me].n)+'</span><em>'+nf(L[me].s)+'</em><b></b></div>':'')+'</div>'
+   +'<div class="wrl">'+top.map((p,i)=>'<div class="'+(p.me?'me':'')+'"><i>'+(i+1)+'</i>'+avatar(p.n,p.fr||'basic',26,{em:p.em})+'<span class="wn">'+esc(p.n)+'<small>'+emblem(p.t||0,11,1)+league(p.t||0).name+'</small></span><em>'+nf(p.s)+'</em><b><i class="coin"></i>'+rw(i)+'</b></div>').join('')+(me>=10?'<div class="me sep"><i>'+(me+1)+'</i>'+avatar(L[me].n,L[me].fr,26,{em:L[me].em})+'<span class="wn">'+esc(L[me].n)+'<small>'+emblem(L[me].t||0,11,1)+league(L[me].t||0).name+'</small></span><em>'+nf(L[me].s)+'</em><b></b></div>':'')+'</div>'
    +'<div class="wrrw"><b>Belohnung am Montag:</b> Platz 1: <i class="coin"></i>500 \u00b7 Platz 2\u20133: <i class="coin"></i>250 \u00b7 Platz 4\u201310: <i class="coin"></i>100</div><button class="btn" id="wrx">Schlie\u00dfen</button></div>';
   o.classList.add('on')}
 function evMS(ms){const t=Math.max(0,Math.ceil(ms/1000));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')}
