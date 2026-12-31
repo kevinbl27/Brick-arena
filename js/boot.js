@@ -54,7 +54,7 @@ function draw(t){
   const ox=sh?Math.sin(tt*90+i)*sh:0;
   x.save();x.translate(bx+ox,yy);
   x.shadowColor=COL[b.sk];x.shadowBlur=10*S*(.6+.4*Math.sin(t*3+i));
-  if(IM[SK[b.sk]].complete)x.drawImage(IM[SK[b.sk]],0,0,bw,bw);else{x.fillStyle=COL[b.sk];x.fillRect(0,0,bw,bw)}
+  if(IM[SK[b.sk]].complete&&IM[SK[b.sk]].naturalWidth)x.drawImage(IM[SK[b.sk]],0,0,bw,bw);else{x.fillStyle=COL[b.sk];x.fillRect(0,0,bw,bw)}
   x.shadowBlur=0;
   // shimmer sweep
   const sw=((t*0.8+i*.13)%2.2)-.6;if(sw>0&&sw<1){x.save();x.beginPath();x.rect(0,0,bw,bw);x.clip();const sg=x.createLinearGradient(sw*bw*2-bw,0,sw*bw*2,bw);sg.addColorStop(0,'rgba(255,255,255,0)');sg.addColorStop(.5,'rgba(255,255,255,.35)');sg.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=sg;x.fillRect(0,0,bw,bw);x.restore()}
@@ -67,7 +67,7 @@ function draw(t){
   if(IM.cannon.complete)x.drawImage(IM.cannon,cxp-cs/2,cyp-cs/2,cs,cs);
   // balls flying
   for(const [bi,st] of shots){const fl=.32;const p=(tt-(st-fl))/fl;if(p<0||p>1)continue;const o=bricks[bi];const tx=x0+o.c*(bw+gap)+bw/2,ty=y0+o.r*(bw+gap)+bw/2;
-   for(let k=5;k>=0;k--){const q=Math.max(0,p-k*.05);const bx=cxp+(tx-cxp)*q,by=cyp-cs*.25+(ty-cyp+cs*.25)*q;const rr=(9-k*1.2)*S;x.globalAlpha=k?.18*(6-k)/6:1;if(!k&&IM.ball_gold.complete)x.drawImage(IM.ball_gold,bx-rr,by-rr,rr*2,rr*2);else{x.fillStyle='#ffd35a';x.beginPath();x.arc(bx,by,rr,0,7);x.fill()}}x.globalAlpha=1}
+   for(let k=5;k>=0;k--){const q=Math.max(0,p-k*.05);const bx=cxp+(tx-cxp)*q,by=cyp-cs*.25+(ty-cyp+cs*.25)*q;const rr=(9-k*1.2)*S;x.globalAlpha=k?.18*(6-k)/6:1;if(!k&&IM.ball_gold.complete&&IM.ball_gold.naturalWidth)x.drawImage(IM.ball_gold,bx-rr,by-rr,rr*2,rr*2);else{x.fillStyle='#ffd35a';x.beginPath();x.arc(bx,by,rr,0,7);x.fill()}}x.globalAlpha=1}
  }
  // logo
  const lp=(tt-2.55)/.6;
