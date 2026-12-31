@@ -139,10 +139,12 @@
     // 1.20: Bot-Stamm (spielt rund um die Uhr selbst) und öffentliche Profile
     bots: async function (lo, hi) {
       var c = await start(); if (!c) return [];
-      var q = await c.sb.from('bots').select('id,name,frame,trophies,skill').gte('trophies', lo).lte('trophies', hi).is('pause_until', null).limit(60);
-      if (q.error) q = await c.sb.from('bots').select('id,name,frame,trophies,skill').gte('trophies', lo).lte('trophies', hi).limit(60);
+      // 1.46: mehr Bots laden (Abwechslung in der Lobby) und Ghost-Test-Bots erkennen
+      var q = await c.sb.from('bots').select('id,name,frame,trophies,skill,gh').gte('trophies', lo).lte('trophies', hi).is('pause_until', null).limit(200);
+      if (q.error) q = await c.sb.from('bots').select('id,name,frame,trophies,skill').gte('trophies', lo).lte('trophies', hi).is('pause_until', null).limit(200);
+      if (q.error) q = await c.sb.from('bots').select('id,name,frame,trophies,skill').gte('trophies', lo).lte('trophies', hi).limit(200);
       if (q.error) return [];
-      return (q.data || []).map(function (r) { return { id: r.id, name: clampName(r.name), fr: r.frame, tro: int(r.trophies), sk: +r.skill || 1 }; });
+      return (q.data || []).map(function (r) { return { id: r.id, name: clampName(r.name), fr: r.frame, tro: int(r.trophies), sk: +r.skill || 1, gh: !!r.gh }; });
     },
     rank: async function (t, nm, other) {
       var c = await start(); if (!c) return 0;
@@ -316,6 +318,13 @@
       if (q.error || !q.data) return null;
       var r = q.data;
       return { em: r.emb || '', pbg: r.pbg || '', ti: r.title || '', vit: Array.isArray(r.vit) ? r.vit : [], part: !!q.part, la: r.last_active || r.updated_at || null, l5: Array.isArray(r.last5) ? r.last5 : null, xp: r.bot ? (int(r.games) * 30 + int(r.wins) * 40) : (r.xp != null ? int(r.xp) : null), name: clampName(r.name), fr: r.frame, tro: int(r.trophies), peak: int(r.peak), swins: int(r.swins), wins: int(r.wins), games: int(r.games), best: int(r.best_solo), round: int(r.max_round) };
+    },
+    // 1.46: eigener Top-3-Zähler vom Server (für die Siegquote)
+    myTop3: async function () {
+      var c = await start(); if (!c) return null;
+      var q = await c.sb.from('profiles').select('top3').eq('user_id', c.uid).maybeSingle();
+      if (q.error || !q.data) return null;
+      return int(q.data.top3);
     },
     saveProfile: async function (p) {
       var c = await start(); if (!c) return;
