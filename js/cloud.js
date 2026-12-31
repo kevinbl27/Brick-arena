@@ -144,18 +144,21 @@
       if (q.error) return [];
       return (q.data || []).map(function (r) { return { id: r.id, name: clampName(r.name), fr: r.frame, tro: int(r.trophies), sk: +r.skill || 1 }; });
     },
-    rank: async function (t, nm) {
+    rank: async function (t, nm, other) {
       var c = await start(); if (!c) return 0;
       t = Math.max(0, Math.round(+t || 0));
-      var q = await c.sb.rpc('ba_rank2', { t: t, nm: String(nm || '') });
+      // 1.45.1: bei fremden Profilen sich selbst mitzählen (sonst rutscht z. B. Platz 3 auf Platz 2)
+      var q = await c.sb.rpc('ba_rank3', { t: t, nm: String(nm || ''), me: !other });
+      if (q.error) q = await c.sb.rpc('ba_rank2', { t: t, nm: String(nm || '') });
       if (q.error) q = await c.sb.rpc('ba_rank', { t: t });
       if (q.error) return 0;
       return Math.max(0, +q.data || 0);
     },
     // 1.25: eigener Solo-Platz (0 = unbekannt, z. B. wenn die Datenbank-Funktion fehlt)
-    rankSolo: async function (sc, nm) {
+    rankSolo: async function (sc, nm, other) {
       var c = await start(); if (!c) return 0;
-      var q = await c.sb.rpc('ba_rank_solo', { s: Math.max(0, Math.round(+sc || 0)), nm: String(nm || '') });
+      var q = await c.sb.rpc('ba_rank_solo2', { s: Math.max(0, Math.round(+sc || 0)), nm: String(nm || ''), me: !other });
+      if (q.error) q = await c.sb.rpc('ba_rank_solo', { s: Math.max(0, Math.round(+sc || 0)), nm: String(nm || '') });
       if (q.error) return 0;
       return Math.max(0, +q.data || 0);
     },
