@@ -886,6 +886,7 @@ img.g3{display:inline-block;vertical-align:middle;object-fit:contain;flex:none;f
 .mtl{font-size:12px;padding:4px 14px;letter-spacing:.6px}.mtl::before,.mtl::after{width:16px}.rt2>div{font-size:12.5px;padding:4px 5px;gap:4px}
 .st8 .hs8 img{width:80px;height:80px}.st8 .hs8 b{font-size:28px}.i3 img{width:88px;height:88px}}
 /* ===== 1.10 ===== */
+body.baidle *,body.baidle *::before,body.baidle *::after{animation-play-state:paused!important}
 #snowc{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:7;display:none}
 .t5 .pf-h{position:relative}.rulb{margin-left:auto;font:inherit;font-size:12.5px;font-weight:700;color:#fff;padding:3px 10px;border-radius:99px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);cursor:pointer}
 #rulov{justify-content:flex-start;padding-top:18px}
@@ -3355,13 +3356,23 @@ $('ssgo').onclick=ssStart;$('rulx').onclick=()=>{$('rulov').classList.remove('on
   function size(){const r=1;/* 1.30: Schnee in einfacher Auflösung – reicht für Punkte und spart viel */W=innerWidth;H=innerHeight;cv.width=W*r;cv.height=H*r;g.setTransform(r,0,0,r,0,0)}
   function mk(y){return{x:Math.random()*W,y:y==null?Math.random()*H:y,r:1+Math.random()*2.6,v:18+Math.random()*34,w:Math.random()*6.28,a:.35+Math.random()*.5}}
   size();addEventListener('resize',size);for(let i=0;i<Math.round(Math.min(70,W/6));i++)F.push(mk());
-  function frame(t){const on=($('start').classList.contains('on')||$('lobby').classList.contains('on')||$('mm').classList.contains('on'))&&!document.hidden&&!document.querySelector('.ov.on:not(#start):not(#lobby):not(#mm)');cv.style.display=on?'block':'none';if(!on){run=false;return}
+  function frame(t){const on=($('start').classList.contains('on')||$('lobby').classList.contains('on')||$('mm').classList.contains('on'))&&!document.hidden&&!document.body.classList.contains('baidle')&&!document.querySelector('.ov.on:not(#start):not(#lobby):not(#mm)');cv.style.display=on?'block':'none';if(!on){run=false;return}
     if(last&&t-last<30){requestAnimationFrame(frame);return}/* 1.30: max. ~30 Bilder/s für den Schnee */
     const dt=Math.min(.05,(t-(last||t))/1000);last=t;g.clearRect(0,0,W,H);
     for(const f of F){f.y+=f.v*dt;f.w+=dt*1.2;f.x+=Math.sin(f.w)*12*dt;if(f.y>H+6){Object.assign(f,mk(-6))}g.globalAlpha=f.a;g.fillStyle='#fff';g.beginPath();g.arc(f.x,f.y,f.r,0,6.283);g.fill()}
     g.globalAlpha=1;requestAnimationFrame(frame)}
   function kick(){if(run)return;if(($('start').classList.contains('on')||$('lobby').classList.contains('on')||$('mm').classList.contains('on'))&&!document.hidden){run=true;last=0;requestAnimationFrame(frame)}}
   setInterval(kick,700);document.addEventListener('visibilitychange',kick);kick()})();
+/* 1.46 Akku: Videos nur abspielen, wenn sie zu sehen sind (geschlossene Fenster, Shop-Kacheln au\u00dferhalb des Bildschirms, App im Hintergrund) */
+(function(){const mine=new WeakSet();
+  function vis(v){if(document.hidden||document.body.classList.contains('baidle'))return false;if(!v.getClientRects().length)return false;const r=v.getBoundingClientRect();return r.bottom>0&&r.right>0&&r.top<innerHeight&&r.left<innerWidth&&r.width>2&&r.height>2}
+  function sweep(){const L=document.getElementsByTagName('video');for(let i=0;i<L.length;i++){const v=L[i];try{if(vis(v)){if(v.paused&&mine.has(v)){mine.delete(v);const pr=v.play();pr&&pr.catch&&pr.catch(()=>{})}}else if(!v.paused){v.pause();mine.add(v)}}catch(e){}}}
+  setInterval(sweep,1000);document.addEventListener('visibilitychange',sweep);addEventListener('scroll',()=>{clearTimeout(sweep.t);sweep.t=setTimeout(sweep,150)},true)})();
+/* 1.46 Akku: nach 25 s ohne Ber\u00fchrung im Men\u00fc stehen alle Deko-Animationen und der Schnee still \u2013 beim n\u00e4chsten Tippen geht alles weiter */
+(function(){let t0=Date.now();const B=document.body,wake=()=>{t0=Date.now();if(B.classList.contains('baidle'))B.classList.remove('baidle')};
+  ['pointerdown','keydown','wheel','touchstart'].forEach(e=>addEventListener(e,wake,{passive:true,capture:true}));
+  setInterval(()=>{const menu=$('start').classList.contains('on')&&!document.querySelector('.ov.on:not(#start)');if(menu&&Date.now()-t0>25000){if(!B.classList.contains('baidle'))B.classList.add('baidle')}else if(!menu&&B.classList.contains('baidle'))B.classList.remove('baidle')},1000)})();
+
 $('shopb').onclick=()=>{renderShop();$('shop').classList.add('on')};
 $('sx').onclick=()=>$('shop').classList.remove('on');
 $('resume').onclick=()=>begin(true);
@@ -3679,7 +3690,7 @@ $('wlx').onclick=()=>{$('welc').classList.remove('on');stats.tutDone=1;LS.set('b
 // ---------- Schleife ----------
 let last=performance.now();
 function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;
-  if(!paused){update(dt);if(arena&&state!=='over')arenaTick(dt)}if(hudD)hud();const hid=$('start').classList.contains('on')&&!cfp.length;if(!hid||!loop.d){draw();loop.d=hid}if(cfp.length||loop.cf){drawCf(dt);loop.cf=cfp.length>0}requestAnimationFrame(loop)}
+  if(!paused){update(dt);if(arena&&state!=='over')arenaTick(dt)}if(hudD)hud();/* 1.46 Akku: Spielfeld nicht zeichnen, solange ein deckendes Fenster dar\u00fcber liegt (Start, Lobby, Gegnersuche, Ruhm) */const cov=$('start').classList.contains('on')||$('lobby').classList.contains('on')||$('mm').classList.contains('on')||!!(loop.tv||(loop.tv=$('trv')))&&loop.tv.classList.contains('on'),hid=cov&&!cfp.length;/* 1.46 Akku: beim Zielen ohne Bewegung nur jedes 2. Bild (30 statt 60 pro Sekunde) */const idl=!hid&&state==='aim'&&!dragging&&!shake&&!balls.length&&!parts.length;loop.k=idl?(loop.k||0)+1:0;if((!hid||!loop.d)&&!(loop.k&1)){draw();loop.d=hid}if(cfp.length||loop.cf){drawCf(dt);loop.cf=cfp.length>0}requestAnimationFrame(loop)}
 function begin(res,opt){
   paused=false;/* 1.36: nach abgebrochener Gegnersuche war das nächste Spiel eingefroren */if(TUT)tutEnd(true);unlock();musicStop();qNew=[];delete $('lb2').dataset.fin;best=LS.get('bb_best_'+mode,0);{const v=($('nm').value||'').replace(/\s+/g,' ').trim().slice(0,16);/* 1.22.2: Spielstart \u00fcberschreibt nie mehr einen gespeicherten Namen mit \u201eSpieler\u201c */if(v&&(v===name||!name))name=v;else if(!name)name='Spieler';$('nm').value=name;if(name!=='Spieler')LS.set('bb_name',name);pid=keyOf(name)}renderBoard();
   $('start').classList.remove('on');$('over').classList.remove('on');if(duo&&duo.used)duo=null;mut=mode==='arena'?(duo&&MUTS[duo.mut]?MUTS[duo.mut]:MUTS[pickMutIdx()]):null;reset();if(mode==='arena')startArena();else arena=null;$('arena').style.display=arena?'block':'none';$('app').classList.toggle('arn',!!arena);$('ap').style.display='none';if(res===true&&mode==='solo')loadSolo(LS.get('bb_save',null));else if(mode==='solo'){applyStart(opt);saveSolo()}$('shopb').style.display=arena?'none':'grid';coinUI();
