@@ -61,7 +61,7 @@ function flush(){if(!nq)return;gl.bufferSubData(gl.ARRAY_BUFFER,0,new Float32Arr
 function bindState(t,add){if(t!==curTex||add!==curAdd){flush();if(t!==curTex){gl.bindTexture(gl.TEXTURE_2D,t);curTex=t}if(add!==curAdd){curAdd=add;gl.blendFunc(gl.ONE,add?gl.ONE:gl.ONE_MINUS_SRC_ALPHA)}}}
 /* Sprite zeichnen.  x,y,w,h in CSS-Pixeln (plus aktuellem Versatz), rot um die Mitte, a Deckkraft, c Tönung [r,g,b], add = aufhellend.
    sx,sy,sw,sh (optional) Ausschnitt 0..1 */
-function spr(src,x,y,w,h,rot,a,c,add,ver){if(a<=0)return;const t=tex(src,ver);if(!t)return;bindState(t,!!add);if(nq>=MAXQ)flush();
+function spr(src,x,y,w,h,rot,a,c,add,ver,uv){if(a<=0)return;const t=tex(src,ver);if(!t)return;bindState(t,!!add);if(nq>=MAXQ)flush();
   a=a==null?1:a;const r=c?c[0]:1,g=c?c[1]:1,b=c?c[2]:1,ca=c&&c[3]!=null?c[3]*a:a;
   // vormultipliert; bei "aufhellend" zählt nur die Farbe
   const pr=Math.max(0,Math.min(255,r*ca*255))|0,pg=Math.max(0,Math.min(255,g*ca*255))|0,pb=Math.max(0,Math.min(255,b*ca*255))|0,pa=add?0:Math.max(0,Math.min(255,ca*255))|0;
@@ -70,10 +70,10 @@ function spr(src,x,y,w,h,rot,a,c,add,ver){if(a<=0)return;const t=tex(src,ver);if
   if(rot){const cx=x+w/2,cy=y+h/2,cs=Math.cos(rot),sn=Math.sin(rot),hw=w/2,hh=h/2;
     x0=cx+(-hw*cs+hh*sn);y0=cy+(-hw*sn-hh*cs);x1=cx+(hw*cs+hh*sn);y1=cy+(hw*sn-hh*cs);x2=cx+(hw*cs-hh*sn);y2=cy+(hw*sn+hh*cs);x3=cx+(-hw*cs-hh*sn);y3=cy+(-hw*sn+hh*cs)}
   else{x0=x;y0=y;x1=x+w;y1=y;x2=x+w;y2=y+h;x3=x;y3=y+h}
-  const o=nq*20;F32[o]=x0*DPR;F32[o+1]=y0*DPR;F32[o+2]=0;F32[o+3]=0;U32[o+4]=pc;
-  F32[o+5]=x1*DPR;F32[o+6]=y1*DPR;F32[o+7]=1;F32[o+8]=0;U32[o+9]=pc;
-  F32[o+10]=x2*DPR;F32[o+11]=y2*DPR;F32[o+12]=1;F32[o+13]=1;U32[o+14]=pc;
-  F32[o+15]=x3*DPR;F32[o+16]=y3*DPR;F32[o+17]=0;F32[o+18]=1;U32[o+19]=pc;nq++}
+  const u0=uv?uv[0]:0,v0=uv?uv[1]:0,u1=uv?uv[2]:1,v1=uv?uv[3]:1,o=nq*20;F32[o]=x0*DPR;F32[o+1]=y0*DPR;F32[o+2]=u0;F32[o+3]=v0;U32[o+4]=pc;
+  F32[o+5]=x1*DPR;F32[o+6]=y1*DPR;F32[o+7]=u1;F32[o+8]=v0;U32[o+9]=pc;
+  F32[o+10]=x2*DPR;F32[o+11]=y2*DPR;F32[o+12]=u1;F32[o+13]=v1;U32[o+14]=pc;
+  F32[o+15]=x3*DPR;F32[o+16]=y3*DPR;F32[o+17]=u0;F32[o+18]=v1;U32[o+19]=pc;nq++}
 function resize(w,h,dpr){W=w;H=h;DPR=dpr;const pw=Math.round(w*dpr),ph=Math.round(h*dpr);if(cv.width!==pw||cv.height!==ph){cv.width=pw;cv.height=ph}}
 function begin(){dc=0;gl.viewport(0,0,cv.width,cv.height);gl.uniform2f(uRes,cv.width,cv.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);curTex=null;curAdd=null;offX=0;offY=0}
 function end(){flush();api.dc=dc}
