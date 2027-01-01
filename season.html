@@ -64,6 +64,11 @@ canvas{position:absolute;left:50%;top:0;transform:translateX(-50%);touch-action:
 #banner.boss b{color:#ff6a4a;text-shadow:0 4px 0 #5a0c06,0 0 34px rgba(255,60,30,.7)}
 
 /* Roll, Burg-Ausbau, Mutations-Chips */
+.xpw{margin:8px 0 2px;padding:8px 12px;border-radius:12px;background:rgba(0,0,0,.35);border:1px solid rgba(255,190,60,.35);min-height:20px}.xpw:empty{display:none}
+.xpp{display:flex;align-items:center;gap:8px}.xpp img{width:22px;height:22px}.xpn{font-size:15px;min-width:64px;text-align:left;color:#ffe08a}
+.xpbar2{flex:1;height:9px;border-radius:6px;background:rgba(255,255,255,.12);overflow:hidden;box-shadow:inset 0 1px 2px rgba(0,0,0,.4)}.xpbar2 i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#ffb52e,#ffe48a);box-shadow:0 0 6px rgba(255,210,63,.8)}
+.xpl{font-size:12px;font-weight:700;color:#f0d9a8;min-width:38px;text-align:right}
+.xpup{font-size:13px;color:#ffe08a;display:flex;align-items:center;justify-content:center;gap:6px}.xpup:empty{display:none}.xpup img{width:26px;height:26px}.xpw.lvup{border-color:#ffd23f;box-shadow:0 0 14px rgba(255,210,63,.45)}
 .coin{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin-right:4px;background:url(img/it_muenze.webp) center/contain no-repeat;filter:drop-shadow(0 1px 2px rgba(0,0,0,.45))}
 .cbal{display:inline-flex;align-items:center;margin-top:4px;padding:3px 12px;border-radius:99px;background:rgba(0,0,0,.4);border:1px solid rgba(255,190,60,.45);color:#ffd766}
 .rx{margin:6px 0 2px}.rxb{display:flex;align-items:center;gap:10px;width:100%;padding:6px 10px;border-radius:12px;background:rgba(0,0,0,.35);border:1.5px dashed rgba(255,170,80,.45);color:#fff;font:inherit;text-align:left;cursor:pointer}
@@ -190,7 +195,7 @@ canvas{position:absolute;left:50%;top:0;transform:translateX(-50%);touch-action:
 <div class="ov" id="ovStart"><div class="card"><h2>Bollwerk</h2><p style="margin:0 0 6px;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:#f0b766">Season-Modus · Testversion</p><div class="intro"><div><img src="img/sb/ui_hud_tower.webp" alt="">Verteidige deine Burg gegen die Stein-Golems</div><div><img src="img/sb/ui_hud_ring.webp" alt="">Halte jede Welle, bis der Countdown abläuft</div><div><img src="img/sb/ui_portal.webp" alt="">Treffer laden den Lava-Meteor auf</div><div><img src="img/sb/mut_boss.webp" alt="">Jede 5. Welle kommt ein Boss aus dem Portal</div></div><div class="stats"><div><small>Season gesamt</small><b id="sTot">0</b></div><div><small>Bester Lauf</small><b id="sBest">0</b></div></div><div class="stn"><b id="sSt">0</b> Münzen</div><button class="btn" id="bStart">Spielen</button><button class="btn sec" id="bBau">🏰 Burg-Shop</button><button class="btn sec" id="bLb">🏆 Season-Rangliste</button><button class="btn sec" id="bBack">Zurück zum Spiel</button></div></div>
 <div class="ov" id="ovUp"><div class="card"><h2 id="upH">Welle geschafft!</h2><p id="upP"></p><div id="ups"></div></div></div>
 <div class="ov" id="ovPause"><div class="card"><h2>Pause</h2><button class="btn" id="bRes">Weiter</button><button class="btn sec" id="bQuit">Lauf beenden</button></div></div>
-<div class="ov" id="ovEnd"><div class="card"><h2>Die Burg ist gefallen</h2><p id="eP"></p><div class="stats"><div><small>Punkte</small><b id="eS">0</b></div><div><small>Welle</small><b id="eW">0</b></div><div><small>Bosse</small><b id="eB">0</b></div><div><small>Season gesamt</small><b id="eT">0</b></div></div><button class="btn" id="bAgain">Nochmal</button><button class="btn sec" id="bBau2">🏰 Burg-Shop</button><button class="btn sec" id="bLb2">🏆 Rangliste</button><button class="btn sec" id="bBack2">Zurück zum Spiel</button></div></div>
+<div class="ov" id="ovEnd"><div class="card"><h2>Die Burg ist gefallen</h2><p id="eP"></p><div class="stats"><div><small>Punkte</small><b id="eS">0</b></div><div><small>Welle</small><b id="eW">0</b></div><div><small>Bosse</small><b id="eB">0</b></div><div><small>Season gesamt</small><b id="eT">0</b></div></div><div class="xpw" id="xprow"></div><button class="btn" id="bAgain">Nochmal</button><button class="btn sec" id="bBau2">🏰 Burg-Shop</button><button class="btn sec" id="bLb2">🏆 Rangliste</button><button class="btn sec" id="bBack2">Zurück zum Spiel</button></div></div>
 <div class="ov" id="ovRoll"><div class="card rl"><h2>Lauf auswürfeln</h2><p>Map und Mutation für diesen Lauf</p>
   <div class="reel" id="rMap"><div class="rimg" id="rMapI"></div><div><small>Map</small><b id="rMapN">…</b></div></div>
   <div class="reel" id="rMut"><div class="rico" id="rMutI"></div><div><small>Mutation</small><b id="rMutN">…</b><em id="rMutD"></em></div></div>
@@ -201,7 +206,7 @@ canvas{position:absolute;left:50%;top:0;transform:translateX(-50%);touch-action:
 <div class="ov" id="ovLock"><div class="card"><h2>Seasons</h2><p>Coming soon 👀</p><button class="btn" onclick="location.href='./'">Zum Spiel</button></div></div>
 <script>
 /* Immer die neueste Version: wenn der Browser eine alte season.html aus dem Speicher zeigt, einmal neu laden */
-(function(){const B='SBV_20270101_1915b';try{fetch('sb_ver.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();if(v&&v!==B){const k='sb_rl_'+v;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');const u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}}}).catch(()=>{})}catch(e){}})();
+(function(){const B='SBV_20270101_1925';try{fetch('sb_ver.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();if(v&&v!==B){const k='sb_rl_'+v;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');const u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}}}).catch(()=>{})}catch(e){}})();
 </script>
 <script>
 'use strict';
@@ -459,8 +464,8 @@ function showUps(){if(st!=='clear')return;const pool=UPS.filter(u=>!(u.min&&wave
   $('ups').innerHTML=pick.map((u,i)=>'<button class="up '+u.r+'" data-i="'+i+'"><i><img src="img/sb/up_'+u.k+'.webp" alt="" onerror="this.replaceWith(\''+u.i+'\')"></i><span><em>'+(u.r==='h'?'häufig':u.r==='r'?'selten':'episch')+'</em><b>'+u.n+'</b><small>'+u.d+'</small></span></button>').join('');
   [...$('ups').children].forEach(b=>b.onclick=()=>{const u=pick[+b.dataset.i];apply(u);$('ovUp').classList.remove('on');sfx('coin',.5);wave++;startWave()});$('ovUp').classList.add('on');window.__ups=pick}
 function apply(u){if(u.k==='balls')nBalls+=5;else if(u.k==='slow')U.slow=1;else if(u.k==='mag')U.mag=1;else if(u.k==='maurer')lives=Math.min(maxL(),lives+1);else if(u.k==='shield')U.shield=1;else U[u.k]=1;hud()}
-function gameOver(){st='over';musOff(1);sfx('lose',.8);const fin=Math.round(score*MULT);netRunEnd(fin);const tot=LS.get('ba_sb_tot',0)+fin,best=Math.max(LS.get('ba_sb_best',0),fin);LS.set('ba_sb_tot',tot);LS.set('ba_sb_best',best);LS.set('ba_sb_runs',LS.get('ba_sb_runs',0)+1);LS.set('ba_sb_bw',Math.max(LS.get('ba_sb_bw',0),wave));
-  $('eS').textContent=nf(fin);$('eW').textContent=wave;$('eB').textContent=bossN;$('eT').textContent=nf(tot);$('eP').textContent=fin>=best&&fin>0?'🏆 Neuer bester Lauf!':'Bester Lauf: '+nf(best);setTimeout(()=>$('ovEnd').classList.add('on'),1400)}
+function gameOver(){st='over';musOff(1);sfx('lose',.8);const fin=Math.round(score*MULT);netRunEnd(fin);const XR=xpGive(Math.min(300,15+wave*6+bossN*10));const tot=LS.get('ba_sb_tot',0)+fin,best=Math.max(LS.get('ba_sb_best',0),fin);LS.set('ba_sb_tot',tot);LS.set('ba_sb_best',best);LS.set('ba_sb_runs',LS.get('ba_sb_runs',0)+1);LS.set('ba_sb_bw',Math.max(LS.get('ba_sb_bw',0),wave));
+  $('eS').textContent=nf(fin);$('eW').textContent=wave;$('eB').textContent=bossN;$('eT').textContent=nf(tot);$('eP').textContent=fin>=best&&fin>0?'🏆 Neuer bester Lauf!':'Bester Lauf: '+nf(best);setTimeout(()=>{$('ovEnd').classList.add('on');xpShow(XR)},1400)}
 
 // ---------- Update ----------
 let slowT=0;const BINT=2;
@@ -565,6 +570,18 @@ $('bQuit').onclick=()=>{$('ovPause').classList.remove('on');lives=0;gameOver()};
 $('bStart').onclick=()=>{audio();$('ovStart').classList.remove('on');showRoll()};
 $('bAgain').onclick=()=>{$('ovEnd').classList.remove('on');showRoll()};
 $('bBack').onclick=$('bBack2').onclick=()=>location.href='./';
+
+// ---------- XP fürs Spielerkonto (gleiche Level wie Arena/Solo, Level-Aufstieg bringt Münzen) ----------
+const LVMAX=100;function lvNeed(L){return Math.round(40+2.2*Math.pow(L,1.5))}
+function lvOf(x){x=Math.max(0,Math.floor(x||0));let L=1;while(L<LVMAX&&x>=lvNeed(L)){x-=lvNeed(L);L++}return {lv:L,cur:L>=LVMAX?lvNeed(LVMAX-1):x,need:lvNeed(Math.min(L,LVMAX-1)),max:L>=LVMAX}}
+function lvCoins(L){return L%10===0?50+L*5:20}
+function xpGive(n){try{n=Math.max(0,Math.round(n||0));if(!n)return null;const st=LS.get('bb_stats',{})||{};if(st.xp==null)st.xp=(st.g_arena||0)*30+(st.win||0)*40+(st.g_solo||0)*40;const x0=st.xp,a=lvOf(x0).lv;st.xp=x0+n;st.g_sb=(st.g_sb||0)+1;const b=lvOf(st.xp).lv;let cg=0;for(let L=a+1;L<=b;L++)cg+=lvCoins(L);LS.set('bb_stats',st);if(cg>0)LS.set('bb_coins',coinsGet()+cg);try{localStorage.setItem('bb_upd',String(Date.now()))}catch(e){}return {n,x0,x1:st.xp,a,b,cg}}catch(e){return null}}
+function xpShow(x){const el=$('xprow');if(!x){el.innerHTML='';return}const o0=lvOf(x.x0),o1=lvOf(x.x1),p0=o0.max?100:100*o0.cur/o0.need,p1=o1.max?100:100*o1.cur/o1.need,up=x.b>x.a;
+  el.innerHTML='<div class="xpp"><img src="img/ic_level.webp" alt=""><b class="xpn">+0 XP</b><div class="xpbar2"><i style="width:'+p0.toFixed(1)+'%"></i></div><span class="xpl">Lv '+x.a+'</span></div><div class="xpup"></div>';el.classList.remove('lvup');
+  const n=el.querySelector('.xpn'),bar=el.querySelector('.xpbar2 i'),t0=performance.now()+500,D=1100;let done=false;
+  const step=t=>{const k=Math.max(0,Math.min(1,(t-t0)/D)),e=1-Math.pow(1-k,3);n.textContent='+'+Math.round(x.n*e)+' XP';
+    if(!up)bar.style.width=(p0+(p1-p0)*e).toFixed(1)+'%';else{if(e<.55)bar.style.width=(p0+(100-p0)*e/.55).toFixed(1)+'%';else{if(!done){done=true;el.querySelector('.xpl').textContent='Lv '+x.b;el.classList.add('lvup');el.querySelector('.xpup').innerHTML='<img src="img/'+(x.b%10===0?'lvup_gold':'lvup')+'.webp" alt=""><b>LEVEL UP!</b> Level '+x.b+' · +'+x.cg+' '+CI;sfx('levelup',.6)}bar.style.width=(p1*(e-.55)/.45).toFixed(1)+'%'}}
+    if(k<1)requestAnimationFrame(step);else{n.textContent='+'+x.n+' XP';bar.style.width=p1.toFixed(1)+'%'}};requestAnimationFrame(step)}
 
 // ---------- Burg-Ausbau (dauerhaft für die Season) ----------
 const UPG=[{k:'balls',n:'Mehr Kanonenkugeln',d:'+5 Start-Bälle pro Stufe',max:5,c:[150,300,500,800,1200],i:'up_balls'},{k:'power',n:'Schwere Kugeln',d:'+10 % Schaden pro Stufe',max:5,c:[200,400,650,1000,1500],i:'up_fire'},{k:'meteor',n:'Meteor-Schmiede',d:'Meteor lädt 15 % schneller pro Stufe',max:4,c:[150,300,500,800],i:'ui_portal'},{k:'gold',n:'Goldene Salve',d:'Jede 5. / 4. / 3. Salve macht doppelten Schaden',max:3,c:[250,500,900],i:'mut_gold'},{k:'luck',n:'Glücksfund',d:'+25 % mehr Ball-Drops pro Stufe',max:3,c:[150,350,700],i:'up_mag'}];
