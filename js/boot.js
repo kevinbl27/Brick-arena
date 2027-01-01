@@ -1,4 +1,6 @@
 /* Brick Arena – Ladebildschirm (1.26) */
+/* 1.48: Test-Schalter aus dem Link merken (?gl=1 WebGL-Spielfeld, ?fps=1 Bildrate) */
+try{const q=new URLSearchParams(location.search);if(q.has('gl'))localStorage.setItem('bb_gl',q.get('gl')==='1'?'1':'0');if(q.has('fps'))localStorage.setItem('bb_fps',q.get('fps')==='1'?'1':'0')}catch(e){}
 
 (()=>{
 const OFF=navigator.webdriver||/noboot/.test(location.search);
