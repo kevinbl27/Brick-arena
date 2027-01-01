@@ -1677,7 +1677,7 @@ addEventListener('error',e=>{if(e&&e.message)rep(e.message,e.filename,e.lineno)}
   </div>
 </div>
 </div>
-<script>window.BA_VERSION="1.52.1";</script>
+<script>window.BA_VERSION="1.52.2";</script>
 <script src="js/gl.js?v=1.52.1"></script>
 <script src="js/cloud.js?v=1.52.1"></script>
 <script>
@@ -2729,7 +2729,7 @@ function seasonReward(t){return SRW[tierNo(t)][1]}
 function seasonCheck(){stats.peakAll=Math.max(stats.peakAll||0,tro,stats.sbest||0);const n=seasonNo();if(!stats.season){stats.season=n;stats.sbest=tro;LS.set('bb_stats',stats);return}
   if(stats.season===n)return;const peak=Math.max(stats.sbest||0,tro),rw=seasonReward(peak),old=tro,os=stats.season;tro=tro>900?900+Math.round((tro-900)/2):tro;/* 1.39: neue Saison – bis 900 Ruhm bleibt alles, dar\u00fcber wird der Teil \u00fcber 900 halbiert */stats.shist=(stats.shist||[]).concat([{n:stats.season,peak,end:old}]).slice(-24);
   stats.season=n;stats.sbest=tro;stats.streak=0;stats.swin=0;LS.set('bb_stats',stats);LS.set('bb_tro',tro);if(peak>0)addCoin(rw);submitTro();
-  setTimeout(()=>{const o=$('seasonov');$('sbody').innerHTML='<div class="ph" style="text-align:center">Saison '+os+' beendet</div><div class="pf-hero" style="--c:'+league(peak).c+';justify-content:center;flex-direction:column;text-align:center">'+emblem(peak,90)+'<div class="pf-name">'+league(peak).name+'</div><div class="pf-chips" style="justify-content:center"><span class="chip"><i class="coin"></i>+'+rw+'</span></div></div><p style="color:var(--mut);text-align:center">Saison '+n+' startet jetzt. '+(old>900?'Alles \u00fcber 900 Ruhm wird halbiert: ':'Bis 900 Ruhm beh\u00e4ltst du alles: ')+league(old).name.split(' ')[0]+' \u2192 '+league(tro).name.split(' ')[0]+' ('+tro+' Ruhm)</p>';o.classList.add('on')},600)}
+  setTimeout(()=>{const o=$('seasonov');$('sbody').innerHTML='<div class="ph" style="text-align:center">Saison '+os+' beendet</div><div class="pf-hero" style="--c:'+league(peak).c+';justify-content:center;flex-direction:column;text-align:center">'+emblem(peak,90)+'<div class="pf-name">'+league(peak).name+'</div>'+(peak>0?'<div class="pf-chips" style="justify-content:center"><span class="chip"><i class="coin"></i>+'+rw+'</span></div>':'')+'</div><p style="color:var(--mut);text-align:center">Saison '+n+' startet jetzt. '+(old>900?'Alles \u00fcber 900 Ruhm wird halbiert: ':'Bis 900 Ruhm beh\u00e4ltst du alles: ')+league(old).name.split(' ')[0]+' \u2192 '+league(tro).name.split(' ')[0]+' ('+tro+' Ruhm)</p>';o.classList.add('on')},600)}
 function fmtD(ms){const d=Math.floor(ms/864e5),hh=Math.floor(ms/36e5)%24;return d>0?d+' T '+hh+' Std':hh+' Std '+Math.floor(ms/6e4)%60+' Min'}
 // 1.21: Ruhm-Tabelle f\u00fcr jede Liga zum Antippen
 const LGN=['Bronze','Silber','Gold','Diamant','Meister','Unreal'],LGC=['#d89558','#d5deef','#ffd23f','#6fd6ff','#ff7ad9','#c49bff'];let rtSel=null;
