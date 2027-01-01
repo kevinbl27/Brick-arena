@@ -162,7 +162,7 @@ function crumble(){if(!AC)return;const t=AC.currentTime;boom();for(let i=0;i<6;i
 const IM={};['cannon','ball_gold','it_plus1','it_plus5'].forEach(k=>{const i=new Image();i.src='img/'+k+'.webp';IM[k]=i});
 /* Season-Grafiken: Hintergrund, Burg (3 Zustände), 8 Gegner, 4 Bosse */
 let BGI=Q.get('bg')!=null?(+Q.get('bg')||0):LS.get('ba_sb_bg',2);if(!(BGI>=0&&BGI<=2))BGI=2;if(Q.get('bg')!=null)LS.set('ba_sb_bg',BGI);
-const SBI=['bg'+BGI,'castle0','castle1','castle2','boss0','boss1','boss2','boss3','en_kiesel','en_wache','en_flitzer','en_tnt','en_schild','en_heiler','en_spalter','en_koloss'];
+const SBI=['bg'+BGI,...(BGI===2?['bg2c0','bg2c1','bg2c2']:[]),'castle0','castle1','castle2','boss0','boss1','boss2','boss3','en_kiesel','en_wache','en_flitzer','en_tnt','en_schild','en_heiler','en_spalter','en_koloss'];
 SBI.forEach(k=>{const i=new Image();i.onload=()=>{if(k.startsWith('bg')||k.startsWith('castle')){if(VW)fit()}};i.src='img/sb/'+k+'.webp';IM[k]=i});
 const ok=k=>IM[k]&&IM[k].complete&&IM[k].naturalWidth>0;
 
@@ -196,7 +196,13 @@ window.addEventListener('resize',fit);
 
 // ---------- Hintergrund (vorgezeichnet) ----------
 let BG=null;
-function buildBG(){BG=document.createElement('canvas');BG.width=C.width;BG.height=C.height;const g=BG.getContext('2d');g.scale(dpr,dpr);const bim=IM['bg'+BGI];if(bim&&ok('bg'+BGI)){const sc=Math.max(CW/bim.naturalWidth,VH/bim.naturalHeight),w=bim.naturalWidth*sc,h=bim.naturalHeight*sc;g.drawImage(bim,(CW-w)/2,(VH-h)/2,w,h);g.fillStyle='rgba(10,6,14,.18)';g.fillRect(0,0,CW,VH);if(OX>2){g.fillStyle='rgba(5,3,8,.15)';g.fillRect(0,0,OX,VH);g.fillRect(CW-OX,0,OX,VH)}const dl=g.createLinearGradient(0,(FH-1.6)*S,0,FH*S);dl.addColorStop(0,'rgba(255,60,30,0)');dl.addColorStop(1,'rgba(255,60,30,.22)');g.fillStyle=dl;g.fillRect(0,(FH-1.6)*S,CW,1.6*S);BG._img=1;return}g.fillStyle='#120d16';g.fillRect(0,0,CW,VH);g.translate(OX,0);
+// Lava-Map mit eingebauter Burg (3 Schadensstufen): Mauerkante im Bild (y≈.795) liegt genau auf der Burglinie FH
+const CBY=.795;let BGS=null;
+function castBG(){return BGI===2&&ok('bg2c0')&&ok('bg2c1')&&ok('bg2c2')}
+function bgKey(){return castBG()?'bg2c0':'bg'+BGI}
+function bgMap(im){const iw=im.naturalWidth,ih=im.naturalHeight;if(castBG()){const sc=Math.max(CW/iw,VH/ih,FH*S/(CBY*ih)),w=iw*sc,h=ih*sc;let oy=Math.min(0,FH*S-CBY*h);if(oy+h<VH)oy=VH-h;return {ox:(CW-w)/2,oy,w,h}}const sc=Math.max(CW/iw,VH/ih),w=iw*sc,h=ih*sc;return {ox:(CW-w)/2,oy:(VH-h)/2,w,h}}
+function paintBG(im){const c=document.createElement('canvas');c.width=C.width;c.height=C.height;const g=c.getContext('2d');g.scale(dpr,dpr);const m=bgMap(im);g.drawImage(im,m.ox,m.oy,m.w,m.h);c._m=m;g.fillStyle='rgba(10,6,14,.18)';g.fillRect(0,0,CW,VH);if(OX>2){g.fillStyle='rgba(5,3,8,.15)';g.fillRect(0,0,OX,VH);g.fillRect(CW-OX,0,OX,VH)}const dl=g.createLinearGradient(0,(FH-1.6)*S,0,FH*S);dl.addColorStop(0,'rgba(255,60,30,0)');dl.addColorStop(1,'rgba(255,60,30,.22)');g.fillStyle=dl;g.fillRect(0,(FH-1.6)*S,CW,1.6*S);c._img=1;return c}
+function buildBG(){BGS=null;if(castBG()){BGS=[0,1,2].map(i=>paintBG(IM['bg2c'+i]));BG=BGS[0];buildPortal();return}const bim=IM['bg'+BGI];if(bim&&ok('bg'+BGI)){BG=paintBG(bim);buildPortal();return}BG=document.createElement('canvas');BG.width=C.width;BG.height=C.height;const g=BG.getContext('2d');g.scale(dpr,dpr);g.fillStyle='#120d16';g.fillRect(0,0,CW,VH);g.translate(OX,0);
   const gr=g.createLinearGradient(0,0,0,VH);gr.addColorStop(0,'#1b1424');gr.addColorStop(.55,'#241a1c');gr.addColorStop(1,'#2e2018');g.fillStyle=gr;g.fillRect(0,0,VW,VH);
   // Steinplatten
   g.strokeStyle='rgba(255,220,170,.055)';g.lineWidth=1;for(let y=0;y<FH;y+=1){const off=(y%2)*.5;for(let x=-1;x<FW+1;x+=1){g.strokeRect((x+off)*S,y*S,S,S)}}
@@ -212,8 +218,8 @@ function buildBG(){BG=document.createElement('canvas');BG.width=C.width;BG.heigh
 let LAVA=null;
 function lavaTex(){const n=128,c=document.createElement('canvas');c.width=c.height=n;const g=c.getContext('2d');let sd=7;const R=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};
   for(let i=0;i<46;i++){const x=R()*n,y=R()*n,r=4+R()*16,hot=R();for(const ox of [-n,0,n])for(const oy of [-n,0,n]){const gg=g.createRadialGradient(x+ox,y+oy,0,x+ox,y+oy,r);gg.addColorStop(0,hot>.6?'rgba(255,240,150,.95)':'rgba(255,150,40,.8)');gg.addColorStop(.5,'rgba(255,90,20,.35)');gg.addColorStop(1,'rgba(255,60,0,0)');g.fillStyle=gg;g.fillRect(x+ox-r,y+oy-r,r*2,r*2)}}return c}
-function buildLava(){LAVA=null;const bim=IM['bg'+BGI];if(BGI!==2||!bim||!ok('bg'+BGI))return;const q=.5,w=Math.max(1,Math.round(CW*q)),h=Math.max(1,Math.round(VH*q));
-  const m=document.createElement('canvas');m.width=w;m.height=h;const g=m.getContext('2d');const sc=Math.max(CW/bim.naturalWidth,VH/bim.naturalHeight),bw=bim.naturalWidth*sc,bh=bim.naturalHeight*sc;g.drawImage(bim,(CW-bw)/2*q,(VH-bh)/2*q,bw*q,bh*q);
+function buildLava(){LAVA=null;const bk=bgKey(),bim=IM[bk];if(BGI!==2||!bim||!ok(bk))return;const q=.5,w=Math.max(1,Math.round(CW*q)),h=Math.max(1,Math.round(VH*q));
+  const m=document.createElement('canvas');m.width=w;m.height=h;const g=m.getContext('2d');const bm=bgMap(bim);g.drawImage(bim,bm.ox*q,bm.oy*q,bm.w*q,bm.h*q);
   let D;try{D=g.getImageData(0,0,w,h)}catch(e){return}const a=D.data;for(let i=0;i<a.length;i+=4){const r=a[i],gg=a[i+1],b=a[i+2];const v=(r>130&&b<110&&r>gg*1.3)?Math.min(1,(r-130)/70)*Math.min(1,(r-gg)/90):0;a[i]=a[i+1]=a[i+2]=255;a[i+3]=v*255}g.putImageData(D,0,0);
   const mb=document.createElement('canvas');mb.width=w;mb.height=h;const g2=mb.getContext('2d');g2.filter='blur(1.5px)';g2.drawImage(m,0,0);
   const fx=document.createElement('canvas');fx.width=w;fx.height=h;LAVA={mask:mb,fx,tex:lavaTex(),w,h,n:0}}
@@ -222,6 +228,24 @@ function drawLava(tm){if(!LAVA)return;const L=LAVA;if(!(L.n++&1)){const g=L.fx.g
     g.save();g.globalCompositeOperation='lighter';g.globalAlpha=.6;g.translate(-(tm*6)%160,(tm*14)%160);g.scale(1.25,1.25);g.fillStyle=P;g.fillRect(-140,-140,L.w+280,L.h+280);g.restore();
     g.globalCompositeOperation='destination-in';g.drawImage(L.mask,0,0)}
   X.save();X.globalCompositeOperation='lighter';X.globalAlpha=.42+.14*Math.sin(tm*1.7);X.drawImage(L.fx,0,0,CW,VH);X.restore()}
+
+// ---------- Brennendes Portal (nur Lava-Map) ----------
+let PORT=null,PH=0;const PSP=[];
+function glowSpr(r,c0,c1){const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d'),gr=g.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,c0);gr.addColorStop(.45,c1);gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(0,0,64,64);return c}
+function flameSpr(){const c=document.createElement('canvas');c.width=32;c.height=64;const g=c.getContext('2d');g.save();g.translate(16,64);g.scale(1,2);const gr=g.createRadialGradient(0,-10,0,0,-10,16);gr.addColorStop(0,'rgba(255,240,170,1)');gr.addColorStop(.35,'rgba(255,150,40,.9)');gr.addColorStop(.75,'rgba(220,40,10,.45)');gr.addColorStop(1,'rgba(120,0,0,0)');g.fillStyle=gr;g.beginPath();g.arc(0,-10,16,0,6.283);g.fill();g.restore();return c}
+function buildPortal(){PORT=null;if(BGI!==2||!BG||!BG._m)return;const m=BG._m;PORT={x:m.ox+.497*m.w,y:m.oy+.211*m.h,w:.12*m.w,h:.08*m.h,glo:glowSpr(32,'rgba(255,120,50,.9)','rgba(200,30,10,.35)'),fl:flameSpr()};PSP.length=0}
+function drawPortal(tm,dt){const P=PORT;if(!P)return;const k=.45+.55*Math.min(1.6,PH),fl=.85+.1*Math.sin(tm*7.3)+.06*Math.sin(tm*17.1);
+  X.save();X.globalCompositeOperation='lighter';
+  // Halo um das Tor
+  const hr=P.w*(1.5+.25*k);X.globalAlpha=.32*k*fl;X.drawImage(P.glo,P.x-hr,P.y-hr*.85,hr*2,hr*1.7);
+  // Glut im Torbogen
+  const ir=P.w*.62;X.globalAlpha=Math.min(1,.55*k*fl+.2);X.drawImage(P.glo,P.x-ir,P.y-P.h*.55,ir*2,P.h*1.2);
+  // Flammenzungen am Boden des Tors
+  const base=P.y+P.h*.5,n=7;for(let i=0;i<n;i++){const u=(i+.5)/n-.5,ph=tm*(2.3+i*.37)+i*1.9,hh=P.h*(.55+.25*Math.sin(ph)+.15*Math.sin(ph*2.7))*(.75+.45*Math.min(1.5,PH))*(1-Math.abs(u)*.9),ww=P.w*.24*(1-Math.abs(u)*.5),fx=P.x+u*P.w*.88+Math.sin(ph*1.3)*P.w*.025;X.globalAlpha=.75*(1-Math.abs(u)*.6);X.drawImage(P.fl,fx-ww/2,base-hh,ww,hh)}
+  // Funken
+  if(Math.random()<dt*(6+14*Math.min(1.5,PH)))PSP.push({x:P.x+(Math.random()-.5)*P.w*.8,y:base-P.h*.2,vx:(Math.random()-.5)*P.w*.5,vy:-P.h*(1.2+Math.random()*1.4),l:1+Math.random()*.8,s:1+Math.random()*1.6});
+  for(let i=PSP.length-1;i>=0;i--){const p=PSP[i];p.l-=dt*.8;if(p.l<=0||PSP.length>60){PSP.splice(i,1);continue}p.x+=p.vx*dt+Math.sin(tm*3+p.s*9)*.3;p.y+=p.vy*dt;p.vy*=1-dt*.4;X.globalAlpha=Math.min(1,p.l);X.fillStyle=p.l>.6?'#ffd27a':'#ff6a2a';X.fillRect(p.x-p.s/2,p.y-p.s/2,p.s,p.s)}
+  X.restore()}
 
 // ---------- Burg in 3 Zuständen (vorgezeichnet) ----------
 let CAS=[];
@@ -271,8 +295,8 @@ function enemySprite(t,w,h,boss){const key=(boss?'B'+boss.n:t)+'|'+w+'|'+h;let c
 
 // ---------- Spiel-Logik ----------
 function reset(){wave=1;lives=3;score=0;nBalls=12;bossN=0;kills=0;en=[];balls=[];parts=[];drops=[];pops=[];fire=[];shocks=[];U={};queue=0;inv=0;castleHit=0;bossObj=null;startWave()}
-function startWave(){perfect=true;spawnAcc=.6;tMax=tLeft=countdown(wave);if(wave%5===0){const b=BOSS[((wave/5)-1)%4],cyc=Math.floor((wave/5-1)/4);const hp=Math.round(base()*30*(1+.4*cyc));bossObj={boss:b,x:FW/2-1.3,y:-2.4,w:2.6,h:2.2,hp,max:hp,vy:.2*speedMul(),t:0,ph:0,hT:0,ev:b.ev||0,evT:b.ev||0,rot:0,id:Math.random()};en.push(bossObj);banner('BOSS: '+b.n,'Besiege ihn, bevor er die Burg erreicht!',1);growl();setTimeout(()=>sfx('final',.5),500)}else{banner('WELLE '+wave,wave===1?'Halte die Burg '+tMax+' Sekunden!':'Halte '+tMax+' Sekunden durch',0);horn()}st='play';hud()}
-function spawn(t){const T=TY[t],w=t==='koloss'?1.5:.92,h=t==='koloss'?1.2:.9,hp=Math.max(1,Math.round(base()*T.hp*rnd(.85,1.15)));const e={t,x:rnd(.35,FW-.35-w),y:-h-rnd(0,.6),w,h,hp,max:hp,vy:.55*T.sp*speedMul()*rnd(.9,1.1),ph:Math.random()*6,chain:T.chain?Math.round(6+wave/2):0,hT:0,id:Math.random()};
+function startWave(){perfect=true;spawnAcc=.6;tMax=tLeft=countdown(wave);if(wave%5===0){const b=BOSS[((wave/5)-1)%4],cyc=Math.floor((wave/5-1)/4);const hp=Math.round(base()*30*(1+.4*cyc));PH=1.6;bossObj={boss:b,x:FW/2-1.3,y:-2.4,w:2.6,h:2.2,hp,max:hp,vy:.2*speedMul(),t:0,ph:0,hT:0,ev:b.ev||0,evT:b.ev||0,rot:0,id:Math.random()};en.push(bossObj);banner('BOSS: '+b.n,'Besiege ihn, bevor er die Burg erreicht!',1);growl();setTimeout(()=>sfx('final',.5),500)}else{PH=Math.max(PH,1);banner('WELLE '+wave,wave===1?'Halte die Burg '+tMax+' Sekunden!':'Halte '+tMax+' Sekunden durch',0);horn()}st='play';hud()}
+function spawn(t){PH=Math.min(1.6,PH+.12);const T=TY[t],w=t==='koloss'?1.5:.92,h=t==='koloss'?1.2:.9,hp=Math.max(1,Math.round(base()*T.hp*rnd(.85,1.15)));const e={t,x:rnd(.35,FW-.35-w),y:-h-rnd(0,.6),w,h,hp,max:hp,vy:.55*T.sp*speedMul()*rnd(.9,1.1),ph:Math.random()*6,chain:T.chain?Math.round(6+wave/2):0,hT:0,id:Math.random()};
   for(let k=0;k<6;k++){if(!en.some(o=>Math.abs(o.x-e.x)<w&&Math.abs(o.y-e.y)<h))break;e.x=rnd(.35,FW-.35-w)}en.push(e);return e}
 function pickType(){const av=UNLOCK.filter(u=>wave>=u[0]).map(u=>u[1]);const wts=av.map(t=>t==='kiesel'?4:t==='wache'?3:t==='flitzer'?2:t==='koloss'?.8:1.4);let r=Math.random()*wts.reduce((a,b)=>a+b,0);for(let i=0;i<av.length;i++){r-=wts[i];if(r<=0)return av[i]}return 'kiesel'}
 function fireVolley(a){if(queue>0||balls.length)return;queue=nBalls+(U.dbl?nBalls:0);qT=0;qAng=a;volK=0;volT=0}/* Kanonen-Sound aus (Kevin) */
@@ -342,11 +366,11 @@ function update(dt){if(st!=='play'&&st!=='clear'){upFx(dt);return}
   for(const d of drops.slice()){d.t+=dt*(U.mag?2:1);const k=Math.min(1,d.t/1.1);d.cx=d.x+(cx()-d.x)*k*k;d.cy=d.y+(cy()-d.y)*k*k;if(k>=1){drops.splice(drops.indexOf(d),1);nBalls+=d.k;sfx(d.k>1?'plus5':'plus1',.45,80);hud()}}
   upFx(dt);if(st==='play'&&bossObj)tLeft=Math.max(0,(FH-bossObj.y-bossObj.h)/Math.max(.01,bossObj.vy*sm));hudT()}
 function upFx(dt){for(const p of parts.slice()){p.l-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=9*dt;if(p.l<=0)parts.splice(parts.indexOf(p),1)}for(const p of pops.slice()){p.t+=dt;if(p.t>1)pops.splice(pops.indexOf(p),1)}for(const s of shocks.slice()){s.t+=dt;if(s.t>.5)shocks.splice(shocks.indexOf(s),1)}for(const z of zap.slice()){z.t-=dt;if(z.t<=0)zap.splice(zap.indexOf(z),1)}
-  if(shake>0)shake=Math.max(0,shake-dt*2.2);if(castleHit>0)castleHit=Math.max(0,castleHit-dt*1.5)}
+  if(shake>0)shake=Math.max(0,shake-dt*2.2);if(castleHit>0)castleHit=Math.max(0,castleHit-dt*1.5);if(PH>0)PH=Math.max(0,PH-dt*.35)}
 
 // ---------- Zeichnen ----------
 function draw(tm){X.setTransform(dpr,0,0,dpr,0,0);const sx=shake?(Math.random()-.5)*shake*10:0,sy=shake?(Math.random()-.5)*shake*10:0;X.clearRect(0,0,CW,VH);X.save();X.translate(sx,sy);
-  if(BG)X.drawImage(BG,0,0,CW,VH);drawLava(tm);X.translate(OX,0);
+  const bgc=BGS?BGS[Math.min(2,3-Math.max(1,lives))]:BG;if(bgc)X.drawImage(bgc,0,0,CW,VH);drawLava(tm);{const d=Math.min(.05,Math.max(0,tm-(draw._t||tm)));draw._t=tm;drawPortal(tm,d)}X.translate(OX,0);
   // Fackeln an den Säulen
   if(!BG||!BG._img)for(const [tx,ty] of [[.14,3],[FW-.14,3],[.14,8],[FW-.14,8]]){const fl=.55+.25*Math.sin(tm*9+tx*3+ty)+.1*Math.sin(tm*23+ty);const g=X.createRadialGradient(tx*S,ty*S,0,tx*S,ty*S,S*1.3);g.addColorStop(0,'rgba(255,170,60,'+(.45*fl)+')');g.addColorStop(1,'rgba(255,120,30,0)');X.fillStyle=g;X.fillRect(tx*S-S*1.3,ty*S-S*1.3,S*2.6,S*2.6);X.fillStyle='rgba(255,220,140,'+(.9*fl)+')';X.beginPath();X.arc(tx*S,ty*S,S*.07,0,6.283);X.fill()}
   // Gegner
@@ -368,7 +392,7 @@ function draw(tm){X.setTransform(dpr,0,0,dpr,0,0);const sx=shake?(Math.random()-
   // Partikel
   for(const p of parts){X.globalAlpha=Math.min(1,p.l*2);X.fillStyle=p.c;X.fillRect((p.x-p.sz/2)*S,(p.y-p.sz/2)*S,p.sz*S,p.sz*S)}X.globalAlpha=1;
   // Burg
-  const ci=3-Math.max(1,lives);const cas=CAS[Math.min(2,ci)];if(cas){const ch=cas.height/dpr,cw=cas.width/dpr;X.drawImage(cas,cas._img?VW/2-cw/2:0,cas._img?VH-ch:(FH-.6)*S,cw,ch)}
+  const ci=3-Math.max(1,lives);const cas=BGS?null:CAS[Math.min(2,ci)];if(cas){const ch=cas.height/dpr,cw=cas.width/dpr;X.drawImage(cas,cas._img?VW/2-cw/2:0,cas._img?VH-ch:(FH-.6)*S,cw,ch)}
   if(castleHit>0){X.fillStyle='rgba(255,60,30,'+(castleHit*.35)+')';X.fillRect(-OX,(FH-.2)*S,CW,VH)}
   if(lives===1){const sm=.15+.1*Math.sin(tm*3);X.fillStyle='rgba(40,30,25,'+sm+')';for(let i=0;i<4;i++){X.beginPath();X.arc(VW*(.2+i*.2)+Math.sin(tm+i)*8,(FH+.1)*S-((tm*20+i*30)%60),S*.35,0,6.283);X.fill()}}
   // Kanone
