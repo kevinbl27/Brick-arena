@@ -1677,7 +1677,7 @@ addEventListener('error',e=>{if(e&&e.message)rep(e.message,e.filename,e.lineno)}
   </div>
 </div>
 </div>
-<script>window.BA_VERSION="1.52.2";</script>
+<script>window.BA_VERSION="1.52.3";</script>
 <script src="js/gl.js?v=1.52.1"></script>
 <script src="js/cloud.js?v=1.52.1"></script>
 <script>
@@ -3341,7 +3341,7 @@ function potStart(){if(!arena)return;const P=potPlan();if(P.free)LS.set('bb_potd
 function potUI(){let e=$('potp');const on=!!(arena&&arena.pot&&!arena.pot.done&&mode==='arena');if(!e){if(!on)return;e=document.createElement('div');e.id='potp';$('wrap').insertBefore(e,$('ff'))}e.style.display=on?'flex':'none';if(on){const P=arena.pot;e.innerHTML='<i class="coin"></i><b>'+P.pot+'</b>'+(P.fl?'<small>Freilos</small>':'');e.classList.toggle('fl',!!P.fl)}}
 /* 1.50.1: Topf-Ergebnis gut sichtbar am Ende (Gewinn, Einsatz weg, gratis, Freilos) */
 /* 1.50.1: Einsatz direkt im SPIELEN-Knopf (Arena) */
-function goPot(){const g=$('go');if(!g)return;let sm=g.querySelector('.gost');if(mode!=='arena'){if(sm)sm.remove();g.classList.remove('gp');return}const P=potPlan(1);if(!sm){sm=document.createElement('small');sm.className='gost'}sm.innerHTML=P.free?'<b>Heute gratis</b>':P.fl?'<b class="fl">Freilos</b> \u00b7 zu wenig M\u00fcnzen':'Einsatz <i class="coin"></i>'+P.st;g.appendChild(sm);g.classList.add('gp')}
+function goPot(){const g=$('go');if(!g)return;let sm=g.querySelector('.gost'),pk=false;try{pk=ssnPeek}catch(e){}if(mode!=='arena'||pk){/* 1.52.3: bei Seasons kein Einsatz anzeigen */if(sm)sm.remove();g.classList.remove('gp');return}const P=potPlan(1);if(!sm){sm=document.createElement('small');sm.className='gost'}sm.innerHTML=P.free?'<b>Heute gratis</b>':P.fl?'<b class="fl">Freilos</b> \u00b7 zu wenig M\u00fcnzen':'Einsatz <i class="coin"></i>'+P.st;g.appendChild(sm);g.classList.add('gp')}
 setInterval(()=>{try{if($('start').classList.contains('on'))goPot()}catch(e){}},15000);
 function potShow(place,w){const P=arena&&arena.pot;let e=$('potres');if(!P){if(e)e.style.display='none';return}if(!e){e=document.createElement('div');e.id='potres';$('fr').after(e)}
   let cl,h;if(w>0){cl='win';h='<b>M\u00fcnz-Topf gewonnen</b><span class="pv">+'+nf(w)+' <i class="coin"></i></span>'}
