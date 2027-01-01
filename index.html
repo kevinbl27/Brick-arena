@@ -375,22 +375,22 @@ header small{letter-spacing:.3px}
 body.sgoing #start *,body.sgoing #start *::before,body.sgoing #start *::after{animation-play-state:paused!important}
 #sgo{position:fixed;inset:0;z-index:100000;pointer-events:all;display:flex;align-items:center;justify-content:center;overflow:hidden}
 #sgo i{position:absolute;inset:0;will-change:opacity;background:radial-gradient(circle at 50% 50%,rgba(40,8,2,.0),rgba(8,2,2,.95) 70%);opacity:0;transition:opacity .5s}
-#sgo img{position:relative;width:40vmin;height:40vmin;will-change:transform,opacity;backface-visibility:hidden;transform:scale(.05) rotate(0deg);opacity:0;transition:transform 1.45s cubic-bezier(.45,0,.55,1),opacity .3s}
+#sgo img{position:relative;width:40vmin;height:40vmin;will-change:transform,opacity;backface-visibility:hidden;transform:scale(.05) rotate(0deg);opacity:0;transition:transform 1s cubic-bezier(.45,0,.55,1),opacity .25s}
 #sgo b small{display:block;font-size:15px;letter-spacing:4px;margin-top:2px;text-align:center}
-#sgo u{position:absolute;width:60vmin;height:60vmin;border-radius:50%;background:radial-gradient(circle,rgba(255,140,40,.75),rgba(255,80,10,.25) 45%,rgba(255,60,0,0) 70%);transform:scale(.05);opacity:0;will-change:transform,opacity;transition:transform 1.45s cubic-bezier(.45,0,.55,1),opacity .3s}#sgo.on u{transform:scale(7);opacity:1}
-#sgo b{position:absolute;bottom:22%;font:700 34px Fredoka,sans-serif;letter-spacing:6px;color:#ffd79a;text-shadow:0 3px 0 #5a1c06,0 0 24px rgba(255,120,30,.8);opacity:0;transform:translateY(12px);transition:opacity .4s .25s,transform .4s .25s}
-#sgo em{position:absolute;inset:0;background:#080202;opacity:0;will-change:opacity;transition:opacity .28s 1.12s;z-index:3}#sgo.on em{opacity:1}
+#sgo u{position:absolute;width:60vmin;height:60vmin;border-radius:50%;background:radial-gradient(circle,rgba(255,140,40,.75),rgba(255,80,10,.25) 45%,rgba(255,60,0,0) 70%);transform:scale(.05);opacity:0;will-change:transform,opacity;transition:transform 1s cubic-bezier(.45,0,.55,1),opacity .25s}#sgo.on u{transform:scale(7);opacity:1}
+#sgo b{position:absolute;bottom:22%;font:700 34px Fredoka,sans-serif;letter-spacing:6px;color:#ffd79a;text-shadow:0 3px 0 #5a1c06,0 0 24px rgba(255,120,30,.8);opacity:0;transform:translateY(12px);transition:opacity .3s .15s,transform .3s .15s}
+#sgo em{position:absolute;inset:0;background:#080202;opacity:0;will-change:opacity;transition:opacity .2s .8s;z-index:3}#sgo.on em{opacity:1}
 #sgo.on i{opacity:1}#sgo.on img{transform:scale(9) rotate(720deg);opacity:1}#sgo.on b{opacity:1;transform:none}
 /* Seasons-Kachel brennt: wandernder Feuerrand, Glut-Schein und aufsteigende Funken */
 
 /* 1.52.9: Seasons-Kachel – Feuer nur voll, wenn ausgewählt; Auswahl klar erkennbar */
-#mtabs .seg.ssn .cs{line-height:1;white-space:nowrap;margin-top:0;margin-bottom:2px}
+#mtabs .seg.ssn .cs{line-height:1;white-space:nowrap;margin-top:1px;margin-bottom:0}
 #segS.sfire:not(.on)::before{opacity:.5;padding:2px}
 #segS.sfire:not(.on)::after,#segS.sfire:not(.on) .emb{display:none}
 #mtabs .seg.ssn.sfire.on{border:2px solid #ffd36a;background:linear-gradient(160deg,rgba(255,170,60,.28),rgba(255,90,20,.10));box-shadow:inset 0 1px 0 rgba(255,235,180,.55),0 0 22px rgba(255,140,40,.6);color:#fff1c9}
 #mtabs .seg.ssn.sfire.on .mdi{transform:none;animation:none;filter:drop-shadow(0 0 6px rgba(255,170,60,.8))}
 #segS .ssel{display:none;position:absolute;left:50%;bottom:-8px;width:22px;height:4px;margin-left:-11px;border-radius:3px;background:#ffd36a;box-shadow:0 0 8px rgba(255,200,80,.9)}#segS.on .ssel{display:block}
-#mtabs .seg.on::after{content:'';position:absolute;left:50%;bottom:-7px;width:22px;height:4px;margin-left:-11px;border-radius:3px;background:#ffd36a;box-shadow:0 0 8px rgba(255,200,80,.9)}
+#mtabs .seg.on:not(#segS)::after{content:'';position:absolute;left:50%;bottom:-7px;width:22px;height:4px;margin-left:-11px;border-radius:3px;background:#ffd36a;box-shadow:0 0 8px rgba(255,200,80,.9)}
 #mtabs .seg{position:relative}
 #segS.sfire.on::after{display:block}
 .sbcd{display:inline-flex;align-items:center;gap:6px;margin:3px auto 1px;padding:3px 12px;border-radius:99px;font-size:11.5px;font-weight:600;color:#f3e6cf;background:rgba(40,10,4,.7);border:1px solid rgba(255,140,50,.55);box-shadow:0 0 10px rgba(255,110,30,.25)}
@@ -1448,7 +1448,7 @@ body:has(#over.on) #elb{display:none!important}
 #mtabs .seg:not(.on) .mdi{filter:drop-shadow(0 3px 4px rgba(0,0,0,.5)) saturate(.75) brightness(.9)}
 #mtabs .seg.on .mdi{transform:scale(1.1);animation:mdB 2.4s ease-in-out infinite}
 @keyframes mdB{50%{transform:scale(1.1) translateY(-2px)}}
-#mtabs .seg.ssn .mdi{width:31px;height:31px;margin-top:0}
+#mtabs .seg.ssn .mdi{width:28px;height:28px;margin-top:2px;margin-bottom:2px}#mtabs .seg.ssn>span{line-height:1}#mtabs .seg.ssn{padding-bottom:7px!important}
 @media (max-height:700px){#mtabs .seg{height:56px!important}#mtabs .seg .mdi{width:26px;height:26px}}
 /* 1.28: Fußzeile ganz unten im Startmenü */
 #sfoot{display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:16px;padding:0 60px 84px;box-sizing:border-box;width:100%;text-align:center}
@@ -1670,7 +1670,7 @@ body:has(.ov.on:not(#start)) #start *,body:has(.ov.on:not(#start)) #start::befor
 </style>
 </head>
 <body>
-<div id="boot" style="position:fixed;inset:0;z-index:99999;background:#0a0f2c;touch-action:none;cursor:pointer"><canvas style="display:block;width:100%;height:100%"></canvas></div><script src="js/boot.js?v=1.52.9"></script><script>/* 1.27: Fehler automatisch melden (max. 5 pro Besuch) */(function(){let n=0;const seen={};function rep(m,s,l){try{m=String(m||'');if(!m||/^Script error/.test(m)||n>=5)return;const k=m+'|'+l;if(seen[k])return;seen[k]=1;n++;const go=()=>window.BA_NET&&window.BA_NET.logErr?window.BA_NET.logErr(m,String(s||'').split('/').pop(),l,window.BA_VERSION):setTimeout(go,3000);setTimeout(go,500)}catch(e){}}
+<div id="boot" style="position:fixed;inset:0;z-index:99999;background:#0a0f2c;touch-action:none;cursor:pointer"><canvas style="display:block;width:100%;height:100%"></canvas></div><script src="js/boot.js?v=1.53.0"></script><script>/* 1.27: Fehler automatisch melden (max. 5 pro Besuch) */(function(){let n=0;const seen={};function rep(m,s,l){try{m=String(m||'');if(!m||/^Script error/.test(m)||n>=5)return;const k=m+'|'+l;if(seen[k])return;seen[k]=1;n++;const go=()=>window.BA_NET&&window.BA_NET.logErr?window.BA_NET.logErr(m,String(s||'').split('/').pop(),l,window.BA_VERSION):setTimeout(go,3000);setTimeout(go,500)}catch(e){}}
 addEventListener('error',e=>{if(e&&e.message)rep(e.message,e.filename,e.lineno)});addEventListener('unhandledrejection',e=>{const r=e&&e.reason;rep('Promise: '+(r&&(r.message||r))||'?','',0)})})();</script>
 
 <div id="app">
@@ -1709,9 +1709,9 @@ addEventListener('error',e=>{if(e&&e.message)rep(e.message,e.filename,e.lineno)}
   </div>
 </div>
 </div>
-<script>window.BA_VERSION="1.52.9";</script>
-<script src="js/gl.js?v=1.52.9"></script>
-<script src="js/cloud.js?v=1.52.9"></script>
+<script>window.BA_VERSION="1.53.0";</script>
+<script src="js/gl.js?v=1.53.0"></script>
+<script src="js/cloud.js?v=1.53.0"></script>
 <script>
 (()=>{
 const COLS=8,ROWS=11,C=document.getElementById('c');let X=C.getContext('2d');
@@ -4011,7 +4011,7 @@ function confirmNew(btn,fn){const sv=LS.get('bb_save',null);if(mode!=='solo'||!s
 $('go').onclick=()=>{if(ssnPeek){let t=false;try{t=localStorage.getItem('ba_st')==='1'}catch(e){}if(t){seasonGo();return}try{const g=$('go');g.classList.remove('ssnope');void g.offsetWidth;g.classList.add('ssnope')}catch(e){}return}startFlow($('go'))};
 /* Season-Übergang: das Portal öffnet sich und zieht einen in die Season */
 let sgoImg=null;function sgoPre(){if(!sgoImg){sgoImg=new Image();sgoImg.src='img/sb/ui_portal.webp'}return sgoImg}
-function seasonGo(){if(document.getElementById('sgo'))return;try{sfx('ui')}catch(e){}const im=sgoPre();try{['season.html','img/sb/bg2c0.webp','snd/sb_menu.mp3'].forEach(h=>{const l=document.createElement('link');l.rel='prefetch';l.href=h;document.head.appendChild(l)})}catch(e){}document.body.classList.add('sgoing');const go=()=>{const d=document.createElement('div');d.id='sgo';d.innerHTML='<i></i><u></u><em></em><img src="img/sb/ui_portal.webp" alt=""><b>SEASON 1<small>DIE LETZTE FESTUNG</small></b>';document.body.appendChild(d);requestAnimationFrame(()=>requestAnimationFrame(()=>d.classList.add('on')));setTimeout(()=>{location.href='season.html?from=menu'},1500)};(im.decode?im.decode():Promise.resolve()).then(go,go)}$('wtr').onclick=()=>{$('menu').onclick()};
+function seasonGo(){if(document.getElementById('sgo'))return;try{sfx('ui')}catch(e){}const im=sgoPre();try{['season.html','img/sb/bg2c0.webp','snd/sb_menu.mp3'].forEach(h=>{const l=document.createElement('link');l.rel='prefetch';l.href=h;document.head.appendChild(l)})}catch(e){}document.body.classList.add('sgoing');const go=()=>{const d=document.createElement('div');d.id='sgo';d.innerHTML='<i></i><u></u><em></em><img src="img/sb/ui_portal.webp" alt=""><b>SEASON 1<small>DIE LETZTE FESTUNG</small></b>';document.body.appendChild(d);requestAnimationFrame(()=>requestAnimationFrame(()=>d.classList.add('on')));setTimeout(()=>{location.href='season.html?from=menu'},1020)};(im.decode?im.decode():Promise.resolve()).then(go,go)}$('wtr').onclick=()=>{$('menu').onclick()};
 $('clipb').onclick=async()=>{if(!CLIP.ok){toast('Dein Browser kann leider keine Clips aufnehmen');return}if(!CLIP.blob){toast(CLIP.rec?'Clip wird noch erstellt \u2026':'Diesmal gibt es keinen Clip \u2013 gefilmt wird kurz vor einem Rauswurf oder wenn die Steine unten ankommen');return}const ext=CLIP.blob.type.includes('mp4')?'mp4':'webm';await shareFile(CLIP.blob,'brick-arena-clip.'+ext,'Brick Arena')};
 $('gshr').onclick=()=>gameShare();document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-gshr]'))gameShare()});
 $('imgb').onclick=async()=>{if(window._lp&&window._lp<=3&&mode==='arena'){try{const b=await resultImg();await arenaShare(b)}catch(e){gameShare(arWinTxt())}return}try{const b=await resultImg();if(b)await shareFile(b,'brick-arena-ergebnis.png','Brick Arena')}catch(e){toast('Bild konnte nicht erstellt werden')}};
