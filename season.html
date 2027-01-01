@@ -275,8 +275,8 @@ function startWave(){perfect=true;spawnAcc=.6;tMax=tLeft=countdown(wave);if(wave
 function spawn(t){const T=TY[t],w=t==='koloss'?1.5:.92,h=t==='koloss'?1.2:.9,hp=Math.max(1,Math.round(base()*T.hp*rnd(.85,1.15)));const e={t,x:rnd(.35,FW-.35-w),y:-h-rnd(0,.6),w,h,hp,max:hp,vy:.55*T.sp*speedMul()*rnd(.9,1.1),ph:Math.random()*6,chain:T.chain?Math.round(6+wave/2):0,hT:0,id:Math.random()};
   for(let k=0;k<6;k++){if(!en.some(o=>Math.abs(o.x-e.x)<w&&Math.abs(o.y-e.y)<h))break;e.x=rnd(.35,FW-.35-w)}en.push(e);return e}
 function pickType(){const av=UNLOCK.filter(u=>wave>=u[0]).map(u=>u[1]);const wts=av.map(t=>t==='kiesel'?4:t==='wache'?3:t==='flitzer'?2:t==='koloss'?.8:1.4);let r=Math.random()*wts.reduce((a,b)=>a+b,0);for(let i=0;i<av.length;i++){r-=wts[i];if(r<=0)return av[i]}return 'kiesel'}
-function fireVolley(a){if(queue>0||balls.length)return;queue=nBalls+(U.dbl?nBalls:0);qT=0;qAng=a;volK=0;volT=0;cannon()}
-function launch(){puff();const sp=14*(U.speed||1);const dual=U.dbl&&queue%2===0;const x=cx()+(U.dbl?(dual?-1.2:1.2):0);balls.push({x,y:cy()-.35,vx:Math.cos(qAng)*sp,vy:Math.sin(qAng)*sp,n:0,fire:U.fire&&((kills+queue)%10===0)})}
+function fireVolley(a){if(queue>0||balls.length)return;queue=nBalls+(U.dbl?nBalls:0);qT=0;qAng=a;volK=0;volT=0}/* Kanonen-Sound aus (Kevin) */
+function launch(){const sp=14*(U.speed||1);const dual=U.dbl&&queue%2===0;const x=cx()+(U.dbl?(dual?-1.2:1.2):0);balls.push({x,y:cy()-.35,vx:Math.cos(qAng)*sp,vy:Math.sin(qAng)*sp,n:0,fire:U.fire&&((kills+queue)%10===0)})}
 function hitEnemy(e,b,face){let dmg=1;if(e.chain>0){e.chain--;e.hT=.12;tick(900,.03);if(e.chain===0)burst(e.x+e.w/2,e.y+e.h/2,'#d5dcec',10);return}
   if(e.t==='schild'&&face==='bottom')dmg=.5;
   if(e.boss&&e.boss.rot){const side=Math.floor(e.rot/2.2)%3;const sf=['left','bottom','right'][side];if(face===sf){dmg=0;tick(1400,.03);e.hT=.05;return}}
