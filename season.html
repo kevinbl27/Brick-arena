@@ -236,7 +236,7 @@ canvas{position:absolute;left:50%;top:0;transform:translateX(-50%);touch-action:
 <div class="ov" id="ovLock"><div class="card"><h2>Seasons</h2><p>Coming soon 👀</p><button class="btn" onclick="location.href='./'">Zum Spiel</button></div></div>
 <script>
 /* Immer die neueste Version: wenn der Browser eine alte season.html aus dem Speicher zeigt, einmal neu laden */
-(function(){const B='SBV_20270101_2130';try{fetch('sb_ver.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();if(v&&v!==B){const k='sb_rl_'+v;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');const u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}}}).catch(()=>{})}catch(e){}})();
+(function(){const B='SBV_20270101_2135';try{fetch('sb_ver.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();if(v&&v!==B){const k='sb_rl_'+v;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');const u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}}}).catch(()=>{})}catch(e){}})();
 </script>
 <script>
 'use strict';
@@ -626,7 +626,7 @@ function xpShow(x){const el=$('xprow');if(!x){el.innerHTML='';return}const o0=lv
     if(k<1)requestAnimationFrame(step);else{n.textContent='+'+x.n+' XP';bar.style.width=p1.toFixed(1)+'%'}};requestAnimationFrame(step)}
 
 // ---------- Burg-Ausbau (dauerhaft für die Season) ----------
-const UPG=[{k:'balls',n:'Mehr Kanonenkugeln',d:'+5 Start-Bälle pro Stufe',max:5,c:[150,400,900,1800,3500],i:'up_balls'},{k:'power',n:'Kanone',d:'+20 % Kugel-Schaden pro Stufe',max:10,c:[200,450,800,1300,2000,5000,9000,15000,25000,40000],i:'up_fire'},{k:'meteor',n:'Meteor-Schmiede',d:'Meteor lädt 15 % schneller pro Stufe',max:4,c:[250,600,1400,3000],i:'ui_portal'}];
+const UPG=[{k:'balls',n:'Mehr Kanonenkugeln',d:'+5 Start-Bälle pro Stufe',max:5,c:[150,400,900,1800,3500],i:'up_balls'},{k:'power',n:'Ball',d:'+20 % Schaden pro Stufe – dein Ball wird stärker',max:10,c:[200,450,800,1300,2000,5000,9000,15000,25000,40000],i:'up_fire'},{k:'meteor',n:'Meteor-Schmiede',d:'Meteor lädt 15 % schneller pro Stufe',max:4,c:[250,600,1400,3000],i:'ui_portal'}];
 // Münzen kommen aus dem Hauptspiel (gleicher Speicher). bb_upd hochsetzen, damit das Hauptspiel diesen Stand als neuesten übernimmt und in die Cloud schickt.
 function coinsGet(){return Math.max(0,Math.floor(+LS.get('bb_coins',0)||0))}
 function coinsSpend(n){const c=coinsGet();if(c<n)return false;LS.set('bb_coins',c-n);try{localStorage.setItem('bb_upd',String(Date.now()))}catch(e){}return true}
