@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>Brick Arena – Season: Bollwerk (Test)</title>
+<title>Brick Arena – Season 1: Die letzte Festung (Test)</title>
 <style>
 @font-face{font-family:Fredoka;src:url(fonts/fredoka-latin.woff2) format('woff2');font-weight:300 700;font-display:swap}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
@@ -179,14 +179,16 @@ canvas{position:absolute;left:50%;top:0;transform:translateX(-50%);touch-action:
 .bu{padding:4px 8px;border-radius:0;background:none;border-style:solid;border-color:transparent;border-width:9px 14px;border-image:url(img/sb/ui_lb_row.webp) 16 24 fill / 9px 14px}
 .bu button{min-width:74px;height:38px;padding:0;border-radius:0;background:none;box-shadow:none;color:#ffd79a;text-shadow:0 1px 2px #000;border-style:solid;border-color:transparent;border-width:7px 15px;border-image:url(img/sb/ui_lb_tab_on.webp) 30 60 fill / 7px 15px}
 .bu button:disabled{background:none;color:#8a7a6a;border-image-source:url(img/sb/ui_lb_tab_off.webp)}
-#sin{position:fixed;inset:0;z-index:100;pointer-events:none;display:flex;align-items:center;justify-content:center;overflow:hidden;background:rgba(8,2,2,1);transition:background .9s .25s}
-#sin img{width:40vmin;height:40vmin;will-change:transform,opacity;backface-visibility:hidden;transform:scale(9) rotate(0deg);filter:drop-shadow(0 0 30px rgba(255,120,30,.9));transition:transform 1.1s cubic-bezier(.15,.6,.3,1),opacity .5s .7s}
-#sin.go{background:rgba(8,2,2,0)}#sin.go img{transform:scale(.05) rotate(-540deg);opacity:0}
+#sin{position:fixed;inset:0;z-index:100;pointer-events:none;display:flex;align-items:center;justify-content:center;overflow:hidden;background:transparent}
+#sin::before{content:'';position:absolute;inset:0;background:#080202;will-change:opacity;transition:opacity .9s .25s}#sin.go::before{opacity:0}
+#sin img{width:40vmin;height:40vmin;will-change:transform,opacity;backface-visibility:hidden;transform:scale(9) rotate(0deg);transition:transform 1.1s cubic-bezier(.15,.6,.3,1),opacity .5s .7s}
+#sin u{position:absolute;width:60vmin;height:60vmin;border-radius:50%;background:radial-gradient(circle,rgba(255,140,40,.75),rgba(255,80,10,.25) 45%,rgba(255,60,0,0) 70%);transform:scale(7);will-change:transform,opacity;transition:transform 1.1s cubic-bezier(.15,.6,.3,1),opacity .5s .6s}#sin.go u{transform:scale(.05);opacity:0}
+#sin.go img{transform:scale(.05) rotate(-540deg);opacity:0}
 </style>
 </head>
 <body>
 <div id="app">
-  <div id="hud"><div id="rib">SEASON · BOLLWERK</div>
+  <div id="hud"><div id="rib">SEASON 1 · DIE LETZTE FESTUNG</div>
     <div class="hl"><div class="wv"><small>Welle</small><b id="hw">1</b></div><div id="lives"></div></div>
     <div id="ring"><svg viewBox="0 0 62 62"><circle class="bg" cx="31" cy="31" r="17.5" fill="none" stroke-width="3.2"/><circle class="fg" id="rfg" cx="31" cy="31" r="17.5" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="110" stroke-dashoffset="0"/></svg><div><b id="ht">40</b><small id="hts">SEK</small></div></div>
     <div class="hl hr"><div class="pt"><img src="img/sb/ui_hud_cannon.webp" alt=""><div><small>Punkte</small><b id="hs">0</b></div></div><small id="hsb" style="margin-top:3px;letter-spacing:.5px;text-transform:none;font-size:10px;color:#f0b766"></small></div>
@@ -195,8 +197,8 @@ canvas{position:absolute;left:50%;top:0;transform:translateX(-50%);touch-action:
   <div id="wrap"><canvas id="c"></canvas><button id="pause">❚❚</button><div id="balls">×10</div><button id="sp" aria-label="Lava-Meteor"><i></i></button></div>
 </div>
 <div id="banner"><b id="bt"></b><small id="bs"></small></div>
-<div id="sin" style="display:none"><img src="img/sb/ui_portal.webp" alt=""></div><script>if(/from=menu/.test(location.search))document.getElementById('sin').style.display='flex'</script>
-<div class="ov" id="ovStart"><div class="card"><h2>Bollwerk</h2><p style="margin:0 0 6px;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:#f0b766">Season-Modus · Testversion</p><div class="intro"><div><img src="img/sb/ui_hud_tower.webp" alt="">Verteidige deine Burg gegen die Stein-Golems</div><div><img src="img/sb/ui_hud_ring.webp" alt="">Halte jede Welle, bis der Countdown abläuft</div><div><img src="img/sb/ui_portal.webp" alt="">Treffer laden den Lava-Meteor auf</div><div><img src="img/sb/mut_boss.webp" alt="">Jede 5. Welle kommt ein Boss aus dem Portal</div></div><div class="stats"><div><small>Season gesamt</small><b id="sTot">0</b></div><div><small>Bester Lauf</small><b id="sBest">0</b></div></div><div class="stn"><b id="sSt">0</b> Münzen</div><button class="btn" id="bStart">Spielen</button><button class="btn sec" id="bBau">🏰 Burg-Shop</button><button class="btn sec" id="bLb">🏆 Season-Rangliste</button><button class="btn sec" id="bBack">Zurück zum Spiel</button></div></div>
+<div id="sin" style="display:none"><u></u><img src="img/sb/ui_portal.webp" alt=""></div><script>if(/from=menu/.test(location.search))document.getElementById('sin').style.display='flex'</script>
+<div class="ov" id="ovStart"><div class="card"><h2>Die letzte Festung</h2><p style="margin:0 0 6px;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:#f0b766">Season 1 · Testversion</p><div class="intro"><div><img src="img/sb/ui_hud_tower.webp" alt="">Verteidige deine Burg gegen die Stein-Golems</div><div><img src="img/sb/ui_hud_ring.webp" alt="">Halte jede Welle, bis der Countdown abläuft</div><div><img src="img/sb/ui_portal.webp" alt="">Treffer laden den Lava-Meteor auf</div><div><img src="img/sb/mut_boss.webp" alt="">Jede 5. Welle kommt ein Boss aus dem Portal</div></div><div class="stats"><div><small>Season gesamt</small><b id="sTot">0</b></div><div><small>Bester Lauf</small><b id="sBest">0</b></div></div><div class="stn"><b id="sSt">0</b> Münzen</div><button class="btn" id="bStart">Spielen</button><button class="btn sec" id="bBau">🏰 Burg-Shop</button><button class="btn sec" id="bLb">🏆 Season-Rangliste</button><button class="btn sec" id="bBack">Zurück zum Spiel</button></div></div>
 <div class="ov" id="ovUp"><div class="card"><h2 id="upH">Welle geschafft!</h2><p id="upP"></p><div id="ups"></div></div></div>
 <div class="ov" id="ovPause"><div class="card"><h2>Pause</h2><button class="btn" id="bRes">Weiter</button><button class="btn sec" id="bQuit">Lauf beenden</button></div></div>
 <div class="ov" id="ovEnd"><div class="card"><h2>Die Burg ist gefallen</h2><p id="eP"></p><div class="stats"><div><small>Punkte</small><b id="eS">0</b></div><div><small>Welle</small><b id="eW">0</b></div><div><small>Bosse</small><b id="eB">0</b></div><div><small>Season gesamt</small><b id="eT">0</b></div></div><div class="xpw" id="xprow"></div><button class="btn" id="bAgain">Nochmal</button><button class="btn sec" id="bBau2">🏰 Burg-Shop</button><button class="btn sec" id="bLb2">🏆 Rangliste</button><button class="btn sec" id="bBack2">Zurück zum Spiel</button></div></div>
@@ -210,7 +212,7 @@ canvas{position:absolute;left:50%;top:0;transform:translateX(-50%);touch-action:
 <div class="ov" id="ovLock"><div class="card"><h2>Seasons</h2><p>Coming soon 👀</p><button class="btn" onclick="location.href='./'">Zum Spiel</button></div></div>
 <script>
 /* Immer die neueste Version: wenn der Browser eine alte season.html aus dem Speicher zeigt, einmal neu laden */
-(function(){const B='SBV_20270101_1942';try{fetch('sb_ver.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();if(v&&v!==B){const k='sb_rl_'+v;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');const u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}}}).catch(()=>{})}catch(e){}})();
+(function(){const B='SBV_20270101_2005';try{fetch('sb_ver.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();if(v&&v!==B){const k='sb_rl_'+v;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');const u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}}}).catch(()=>{})}catch(e){}})();
 </script>
 <script>
 'use strict';
@@ -245,7 +247,8 @@ let mmSrc=null,mmG=null,mmWant=false;
 function mmOn(){mmWant=true;if(!AC||mmSrc||!SB.sb_menu)return;try{if(AC.state==='suspended')AC.resume();mmG=AC.createGain();mmG.connect(AC.destination);mmSrc=AC.createBufferSource();mmSrc.buffer=SB.sb_menu;mmSrc.loop=true;mmSrc.connect(mmG);const t=AC.currentTime;mmG.gain.setValueAtTime(0,t);mmG.gain.linearRampToValueAtTime(.06,t+2.5);mmSrc.start()}catch(e){mmSrc=null}}
 function mmOff(){mmWant=false;if(!mmSrc||!AC)return;const s=mmSrc,g=mmG,t=AC.currentTime;mmSrc=null;try{g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);g.gain.linearRampToValueAtTime(0,t+.8);s.stop(t+.9)}catch(e){}}
 setInterval(()=>{if(mmWant&&!mmSrc&&AC&&SB.sb_menu&&!document.hidden)mmOn()},700);
-addEventListener('pointerdown',()=>{audio();if(st==='menu'||st==='over')mmOn()},{once:false,passive:true});
+['pointerdown','touchend','click','keydown'].forEach(ev=>addEventListener(ev,()=>{audio();try{if(AC&&AC.state==='suspended')AC.resume()}catch(e){}if(st==='menu'||st==='over')mmOn()},{passive:true}));
+try{audio();if(AC&&AC.state==='suspended')AC.resume().catch(()=>{})}catch(e){}
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&mmSrc){const w=mmWant;mmOff();mmWant=w}});
 function cdSound(){if(st!=='play'){return}const t=tLeft;if(t<=10&&t>0)musOn();const sc=Math.ceil(t);if(sc>=1&&sc<=5&&sc!==lastBeep){lastBeep=sc;beep(sc===1)}if(sc>5)lastBeep=0}
 function tick(f,vol){if(!AC)return;const n=performance.now();if(n-(SG.t||0)<35)return;SG.t=n;const o=AC.createOscillator(),g=AC.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(vol||.05,AC.currentTime);g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+.07);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+.08)}
@@ -272,7 +275,8 @@ let BGI=Q.get('bg')!=null?(+Q.get('bg')||0):LS.get('ba_sb_bg',2);if(!(BGI>=0&&BG
 const MAPS=[{k:'lava',n:'Lava-Brücke',img:'bg2c',col:[255,120,40],lava:1},{k:'eis',n:'Eis-Festung',img:'bg_eis',col:[90,190,255]},{k:'schatten',n:'Schattenwald',img:'bg_schatten',col:[170,90,255]},{k:'himmel',n:'Himmelsburg',img:'bg_himmel',col:[255,205,110]}];
 let MAPI=0;const MP=()=>MAPS[MAPI];
 const SBI=['bg'+BGI,...(BGI===2?[].concat(...MAPS.map(m=>[0,1,2].map(i=>m.img+i))):[]),'ui_cannon2','ui_portal','ball_sb','castle0','castle1','castle2','boss0','boss1','boss2','boss3','en_kiesel','en_wache','en_flitzer','en_tnt','en_schild','en_heiler','en_spalter','en_koloss'];
-SBI.forEach(k=>{const i=new Image();i.onload=()=>{if(k.startsWith('bg')||k.startsWith('castle')){if(VW)fit()}};i.src='img/sb/'+k+'.webp';IM[k]=i});
+let _fitT=0;const fitSoon=()=>{clearTimeout(_fitT);_fitT=setTimeout(()=>{if(VW)fit()},120)};const _late=/from=menu/.test(location.search)?1400:0;
+SBI.forEach(k=>{const i=new Image();IM[k]=i;i.onload=()=>{if(k.startsWith('bg')||k.startsWith('castle'))fitSoon()};const ld=()=>{i.src='img/sb/'+k+'.webp'};if(_late&&/^bg_(eis|schatten|himmel)/.test(k))setTimeout(ld,_late);else ld()});
 const ok=k=>IM[k]&&IM[k].complete&&IM[k].naturalWidth>0;
 
 // ---------- Gegner ----------
@@ -648,7 +652,7 @@ async function netRunEnd(fin){try{const run=runP?await runP:null;runP=null;if(!r
 async function netSync(){const d=await NET('ba_sb_state',{kind:'p'});if(!d)return;LBD.p=d;const su=d.up||{},u=upState();let ch=false;for(const k in su){if((+su[k]||0)>(u.u[k]||0)){u.u[k]=+su[k];ch=true}}if(ch)LS.set('ba_sb_up',u);const mine=UPG.some(g=>(u.u[g.k]||0)>(+su[g.k]||0));if(mine)NET('ba_sb_up_set',{u:u.u});if(d.total>LS.get('ba_sb_tot',0))LS.set('ba_sb_tot',+d.total);try{$('sTot').textContent=nf(LS.get('ba_sb_tot',0))}catch(e){}}
 setTimeout(netSync,600);
 addEventListener('storage',e=>{if(e.key==='bb_coins'){try{menuSt()}catch(_){}try{if($('ovBau').classList.contains('on'))showBau()}catch(_){}try{if($('ovRoll').classList.contains('on'))rxUi()}catch(_){}}});addEventListener('pageshow',()=>{try{menuSt()}catch(_){}});
-async function showLb(){const kind=lbKind;$('ovLb').classList.add('on');if(!LBD[kind]){$('lbBox').innerHTML='<div class="lbh"><div class="rib">SEASON 1 · BOLLWERK</div><h2>Rangliste</h2><div class="cd">lädt …</div></div><button class="lbx" id="lbClose">Schließen</button>';$('lbClose').onclick=()=>$('ovLb').classList.remove('on');const d=await NET('ba_sb_state',{kind});if(kind!==lbKind)return;if(!d){$('lbBox').querySelector('.cd').textContent='Keine Verbindung – bitte später nochmal';return}LBD[kind]=d;setTimeout(()=>{delete LBD[kind]},30000)}renderLb(LBD[kind])}
+async function showLb(){const kind=lbKind;$('ovLb').classList.add('on');if(!LBD[kind]){$('lbBox').innerHTML='<div class="lbh"><div class="rib">SEASON 1 · DIE LETZTE FESTUNG</div><h2>Rangliste</h2><div class="cd">lädt …</div></div><button class="lbx" id="lbClose">Schließen</button>';$('lbClose').onclick=()=>$('ovLb').classList.remove('on');const d=await NET('ba_sb_state',{kind});if(kind!==lbKind)return;if(!d){$('lbBox').querySelector('.cd').textContent='Keine Verbindung – bitte später nochmal';return}LBD[kind]=d;setTimeout(()=>{delete LBD[kind]},30000)}renderLb(LBD[kind])}
 function renderLb(D){const fmt=v=>lbKind==='w'?'Welle '+v:nf(v);const rows=(D.top||[]).map(r=>({n:r.n,v:+r.v||0,fr:FRM[r.fr]?r.fr:'',em:r.em?String(r.em).replace(/[^a-z]/g,''):'',me:!!r.me}));
   const M=me();const mv=lbKind==='w'?(+D.bw||0):(+D.total||0);M.v=mv;const myRank=D.rank||null;const mine=rows.find(r=>r.me);if(mine){mine.fr=M.fr||mine.fr;mine.em=M.em||mine.em}
   const pod=(r,i)=>'<span class="av" style="--c:transparent;--r:url(img/sb/ui_av'+(i+1)+'.webp)">'+pav(r.n,r.fr,i===0?44:36,r.em)+'</span>';
@@ -656,7 +660,7 @@ function renderLb(D){const fmt=v=>lbKind==='w'?'Welle '+v:nf(v);const rows=(D.to
   const list=rows.slice(3,50).map((r,k)=>{const i=k+3;return '<div class="r'+(i<10?' t10':'')+(r.me?' mine':'')+'"><span class="n">'+(i+1)+'</span>'+pav(r.n,r.fr,32,r.em)+'<span class="nm">'+esc(r.n)+'</span><span class="p">'+fmt(r.v)+'</span></div>'}).join('');
   const MS=[[100000,'Emblem „Verteidiger“'],[500000,'Titel „Mauerbrecher“'],[1000000,'Kanonen-Skin']];const tot=+D.total||0;const nx=MS.find(m=>tot<m[0])||MS[2];const prev=MS[MS.indexOf(nx)-1];const lo=prev?prev[0]:0;const pc=Math.min(100,Math.max(0,(tot-lo)/(nx[0]-lo)*100));
   const end=D.season&&D.season.end?+D.season.end:SEASON_END;
-  $('lbBox').innerHTML='<div class="lbh"><div class="rib">SEASON 1 · BOLLWERK</div><h2>Rangliste</h2><div class="cd">⏳ endet in <b>'+fmtLeft(end-Date.now())+'</b> · '+nf(D.n||rows.length)+' Verteidiger</div></div>'+
+  $('lbBox').innerHTML='<div class="lbh"><div class="rib">SEASON 1 · DIE LETZTE FESTUNG</div><h2>Rangliste</h2><div class="cd">⏳ endet in <b>'+fmtLeft(end-Date.now())+'</b> · '+nf(D.n||rows.length)+' Verteidiger</div></div>'+
    '<div class="tabs"><button data-k="p" class="'+(lbKind==='p'?'on':'')+'">Gesamtpunkte</button><button data-k="w" class="'+(lbKind==='w'?'on':'')+'">Beste Welle</button></div>'+
    '<div class="pod">'+p(1)+p(0)+p(2)+'</div>'+
    '<div class="rw"><div>👑 <b>Platz 1</b> Titel + animierter Rahmen</div><div>🥇 <b>Top 3</b> Gold-Rahmen</div><div>🏅 <b>Top 10</b> Season-Rahmen</div><div>🛡️ <b>Top 50</b> Season-Emblem</div></div>'+
@@ -666,7 +670,7 @@ function renderLb(D){const fmt=v=>lbKind==='w'?'Welle '+v:nf(v);const rows=(D.to
    '<button class="lbx" id="lbClose">Schließen</button>';
   [...$('lbBox').querySelectorAll('.tabs button')].forEach(b=>b.onclick=()=>{lbKind=b.dataset.k;showLb()});$('lbClose').onclick=()=>$('ovLb').classList.remove('on');const mr=$('lbBox').querySelector('.r.mine');if(mr)mr.scrollIntoView({block:'center'})}
 $('bLb').onclick=$('bLb2').onclick=()=>showLb();
-function menu(){mmWant=true;if(/from=menu/.test(location.search)&&!menu._d){menu._d=1;const f=$('sin');f.style.display='flex';requestAnimationFrame(()=>requestAnimationFrame(()=>f.classList.add('go')));setTimeout(()=>f.remove(),1500);try{history.replaceState(null,'',location.pathname+'?k=burg')}catch(e){}}menuSt();$('sTot').textContent=nf(LS.get('ba_sb_tot',0));$('sBest').textContent=nf(LS.get('ba_sb_best',0));$('ovStart').classList.add('on')}
+function menu(){mmWant=true;if(/from=menu/.test(location.search)&&!menu._d){menu._d=1;const f=$('sin');f.style.display='flex';let gone=0;const goIn=()=>{if(gone)return;gone=1;requestAnimationFrame(()=>requestAnimationFrame(()=>f.classList.add('go')));setTimeout(()=>f.remove(),1500)};const pi=f.querySelector('img');Promise.all([pi&&pi.decode?pi.decode().catch(()=>{}):0,document.readyState==='complete'?0:new Promise(r=>addEventListener('load',r,{once:true}))]).then(goIn);setTimeout(goIn,900);try{history.replaceState(null,'',location.pathname+'?k=burg')}catch(e){}}menuSt();$('sTot').textContent=nf(LS.get('ba_sb_tot',0));$('sBest').textContent=nf(LS.get('ba_sb_best',0));$('ovStart').classList.add('on')}
 
 // ---------- Schleife ----------
 let last=performance.now();
