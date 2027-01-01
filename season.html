@@ -236,7 +236,7 @@ canvas{position:absolute;left:50%;top:0;transform:translateX(-50%);touch-action:
 <div class="ov" id="ovLock"><div class="card"><h2>Seasons</h2><p>Coming soon 👀</p><button class="btn" onclick="location.href='./'">Zum Spiel</button></div></div>
 <script>
 /* Immer die neueste Version: wenn der Browser eine alte season.html aus dem Speicher zeigt, einmal neu laden */
-(function(){const B='SBV_20270101_2135';try{fetch('sb_ver.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();if(v&&v!==B){const k='sb_rl_'+v;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');const u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}}}).catch(()=>{})}catch(e){}})();
+(function(){const B='SBV_20270101_2205';try{fetch('sb_ver.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();if(v&&v!==B){const k='sb_rl_'+v;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');const u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}}}).catch(()=>{})}catch(e){}})();
 </script>
 <script>
 'use strict';
@@ -529,7 +529,7 @@ function update(dt){if(st!=='play'&&st!=='clear'){upFx(dt);return}
   // Salve
   if(queue>0){qT-=dt;while(queue>0&&qT<=0){launch();queue--;qT+=.055}}
   if(balls.length){volT+=dt}
-  const bs=volT>3?Math.min(2.2,1+(volT-3)*.35):1;const grav=volT>5?Math.min(14,(volT-5)*4):0;
+  const bs=volT>1.5?Math.min(3,1+(volT-1.5)*.5):1;const grav=volT>2.5?Math.min(24,(volT-2.5)*7):0;if(volT>9&&balls.length){for(const b of balls)burst(b.x,b.y,'#ffb03a',2);balls.length=0}
   // Bälle
   const R=.13;for(const b of balls.slice()){if(grav)b.vy+=grav*dt;let steps=Math.ceil(Math.hypot(b.vx,b.vy)*dt*bs/.1);const sdt=dt*bs/steps;for(let s=0;s<steps;s++){b.x+=b.vx*sdt;b.y+=b.vy*sdt;
       if(b.x<R+.28){b.x=R+.28;b.vx=Math.abs(b.vx)}if(b.x>FW-R-.28){b.x=FW-R-.28;b.vx=-Math.abs(b.vx)}if(b.y<R){b.y=R;b.vy=Math.abs(b.vy)}
