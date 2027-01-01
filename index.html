@@ -1643,7 +1643,7 @@ body:has(.ov.on:not(#start)) #start *,body:has(.ov.on:not(#start)) #start::befor
 </style>
 </head>
 <body>
-<div id="boot" style="position:fixed;inset:0;z-index:99999;background:#0a0f2c;touch-action:none;cursor:pointer"><canvas style="display:block;width:100%;height:100%"></canvas></div><script src="js/boot.js?v=1.52.4"></script><script>/* 1.27: Fehler automatisch melden (max. 5 pro Besuch) */(function(){let n=0;const seen={};function rep(m,s,l){try{m=String(m||'');if(!m||/^Script error/.test(m)||n>=5)return;const k=m+'|'+l;if(seen[k])return;seen[k]=1;n++;const go=()=>window.BA_NET&&window.BA_NET.logErr?window.BA_NET.logErr(m,String(s||'').split('/').pop(),l,window.BA_VERSION):setTimeout(go,3000);setTimeout(go,500)}catch(e){}}
+<div id="boot" style="position:fixed;inset:0;z-index:99999;background:#0a0f2c;touch-action:none;cursor:pointer"><canvas style="display:block;width:100%;height:100%"></canvas></div><script src="js/boot.js?v=1.52.5"></script><script>/* 1.27: Fehler automatisch melden (max. 5 pro Besuch) */(function(){let n=0;const seen={};function rep(m,s,l){try{m=String(m||'');if(!m||/^Script error/.test(m)||n>=5)return;const k=m+'|'+l;if(seen[k])return;seen[k]=1;n++;const go=()=>window.BA_NET&&window.BA_NET.logErr?window.BA_NET.logErr(m,String(s||'').split('/').pop(),l,window.BA_VERSION):setTimeout(go,3000);setTimeout(go,500)}catch(e){}}
 addEventListener('error',e=>{if(e&&e.message)rep(e.message,e.filename,e.lineno)});addEventListener('unhandledrejection',e=>{const r=e&&e.reason;rep('Promise: '+(r&&(r.message||r))||'?','',0)})})();</script>
 
 <div id="app">
@@ -1682,9 +1682,9 @@ addEventListener('error',e=>{if(e&&e.message)rep(e.message,e.filename,e.lineno)}
   </div>
 </div>
 </div>
-<script>window.BA_VERSION="1.52.4";</script>
-<script src="js/gl.js?v=1.52.4"></script>
-<script src="js/cloud.js?v=1.52.4"></script>
+<script>window.BA_VERSION="1.52.5";</script>
+<script src="js/gl.js?v=1.52.5"></script>
+<script src="js/cloud.js?v=1.52.5"></script>
 <script>
 (()=>{
 const COLS=8,ROWS=11,C=document.getElementById('c');let X=C.getContext('2d');
@@ -2567,7 +2567,7 @@ function showArenaEnd(){const st=standings();{const top=st.slice(0,3),ord=[1,0,2
 function syncSeg(){setTimeout(()=>{try{if(party)partyUI()}catch(e){}},0);renderBoard();pane('play');renderProf();document.querySelectorAll('.seg').forEach(b=>b.classList.toggle('on',b.dataset.m?b.dataset.m===mode:b.dataset.d===diff));
   $('dtabs').style.display='none';$('lbt').style.display=$('lb').style.display='';
   const sv0=LS.get('bb_save',null),sv=sv0&&(sv0.round>1||sv0.score>0||sv0.cont)?sv0:null;$('resume').style.display=(mode==='solo'&&sv)?'':'none';if(sv)$('resume').textContent='▶ Weiter · Runde '+sv.round+' · '+sv.score+' Pkt';$('go').textContent=(mode==='solo'&&sv)?'Neues Spiel':'Spielen';try{goPot()}catch(e){}$('cs').innerHTML='<i class="coin"></i>'+coins+' Münzen';
-  $('start').classList.toggle('ssv',ssnPeek);if(ssnPeek){$('hint').innerHTML='<i class="sst1">Die Arena war erst der Anfang \u2026</i><b class="sst2">Echte Champions. Echte Belohnungen. Bald.</b>';$('hint').classList.add('ssh');document.querySelectorAll('#mtabs .seg').forEach(b=>b.classList.toggle('on',b.id==='segS'));const sT=(()=>{try{return localStorage.getItem('ba_st')==='1'}catch(e){return false}})();if(sT){$('hint').innerHTML='<i class="sst1">Season 1 · Bollwerk</i><b class="sst2">Verteidige deine Burg gegen die Stein-Golems</b>';$('go').classList.remove('ssoff');$('go').textContent='Spielen'}else $('go').classList.add('ssoff');$('start').classList.add('ssp');return}$('start').classList.remove('ssp');$('hint').classList.remove('ssh');$('go').classList.remove('ssoff');$('segS').classList.remove('on');
+  $('start').classList.toggle('ssv',ssnPeek);if(ssnPeek){$('hint').innerHTML='<i class="sst1">Die Arena war erst der Anfang \u2026</i><b class="sst2">Echte Champions. Echte Belohnungen. Bald.</b>';$('hint').classList.add('ssh');document.querySelectorAll('#mtabs .seg').forEach(b=>b.classList.toggle('on',b.id==='segS'));const sT=(()=>{try{return localStorage.getItem('ba_st')==='1'}catch(e){return false}})();if(sT){$('hint').innerHTML='<i class="sst1">Season 1 · Bollwerk</i><b class="sst2">Verteidige deine Burg gegen die Stein-Golems</b>';$('go').classList.remove('ssoff');$('go').textContent='Spielen'}else $('go').classList.add('ssoff');$('resume').style.display='none';$('start').classList.add('ssp');return}$('start').classList.remove('ssp');$('hint').classList.remove('ssh');$('go').classList.remove('ssoff');$('segS').classList.remove('on');
   if(mode==='arena'){let sl='';try{sl='<span class="shint">'+gi('trophy',13)+' Saison '+seasonNo()+' · endet in '+fmtD(seasonEnd()-Date.now())+'</span>'}catch(e){}let dl='';try{dl=decLine()}catch(e){}$('hint').innerHTML='Du gegen 9 Gegner deiner Liga ('+esc(curLg())+') · mit Mutator'+(sl?'<br>'+sl:'')+(dl?'<br><span class="shint dcl">'+dl+'</span>':'')/* 1.50: Maps wandern in den Arena-Reiter, „Zu zweit“ unter den SPIELEN-Knopf */;{const cl=$('coopl');if(cl)cl.innerHTML=party?'':'<span class="coop" data-coop="1"><img src="img/ic_duo.webp" alt="">Neu: Zu zweit spielen \u2013 Freund einladen</span>'}}else{$('hint').textContent='Allein auf Rekordjagd · wird automatisch gespeichert';const cl=$('coopl');if(cl)cl.innerHTML=''}}
 let ssnPeek=false;
 document.querySelectorAll('.seg').forEach(b=>b.onclick=()=>{if(b.id==='segS'){ssnPeek=true;try{if(localStorage.getItem('ba_st')==='1')sgoPre()}catch(e){}try{sfx('ui')}catch(e){}syncSeg();return}ssnPeek=false;if(b.dataset.m)mode=b.dataset.m;if(b.dataset.d)diff=b.dataset.d;LS.set('bb_mode',mode);LS.set('bb_diff',diff);syncSeg()});
@@ -2609,7 +2609,10 @@ function mkQ(cat,used){const pool=QDEF.filter(d=>!used.includes(d.k)&&(cat==='x'
 function qInit(){if(!Array.isArray(qs)||qs.length!==3){const u=[];qs=['s','x','a'].map(c=>{const q=mkQ(c,u);u.push(q.k);return q});qSave()}}
 function qSave(){clearTimeout(qT);qT=setTimeout(qFlush,800)}
 function qFlush(){clearTimeout(qT);if(qs)LS.set('bb_quests',qs)}
-function flushAll(){qFlush();try{clearTimeout(idbT);idbSave()}catch(e){}clearTimeout(stT);LS.set('bb_stats',stats);if(cloudOK){clearTimeout(cloudT);cloudPush()}}
+function flushAll(){syncLS();qFlush();try{clearTimeout(idbT);idbSave()}catch(e){}clearTimeout(stT);LS.set('bb_stats',stats);if(cloudOK){clearTimeout(cloudT);cloudPush()}}
+/* 1.52.5: Münzen/XP aus anderen Tabs oder aus Bollwerk (season.html) übernehmen, bevor dieser Tab alte Werte zurückschreibt */
+function syncLS(){try{const c=LS.get('bb_coins',coins);if(typeof c==='number'&&c!==coins){coins=c;try{coinUI()}catch(e){}try{renderShop()}catch(e){}}const st=LS.get('bb_stats',null);if(st&&typeof st==='object'){let ch=false;if((st.xp||0)>(stats.xp||0)){stats.xp=st.xp;ch=true}if((st.g_sb||0)>(stats.g_sb||0)){stats.g_sb=st.g_sb;ch=true}if(ch){try{renderProf()}catch(e){}try{profSync()}catch(e){}}}}catch(e){}}
+addEventListener('storage',e=>{if(e.key==='bb_coins'||e.key==='bb_stats')syncLS()});addEventListener('pageshow',syncLS);document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncLS()});
 addEventListener('pagehide',flushAll);document.addEventListener('visibilitychange',()=>{if(document.hidden)flushAll()});
 function qDot(){const e=$('qdot');let d=false;try{d=!!dailyNext()||roadReady().length>0||achReady()}catch(_){}if(e)e.style.display=(d||(qs&&qs.some(q=>q.st===1)))?'block':'none'}
 function qDone(q){q.st=1;qNew.push(q);toast(gi('gift',18)+' Belohnung bereit: '+esc(qText(q)));sfx('pick');qDot()}

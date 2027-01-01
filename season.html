@@ -210,7 +210,7 @@ canvas{position:absolute;left:50%;top:0;transform:translateX(-50%);touch-action:
 <div class="ov" id="ovLock"><div class="card"><h2>Seasons</h2><p>Coming soon 👀</p><button class="btn" onclick="location.href='./'">Zum Spiel</button></div></div>
 <script>
 /* Immer die neueste Version: wenn der Browser eine alte season.html aus dem Speicher zeigt, einmal neu laden */
-(function(){const B='SBV_20270101_1930';try{fetch('sb_ver.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();if(v&&v!==B){const k='sb_rl_'+v;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');const u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}}}).catch(()=>{})}catch(e){}})();
+(function(){const B='SBV_20270101_1940';try{fetch('sb_ver.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();if(v&&v!==B){const k='sb_rl_'+v;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');const u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}}}).catch(()=>{})}catch(e){}})();
 </script>
 <script>
 'use strict';
@@ -231,7 +231,7 @@ const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.par
 const nf=n=>Math.round(n).toLocaleString('de-DE');
 
 // ---------- Sound ----------
-let AC=null;const SB={},SN=['stone','tnt','plus1','plus5','levelup','lose','start','final','out','coin','rocket','found','sb_music','finale2','sb_hit','sb_crumble','sb_boom','sb_whoosh','sb_horn','sb_roar'],SG={};
+let AC=null;const SB={},SN=['stone','tnt','plus1','plus5','levelup','lose','start','final','out','coin','rocket','found','sb_music','finale2','sb_hit','sb_crumble','sb_boom','sb_whoosh','sb_horn','sb_roar','sb_menu'],SG={};
 function audio(){if(AC)return;try{AC=new (window.AudioContext||window.webkitAudioContext)();SN.forEach(k=>fetch('snd/'+k+'.mp3').then(r=>r.arrayBuffer()).then(b=>AC.decodeAudioData(b)).then(d=>SB[k]=d).catch(()=>{}))}catch(e){}}
 function sfx(k,vol,gap){if(!AC)return;const n=performance.now();if(n-(SG[k]||0)<(gap||60))return;SG[k]=n;if(AC.state==='suspended')AC.resume();const b=SB[k];if(!b)return;const s=AC.createBufferSource(),g=AC.createGain();g.gain.value=vol==null?.6:vol;s.buffer=b;s.connect(g).connect(AC.destination);s.start()}
 // Schluss-Countdown: leise Musik ab 10 s, Piepen bei 5..1 (wie Arena)
@@ -240,6 +240,13 @@ function tone(f,d,type,vol,dl){if(!AC)return;const t=AC.currentTime+(dl||0),o=AC
 function beep(last){if(last){tone(1318.5,.34,'sine',.028);tone(1975.5,.3,'sine',.01)}else{tone(880,.08,'sine',.022);tone(1760,.05,'sine',.006)}}
 function musOn(){if(!AC||musSrc)return;const b=SB.sb_music||SB.finale2;if(!b)return;try{if(AC.state==='suspended')AC.resume();musG=AC.createGain();musG.connect(AC.destination);musSrc=AC.createBufferSource();musSrc.buffer=b;musSrc.loop=true;musSrc.connect(musG);const t=AC.currentTime;musG.gain.setValueAtTime(0,t);musG.gain.linearRampToValueAtTime(SB.sb_music?.11:.08,t+1.6);musSrc.start()}catch(e){musSrc=null}}
 function musOff(fast){if(!musSrc||!AC)return;const s=musSrc,g=musG,t=AC.currentTime;musSrc=null;try{g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);g.gain.linearRampToValueAtTime(0,t+(fast?.25:1.2));s.stop(t+(fast?.3:1.3))}catch(e){}}
+// Menü-Musik (leise, nur in den Menüs, startet nach dem ersten Tippen)
+let mmSrc=null,mmG=null,mmWant=false;
+function mmOn(){mmWant=true;if(!AC||mmSrc||!SB.sb_menu)return;try{if(AC.state==='suspended')AC.resume();mmG=AC.createGain();mmG.connect(AC.destination);mmSrc=AC.createBufferSource();mmSrc.buffer=SB.sb_menu;mmSrc.loop=true;mmSrc.connect(mmG);const t=AC.currentTime;mmG.gain.setValueAtTime(0,t);mmG.gain.linearRampToValueAtTime(.06,t+2.5);mmSrc.start()}catch(e){mmSrc=null}}
+function mmOff(){mmWant=false;if(!mmSrc||!AC)return;const s=mmSrc,g=mmG,t=AC.currentTime;mmSrc=null;try{g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);g.gain.linearRampToValueAtTime(0,t+.8);s.stop(t+.9)}catch(e){}}
+setInterval(()=>{if(mmWant&&!mmSrc&&AC&&SB.sb_menu&&!document.hidden)mmOn()},700);
+addEventListener('pointerdown',()=>{audio();if(st==='menu'||st==='over')mmOn()},{once:false,passive:true});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&mmSrc){const w=mmWant;mmOff();mmWant=w}});
 function cdSound(){if(st!=='play'){return}const t=tLeft;if(t<=10&&t>0)musOn();const sc=Math.ceil(t);if(sc>=1&&sc<=5&&sc!==lastBeep){lastBeep=sc;beep(sc===1)}if(sc>5)lastBeep=0}
 function tick(f,vol){if(!AC)return;const n=performance.now();if(n-(SG.t||0)<35)return;SG.t=n;const o=AC.createOscillator(),g=AC.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(vol||.05,AC.currentTime);g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+.07);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+.08)}
 function boom(){if(!AC)return;const l=AC.sampleRate*.5,b=AC.createBuffer(1,l,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<l;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/l,2.2);const s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();f.type='lowpass';f.frequency.value=420;g.gain.value=.9;s.buffer=b;s.connect(f).connect(g).connect(AC.destination);s.start()}
@@ -431,7 +438,7 @@ function enemySprite(t,w,h,boss){const key=(boss?'B'+boss.n:t)+'|'+w+'|'+h;let c
   c._p=pad;ESC.set(key,c);return c}
 
 // ---------- Spiel-Logik ----------
-function reset(){volN=0;volGold=false;wave=1;lives=maxL();score=0;nBalls=12+5*upL('balls');bossN=0;kills=0;en=[];balls=[];parts=[];drops=[];pops=[];fire=[];shocks=[];U={};queue=0;inv=0;castleHit=0;bossObj=null;CHG=0;MET=[];DEB=[];DUST=[];bgFade=0;hudL=-1;spUi();if(RX.sh){U.shield=1;setTimeout(()=>banner('Start-Extras aktiv','Schutzschild bereit',0,1400),1900)}RX={};hudL=-1;startWave()}
+function reset(){mmOff();volN=0;volGold=false;wave=1;lives=maxL();score=0;nBalls=12+5*upL('balls');bossN=0;kills=0;en=[];balls=[];parts=[];drops=[];pops=[];fire=[];shocks=[];U={};queue=0;inv=0;castleHit=0;bossObj=null;CHG=0;MET=[];DEB=[];DUST=[];bgFade=0;hudL=-1;spUi();if(RX.sh){U.shield=1;setTimeout(()=>banner('Start-Extras aktiv','Schutzschild bereit',0,1400),1900)}RX={};hudL=-1;startWave()}
 function startWave(){perfect=true;spawnAcc=.6;tMax=tLeft=countdown(wave);if(isBoss(wave)){const bn=bossNo(wave),b=BOSS[(bn-1)%4],cyc=Math.floor((bn-1)/4);const hp=Math.round((nBalls*9+base()*4)*(1+.35*cyc)*(hasM('riesen')?1.3:1));PH=1.6;const px=PORT?(PORT.x-OX)/S:FW/2,py=PORT?(PORT.y+PORT.h*.5)/S:-.2;bossObj={boss:b,x:clamp(px-1.3,0,FW-2.6),y:Math.max(-2.4,py-2.2),w:2.6,h:2.2,hp,max:hp,vy:.2*speedMul(),t:0,ph:0,hT:0,ev:b.ev||0,evT:b.ev||0,rot:0,id:Math.random(),intro:BINT};en.push(bossObj);PH=2.5;shake=Math.max(shake,.35);banner('BOSS: '+b.n,'Besiege ihn, bevor er die Burg erreicht!',1);growl();setTimeout(()=>sfx('final',.5),500)}else{PH=Math.max(PH,1);banner('WELLE '+wave,wave===1?'Halte die Burg '+tMax+' Sekunden!':'Halte '+tMax+' Sekunden durch',0);horn()}st='play';hud()}
 function spawn(t){PH=Math.min(1.6,PH+.12);const T=TY[t],w=t==='koloss'?1.5:.92,h=t==='koloss'?1.2:.9,hp=Math.max(1,Math.round(base()*T.hp*rnd(.85,1.15)));const e={t,x:rnd(.35,FW-.35-w),y:-h-rnd(0,.6),w,h,hp,max:hp,vy:.85*T.sp*speedMul()*rnd(.9,1.1),ph:Math.random()*6,chain:T.chain?Math.round(6+wave/2):0,hT:0,id:Math.random()};
   for(let k=0;k<6;k++){if(!en.some(o=>Math.abs(o.x-e.x)<w&&Math.abs(o.y-e.y)<h))break;e.x=rnd(.35,FW-.35-w)}
@@ -469,7 +476,7 @@ function showUps(){if(st!=='clear')return;const pool=UPS.filter(u=>!(u.min&&wave
   [...$('ups').children].forEach(b=>b.onclick=()=>{const u=pick[+b.dataset.i];apply(u);$('ovUp').classList.remove('on');sfx('coin',.5);wave++;startWave()});$('ovUp').classList.add('on');window.__ups=pick}
 function apply(u){if(u.k==='balls')nBalls+=5;else if(u.k==='slow')U.slow=1;else if(u.k==='mag')U.mag=1;else if(u.k==='maurer')lives=Math.min(maxL(),lives+1);else if(u.k==='shield')U.shield=1;else U[u.k]=1;hud()}
 function gameOver(){st='over';musOff(1);sfx('lose',.8);const fin=Math.round(score*MULT);netRunEnd(fin);const XR=xpGive(Math.min(300,15+wave*6+bossN*10));const tot=LS.get('ba_sb_tot',0)+fin,best=Math.max(LS.get('ba_sb_best',0),fin);LS.set('ba_sb_tot',tot);LS.set('ba_sb_best',best);LS.set('ba_sb_runs',LS.get('ba_sb_runs',0)+1);LS.set('ba_sb_bw',Math.max(LS.get('ba_sb_bw',0),wave));
-  $('eS').textContent=nf(fin);$('eW').textContent=wave;$('eB').textContent=bossN;$('eT').textContent=nf(tot);$('eP').textContent=fin>=best&&fin>0?'🏆 Neuer bester Lauf!':'Bester Lauf: '+nf(best);setTimeout(()=>{$('ovEnd').classList.add('on');xpShow(XR)},1400)}
+  $('eS').textContent=nf(fin);$('eW').textContent=wave;$('eB').textContent=bossN;$('eT').textContent=nf(tot);$('eP').textContent=fin>=best&&fin>0?'🏆 Neuer bester Lauf!':'Bester Lauf: '+nf(best);setTimeout(()=>{$('ovEnd').classList.add('on');xpShow(XR);mmOn()},1400)}
 
 // ---------- Update ----------
 let slowT=0;const BINT=2;
@@ -640,6 +647,7 @@ function netRunStart(){runP=NET('ba_sb_start')}
 async function netRunEnd(fin){try{const run=runP?await runP:null;runP=null;if(!run)return;const r=await NET('ba_sb_submit',{run,s:fin,w:wave,m:MULT,b:bossN});if(r&&r.ok){LS.set('ba_sb_tot',Math.max(LS.get('ba_sb_tot',0),+r.total||0));LBD={};menuSt()}}catch(e){}}
 async function netSync(){const d=await NET('ba_sb_state',{kind:'p'});if(!d)return;LBD.p=d;const su=d.up||{},u=upState();let ch=false;for(const k in su){if((+su[k]||0)>(u.u[k]||0)){u.u[k]=+su[k];ch=true}}if(ch)LS.set('ba_sb_up',u);const mine=UPG.some(g=>(u.u[g.k]||0)>(+su[g.k]||0));if(mine)NET('ba_sb_up_set',{u:u.u});if(d.total>LS.get('ba_sb_tot',0))LS.set('ba_sb_tot',+d.total);try{$('sTot').textContent=nf(LS.get('ba_sb_tot',0))}catch(e){}}
 setTimeout(netSync,600);
+addEventListener('storage',e=>{if(e.key==='bb_coins'){try{menuSt()}catch(_){}try{if($('ovBau').classList.contains('on'))showBau()}catch(_){}try{if($('ovRoll').classList.contains('on'))rxUi()}catch(_){}}});addEventListener('pageshow',()=>{try{menuSt()}catch(_){}});
 async function showLb(){const kind=lbKind;$('ovLb').classList.add('on');if(!LBD[kind]){$('lbBox').innerHTML='<div class="lbh"><div class="rib">SEASON 1 · BOLLWERK</div><h2>Rangliste</h2><div class="cd">lädt …</div></div><button class="lbx" id="lbClose">Schließen</button>';$('lbClose').onclick=()=>$('ovLb').classList.remove('on');const d=await NET('ba_sb_state',{kind});if(kind!==lbKind)return;if(!d){$('lbBox').querySelector('.cd').textContent='Keine Verbindung – bitte später nochmal';return}LBD[kind]=d;setTimeout(()=>{delete LBD[kind]},30000)}renderLb(LBD[kind])}
 function renderLb(D){const fmt=v=>lbKind==='w'?'Welle '+v:nf(v);const rows=(D.top||[]).map(r=>({n:r.n,v:+r.v||0,fr:FRM[r.fr]?r.fr:'',em:r.em?String(r.em).replace(/[^a-z]/g,''):'',me:!!r.me}));
   const M=me();const mv=lbKind==='w'?(+D.bw||0):(+D.total||0);M.v=mv;const myRank=D.rank||null;const mine=rows.find(r=>r.me);if(mine){mine.fr=M.fr||mine.fr;mine.em=M.em||mine.em}
@@ -658,7 +666,7 @@ function renderLb(D){const fmt=v=>lbKind==='w'?'Welle '+v:nf(v);const rows=(D.to
    '<button class="lbx" id="lbClose">Schließen</button>';
   [...$('lbBox').querySelectorAll('.tabs button')].forEach(b=>b.onclick=()=>{lbKind=b.dataset.k;showLb()});$('lbClose').onclick=()=>$('ovLb').classList.remove('on');const mr=$('lbBox').querySelector('.r.mine');if(mr)mr.scrollIntoView({block:'center'})}
 $('bLb').onclick=$('bLb2').onclick=()=>showLb();
-function menu(){if(/from=menu/.test(location.search)&&!menu._d){menu._d=1;const f=$('sin');f.style.display='flex';requestAnimationFrame(()=>requestAnimationFrame(()=>f.classList.add('go')));setTimeout(()=>f.remove(),1500);try{history.replaceState(null,'',location.pathname+'?k=burg')}catch(e){}}menuSt();$('sTot').textContent=nf(LS.get('ba_sb_tot',0));$('sBest').textContent=nf(LS.get('ba_sb_best',0));$('ovStart').classList.add('on')}
+function menu(){mmWant=true;if(/from=menu/.test(location.search)&&!menu._d){menu._d=1;const f=$('sin');f.style.display='flex';requestAnimationFrame(()=>requestAnimationFrame(()=>f.classList.add('go')));setTimeout(()=>f.remove(),1500);try{history.replaceState(null,'',location.pathname+'?k=burg')}catch(e){}}menuSt();$('sTot').textContent=nf(LS.get('ba_sb_tot',0));$('sBest').textContent=nf(LS.get('ba_sb_best',0));$('ovStart').classList.add('on')}
 
 // ---------- Schleife ----------
 let last=performance.now();
