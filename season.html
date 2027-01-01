@@ -124,6 +124,42 @@ canvas{position:absolute;left:50%;top:0;transform:translateX(-50%);touch-action:
 #sp.ready{box-shadow:0 0 0 2px #ffd070,0 0 22px 6px rgba(255,120,30,.75);animation:spp 1s ease-in-out infinite}
 #sp.ready i{filter:none;animation:spr 2.2s linear infinite}
 @keyframes spp{50%{transform:scale(1.07)}}@keyframes spr{to{transform:rotate(360deg)}}
+
+/* ---------- Feinschliff: alle Fenster im Lava-Stil ---------- */
+.ov{background:radial-gradient(120% 80% at 50% 30%,rgba(40,14,8,.55),rgba(6,3,4,.86));-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.card{position:relative;max-width:372px;border-radius:18px;padding:0 14px 14px;background:linear-gradient(180deg,rgba(38,24,19,.97),rgba(16,10,9,.98));border:2px solid #7a3414;box-shadow:0 0 0 1px #1a0a06,0 0 28px rgba(255,90,20,.28),0 14px 40px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,170,110,.18)}
+.card:after{content:'';position:absolute;inset:6px;border-radius:13px;border:1px solid rgba(255,140,60,.16);pointer-events:none}
+.card h2{margin:-16px -12px 6px;padding:20px 40px 12px;font-size:23px;color:#ffc766;text-shadow:0 3px 0 #5a1c06,0 0 16px rgba(255,120,30,.55);border-style:solid;border-color:transparent;border-width:16px 36px 12px;border-image:url(img/sb/ui_lb_title.webp) 60 140 50 140 fill / 16px 36px 12px;line-height:1.05}
+.card p{color:#e9d6bf}
+.btn{position:relative;margin-top:8px;padding:0;height:54px;border-radius:0;background:none;box-shadow:none;color:#ffd79a;font:700 18px Fredoka,sans-serif;text-shadow:0 2px 0 #5a1c06,0 0 10px rgba(255,120,30,.45);border-style:solid;border-color:transparent;border-width:11px 26px;border-image:url(img/sb/ui_lb_tab_on.webp) 30 60 fill / 11px 26px}
+.btn.sec{height:46px;font-size:15px;color:#d9c2a6;text-shadow:0 1px 2px #000;border-image-source:url(img/sb/ui_lb_tab_off.webp);box-shadow:none;background:none}
+.btn:disabled{filter:grayscale(.8) brightness(.6)}
+.btn:active{transform:translateY(2px) scale(.99)}
+.stats div{background:rgba(0,0,0,.38);border:1px solid rgba(224,120,42,.35);box-shadow:inset 0 1px 6px rgba(0,0,0,.5)}
+.stats b{color:#ffe2b0;text-shadow:0 0 8px rgba(255,130,40,.4)}
+.stn{display:inline-flex;align-items:center;gap:6px;margin:6px 0 2px;padding:4px 12px;border-radius:99px;background:rgba(0,0,0,.4);border:1px solid rgba(255,150,60,.4)}
+.intro{margin:2px 0 10px;text-align:left;display:grid;gap:5px}
+.intro div{display:flex;align-items:center;gap:9px;font-size:13px;color:#ecdcc6;line-height:1.25}
+.intro img{flex:none;width:30px;height:30px;object-fit:contain;filter:drop-shadow(0 0 4px rgba(255,120,30,.5))}
+/* Verstärkungs-Karten */
+.up.r,.up.e,.up.h{display:flex;grid-template-columns:none;margin:0;font-size:inherit;gap:10px}
+.up{padding:6px 10px;border-radius:0;background:none;border-style:solid;border-color:transparent;border-width:9px 14px;border-image:url(img/sb/ui_lb_row.webp) 16 24 fill / 9px 14px;filter:drop-shadow(0 3px 5px rgba(0,0,0,.5))}
+.up.r{border-image-source:url(img/sb/ui_lb_rowme.webp);border-image-slice:25 60 fill;border-width:10px 18px}
+.up.e{border-image-source:url(img/sb/ui_lb_rowme.webp);border-image-slice:25 60 fill;border-width:10px 18px;box-shadow:none;filter:drop-shadow(0 0 10px rgba(200,120,255,.55))}
+.up.r em{color:#ffb86a}.up.e em{color:#e3b1ff}
+/* Roll */
+.rl p{margin-bottom:4px}
+.reel{margin:8px 0;padding:8px 10px;border-radius:0;background:none;border-style:solid;border-color:transparent;border-width:9px 14px;border-image:url(img/sb/ui_lb_row.webp) 16 24 fill / 9px 14px;box-shadow:none;transition:filter .3s}
+.reel.won{border-image-source:url(img/sb/ui_lb_rowme.webp);border-image-slice:25 60 fill;border-width:10px 18px;box-shadow:none;filter:drop-shadow(0 0 12px rgba(255,150,40,.45))}
+.reel b{font-size:18px;line-height:1.15;color:#fff3dd}.reel small{color:#f0b766}
+.rimg{width:66px;height:66px;border-radius:50%;border:2px solid #e0782a;box-shadow:0 0 10px rgba(255,110,30,.5),inset 0 0 8px rgba(0,0,0,.6);background-size:240%;background-position:50% 12%}
+.rico{width:70px;height:70px;filter:drop-shadow(0 0 8px rgba(255,120,30,.55))}
+.reel.spin .rimg,.reel.spin .rico{animation:rsh .12s linear infinite}@keyframes rsh{50%{transform:translateY(-2px)}}
+.rmul{margin:2px 0 0;font-size:22px}
+/* Burg-Ausbau */
+.bu{padding:4px 8px;border-radius:0;background:none;border-style:solid;border-color:transparent;border-width:9px 14px;border-image:url(img/sb/ui_lb_row.webp) 16 24 fill / 9px 14px}
+.bu button{min-width:74px;height:38px;padding:0;border-radius:0;background:none;box-shadow:none;color:#ffd79a;text-shadow:0 1px 2px #000;border-style:solid;border-color:transparent;border-width:7px 15px;border-image:url(img/sb/ui_lb_tab_on.webp) 30 60 fill / 7px 15px}
+.bu button:disabled{background:none;color:#8a7a6a;border-image-source:url(img/sb/ui_lb_tab_off.webp)}
 </style>
 </head>
 <body>
@@ -137,7 +173,7 @@ canvas{position:absolute;left:50%;top:0;transform:translateX(-50%);touch-action:
   <div id="wrap"><canvas id="c"></canvas><button id="pause">❚❚</button><div id="balls">×10</div><button id="sp" aria-label="Lava-Meteor"><i></i></button></div>
 </div>
 <div id="banner"><b id="bt"></b><small id="bs"></small></div>
-<div class="ov" id="ovStart"><div class="card"><h2>BOLLWERK</h2><p>Season-Modus · Testversion</p><p style="font-size:13px;text-align:left;line-height:1.45">🏰 Verteidige deine Burg gegen die Stein-Golems.<br>⏱ Halte jede Welle bis der Countdown abläuft.<br>❤️ Die Burg hält 3 Treffer – dann bricht sie.<br>💀 Jede 5. Welle kommt ein Boss.</p><div class="stats"><div><small>Season gesamt</small><b id="sTot">0</b></div><div><small>Bester Lauf</small><b id="sBest">0</b></div></div><div class="stn">🧱 <b id="sSt">0</b> Burg-Steine</div><button class="btn" id="bStart">Verteidigen!</button><button class="btn sec" id="bBau">🏰 Burg-Ausbau</button><button class="btn sec" id="bLb">🏆 Season-Rangliste</button><button class="btn sec" id="bBack">Zurück zum Spiel</button></div></div>
+<div class="ov" id="ovStart"><div class="card"><h2>Bollwerk</h2><p style="margin:0 0 6px;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:#f0b766">Season-Modus · Testversion</p><div class="intro"><div><img src="img/sb/ui_hud_tower.webp" alt="">Verteidige deine Burg gegen die Stein-Golems</div><div><img src="img/sb/ui_hud_ring.webp" alt="">Halte jede Welle, bis der Countdown abläuft</div><div><img src="img/sb/ui_portal.webp" alt="">Treffer laden den Lava-Meteor auf</div><div><img src="img/sb/mut_boss.webp" alt="">Jede 5. Welle kommt ein Boss aus dem Portal</div></div><div class="stats"><div><small>Season gesamt</small><b id="sTot">0</b></div><div><small>Bester Lauf</small><b id="sBest">0</b></div></div><div class="stn">🧱 <b id="sSt">0</b> Burg-Steine</div><button class="btn" id="bStart">Verteidigen!</button><button class="btn sec" id="bBau">🏰 Burg-Ausbau</button><button class="btn sec" id="bLb">🏆 Season-Rangliste</button><button class="btn sec" id="bBack">Zurück zum Spiel</button></div></div>
 <div class="ov" id="ovUp"><div class="card"><h2 id="upH">Welle geschafft!</h2><p id="upP"></p><div id="ups"></div></div></div>
 <div class="ov" id="ovPause"><div class="card"><h2>Pause</h2><button class="btn" id="bRes">Weiter</button><button class="btn sec" id="bQuit">Lauf beenden</button></div></div>
 <div class="ov" id="ovEnd"><div class="card"><h2>Die Burg ist gefallen</h2><p id="eP"></p><div class="stats"><div><small>Punkte</small><b id="eS">0</b></div><div><small>Welle</small><b id="eW">0</b></div><div><small>Bosse</small><b id="eB">0</b></div><div><small>Season gesamt</small><b id="eT">0</b></div></div><div class="stn">🧱 <b id="eSt">+0</b> Burg-Steine</div><button class="btn" id="bAgain">Nochmal</button><button class="btn sec" id="bBau2">🏰 Burg-Ausbau</button><button class="btn sec" id="bLb2">🏆 Rangliste</button><button class="btn sec" id="bBack2">Zurück zum Spiel</button></div></div>
@@ -519,11 +555,12 @@ $('bBau').onclick=()=>{audio();showBau()};$('bBau2').onclick=()=>{audio();showBa
 let lastMap=-1;
 function rollRun(){const mi=(()=>{let i;do{i=Math.floor(Math.random()*MAPS.length)}while(MAPS.length>1&&i===lastMap&&Math.random()<.7);return i})();
   const a=MUTS[Math.floor(Math.random()*MUTS.length)];let list=[a];if(Math.random()<.12){let b;do{b=MUTS[Math.floor(Math.random()*MUTS.length)]}while(b===a);list.push(b)}return {mi,list}}
-function showRoll(){const R=rollRun();$('ovRoll').classList.add('on');$('bGo').disabled=true;$('rMap').classList.remove('won');$('rMut').classList.remove('won');$('rMul').textContent='';$('rMutD').textContent='';
+function showRoll(){const R=rollRun();$('ovRoll').classList.add('on');$('bGo').disabled=true;$('rMap').classList.remove('won');$('rMut').classList.remove('won');$('rMap').classList.add('spin');$('rMut').classList.add('spin');$('rMul').textContent='';$('rMutD').textContent='';
+  $('rMutN').textContent='…';$('rMutI').style.backgroundImage='url(img/sb/mut_'+MUTS[0].k+'.webp)';
   const setMap=i=>{$('rMapN').textContent=MAPS[i].n;$('rMapI').style.backgroundImage='url(img/sb/'+MAPS[i].img+'0.webp)'};
   const setMut=m=>{$('rMutN').textContent=m.n;$('rMutI').style.backgroundImage='url(img/sb/mut_'+m.k+'.webp)'};
-  const M=MAPS.length,T=14+((R.mi-13)%M+M)%M;let i=0;const spinMap=()=>{setMap(i%M);i++;tick(500+Math.random()*200,.04);if(i<T)setTimeout(spinMap,50+i*i*.5);else{$('rMap').classList.add('won');sfx('coin',.5);setTimeout(spinMut,350)}};
-  const N=MUTS.length,idx=MUTS.indexOf(R.list[0]),U=16+((idx-15)%N+N)%N;let j=0;const spinMut=()=>{setMut(MUTS[j%N]);j++;tick(700+Math.random()*200,.04);if(j<U)setTimeout(spinMut,45+j*j*.35);else{const L=R.list;$('rMutN').textContent=L.map(m=>m.n).join(' + ');$('rMutD').textContent=L.map(m=>m.d).join(' · ');if(L.length>1)$('rMutI').style.backgroundImage='url(img/sb/mut_'+L[0].k+'.webp)';$('rMut').classList.add('won');setMut2(L);sfx('found',.6);$('bGo').disabled=false}};
+  const M=MAPS.length,T=14+((R.mi-13)%M+M)%M;let i=0;const spinMap=()=>{setMap(i%M);i++;tick(500+Math.random()*200,.04);if(i<T)setTimeout(spinMap,50+i*i*.5);else{$('rMap').classList.remove('spin');$('rMap').classList.add('won');sfx('coin',.5);setTimeout(spinMut,350)}};
+  const N=MUTS.length,idx=MUTS.indexOf(R.list[0]),U=16+((idx-15)%N+N)%N;let j=0;const spinMut=()=>{setMut(MUTS[j%N]);j++;tick(700+Math.random()*200,.04);if(j<U)setTimeout(spinMut,45+j*j*.35);else{const L=R.list;$('rMutN').textContent=L.map(m=>m.n).join(' + ');$('rMutD').textContent=L.map(m=>m.d).join(' · ');if(L.length>1)$('rMutI').style.backgroundImage='url(img/sb/mut_'+L[0].k+'.webp)';$('rMut').classList.remove('spin');$('rMut').classList.add('won');setMut2(L);sfx('found',.6);$('bGo').disabled=false}};
   const setMut2=L=>{const m=L.reduce((a,x)=>a*x.m,1);$('rMul').textContent=m>1?'Punkte '+('×'+m.toFixed(m*10%1?2:1)).replace('.',','):(L.length>1?'Doppel-Mutation!':'')};
   setTimeout(spinMap,200);
   $('bGo').onclick=()=>{$('ovRoll').classList.remove('on');lastMap=R.mi;startRun(R.mi,R.list)}}
