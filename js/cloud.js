@@ -103,7 +103,7 @@
       var seen = {}, out = [];
       q2.data.forEach(function (r) { if (seen[r.user_id] || out.length >= 10) return; seen[r.user_id] = 1; out.push({ id: myId(c, r.user_id), s: r.score, data: function () { return { name: r.name, score: r.score, round: r.round }; } }); });
       // 1.50: laufende Solo-Runden („▶ läuft“) – zählen, wenn sie höher sind als der beste fertige Lauf
-      if (name === 'solo') { try {
+      if (false && name === 'solo') { try { /* 1.53.1: „läuft“ abgeschaltet (Kevin) */
         var ql = await sb.from('solo_live').select('user_id,name,score,round').gt('updated_at', new Date(Date.now() - 7 * 864e5).toISOString()).gt('score', 0).order('score', { ascending: false }).limit(20);
         if (!ql.error && ql.data) ql.data.forEach(function (r) {
           var id = myId(c, r.user_id), best = 0; q2.data.forEach(function (x) { if (x.user_id === r.user_id && x.score > best) best = x.score; });

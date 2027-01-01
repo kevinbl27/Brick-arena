@@ -1670,7 +1670,7 @@ body:has(.ov.on:not(#start)) #start *,body:has(.ov.on:not(#start)) #start::befor
 </style>
 </head>
 <body>
-<div id="boot" style="position:fixed;inset:0;z-index:99999;background:#0a0f2c;touch-action:none;cursor:pointer"><canvas style="display:block;width:100%;height:100%"></canvas></div><script src="js/boot.js?v=1.53.0"></script><script>/* 1.27: Fehler automatisch melden (max. 5 pro Besuch) */(function(){let n=0;const seen={};function rep(m,s,l){try{m=String(m||'');if(!m||/^Script error/.test(m)||n>=5)return;const k=m+'|'+l;if(seen[k])return;seen[k]=1;n++;const go=()=>window.BA_NET&&window.BA_NET.logErr?window.BA_NET.logErr(m,String(s||'').split('/').pop(),l,window.BA_VERSION):setTimeout(go,3000);setTimeout(go,500)}catch(e){}}
+<div id="boot" style="position:fixed;inset:0;z-index:99999;background:#0a0f2c;touch-action:none;cursor:pointer"><canvas style="display:block;width:100%;height:100%"></canvas></div><script src="js/boot.js?v=1.53.1"></script><script>/* 1.27: Fehler automatisch melden (max. 5 pro Besuch) */(function(){let n=0;const seen={};function rep(m,s,l){try{m=String(m||'');if(!m||/^Script error/.test(m)||n>=5)return;const k=m+'|'+l;if(seen[k])return;seen[k]=1;n++;const go=()=>window.BA_NET&&window.BA_NET.logErr?window.BA_NET.logErr(m,String(s||'').split('/').pop(),l,window.BA_VERSION):setTimeout(go,3000);setTimeout(go,500)}catch(e){}}
 addEventListener('error',e=>{if(e&&e.message)rep(e.message,e.filename,e.lineno)});addEventListener('unhandledrejection',e=>{const r=e&&e.reason;rep('Promise: '+(r&&(r.message||r))||'?','',0)})})();</script>
 
 <div id="app">
@@ -1709,9 +1709,9 @@ addEventListener('error',e=>{if(e&&e.message)rep(e.message,e.filename,e.lineno)}
   </div>
 </div>
 </div>
-<script>window.BA_VERSION="1.53.0";</script>
-<script src="js/gl.js?v=1.53.0"></script>
-<script src="js/cloud.js?v=1.53.0"></script>
+<script>window.BA_VERSION="1.53.1";</script>
+<script src="js/gl.js?v=1.53.1"></script>
+<script src="js/cloud.js?v=1.53.1"></script>
 <script>
 (()=>{
 const COLS=8,ROWS=11,C=document.getElementById('c');let X=C.getContext('2d');
@@ -3496,7 +3496,7 @@ function contOffer(){state='cont';aim=null;try{const sv=LS.get('bb_save',null);i
 function contDo(){const pr=contPrice();if(coins<pr||state!=='cont')return;coins-=pr;LS.set('bb_coins',coins);coinUI();contUsed=true;$('contov').classList.remove('on');
   for(const r of [ROWS-1,ROWS-2,ROWS-3])for(let c=0;c<COLS;c++)if(grid[r][c]){burst(c+.5,r+.5,'#ffd23f',6);grid[r][c]=null}banner={t:0,txt:'WEITER GEHT\u2019S!'};flash=.6;sfx('record');state='aim';aim=null;saveSolo();hud()}
 function contGiveUp(){$('contov').classList.remove('on');if(state==='cont')gameOver()}
-function saveSolo(){if(mode!=='solo'||arena||over)return;/* 1.50: Zwischenstand für die Rangliste (höchstens alle 20 s, ab Runde 3) */try{const n=Date.now();if(round>=3&&score>0&&n-(saveSolo.lt||0)>20000&&window.BA_NET&&window.BA_NET.soloLive){saveSolo.lt=n;window.BA_NET.soloLive(score,round)}}catch(e){}LS.set('bb_save',{t:Date.now(),cv:151,cu:contUsed?1:0,grid:grid.map(r=>r.map(b=>b?{hp:b.hp,max:b.max,t:b.t,ch:b.ch,coin:b.coin,gold:b.gold}:null)),items:items.filter(i=>!i.got).map(i=>({c:i.c,r:i.r,k:i.k})),round,score,nBalls,launchX,shield,feverNext,freeze})}
+function saveSolo(){if(mode!=='solo'||arena||over)return;/* 1.50: Zwischenstand für die Rangliste (höchstens alle 20 s, ab Runde 3) */try{const n=Date.now();if(false&&round>=3&&score>0&&n-(saveSolo.lt||0)>20000&&window.BA_NET&&window.BA_NET.soloLive){saveSolo.lt=n;window.BA_NET.soloLive(score,round)}}catch(e){}LS.set('bb_save',{t:Date.now(),cv:151,cu:contUsed?1:0,grid:grid.map(r=>r.map(b=>b?{hp:b.hp,max:b.max,t:b.t,ch:b.ch,coin:b.coin,gold:b.gold}:null)),items:items.filter(i=>!i.got).map(i=>({c:i.c,r:i.r,k:i.k})),round,score,nBalls,launchX,shield,feverNext,freeze})}
 function loadSolo(s){try{if(!s)return;grid=s.grid.map(r=>r.map(b=>b?Object.assign({},b,{max:b.max||b.hp}):null));/* 1.51: laufende Solo-Spiele auf die neue, faire Kurve umrechnen (einmalig) */if(!s.cv&&s.round>50){const r=s.round,k=Math.min(1,(1+.8*Math.min(1,(r-30)/100))*(1+Math.max(0,r-130)/250)/(Math.pow(1.03,22)*Math.pow(1.012,r-50)));grid.forEach(row=>row.forEach(b=>{if(b){b.hp=Math.max(1,Math.round(b.hp*k));b.max=Math.max(b.hp,Math.round(b.max*k))}}))}items=s.items||[];round=s.round;score=s.score;nBalls=s.nBalls;shield=!!s.shield;feverNext=!!s.feverNext;freeze=s.freeze||0;launchX=COLS/2;contUsed=!!s.cu;themeIdx=worldIdx(round);applyTheme();hud();if(s.cont){state='cont';aim=null;/* 1.47.2: kein Schuss vor dem Angebot (sonst Niederlage umgangen) */setTimeout(()=>{if(state==='cont'&&mode==='solo'&&!arena&&!over){if(contUsed)gameOver();else contOffer()}},500)}}catch(e){}}
 function coinUI(){$('shopb').innerHTML=gi('cart',22);$('shopb').setAttribute('aria-label','Shop');$('cs').innerHTML='<i class="coin"></i>'+coins+' Münzen'}
 function addCoin(n,x,y){if(x!=null&&(mode==='solo'||mode==='arena')){n=evBonus(mode,n);try{qAdd('gcoins',n)}catch(e){}}coins+=n;LS.set('bb_coins',coins);coinUI();if(x!=null)pops.push({x,y,t:0,v:'+'+n,coin:1})}
