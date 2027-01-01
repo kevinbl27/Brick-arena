@@ -187,20 +187,21 @@ canvas{position:absolute;left:50%;top:0;transform:translateX(-50%);touch-action:
   <div id="wrap"><canvas id="c"></canvas><button id="pause">❚❚</button><div id="balls">×10</div><button id="sp" aria-label="Lava-Meteor"><i></i></button></div>
 </div>
 <div id="banner"><b id="bt"></b><small id="bs"></small></div>
-<div class="ov" id="ovStart"><div class="card"><h2>Bollwerk</h2><p style="margin:0 0 6px;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:#f0b766">Season-Modus · Testversion</p><div class="intro"><div><img src="img/sb/ui_hud_tower.webp" alt="">Verteidige deine Burg gegen die Stein-Golems</div><div><img src="img/sb/ui_hud_ring.webp" alt="">Halte jede Welle, bis der Countdown abläuft</div><div><img src="img/sb/ui_portal.webp" alt="">Treffer laden den Lava-Meteor auf</div><div><img src="img/sb/mut_boss.webp" alt="">Jede 5. Welle kommt ein Boss aus dem Portal</div></div><div class="stats"><div><small>Season gesamt</small><b id="sTot">0</b></div><div><small>Bester Lauf</small><b id="sBest">0</b></div></div><div class="stn"><b id="sSt">0</b> Münzen</div><button class="btn" id="bStart">Verteidigen!</button><button class="btn sec" id="bBau">🏰 Burg-Ausbau</button><button class="btn sec" id="bLb">🏆 Season-Rangliste</button><button class="btn sec" id="bBack">Zurück zum Spiel</button></div></div>
+<div class="ov" id="ovStart"><div class="card"><h2>Bollwerk</h2><p style="margin:0 0 6px;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:#f0b766">Season-Modus · Testversion</p><div class="intro"><div><img src="img/sb/ui_hud_tower.webp" alt="">Verteidige deine Burg gegen die Stein-Golems</div><div><img src="img/sb/ui_hud_ring.webp" alt="">Halte jede Welle, bis der Countdown abläuft</div><div><img src="img/sb/ui_portal.webp" alt="">Treffer laden den Lava-Meteor auf</div><div><img src="img/sb/mut_boss.webp" alt="">Jede 5. Welle kommt ein Boss aus dem Portal</div></div><div class="stats"><div><small>Season gesamt</small><b id="sTot">0</b></div><div><small>Bester Lauf</small><b id="sBest">0</b></div></div><div class="stn"><b id="sSt">0</b> Münzen</div><button class="btn" id="bStart">Verteidigen!</button><button class="btn sec" id="bBau">🏰 Burg-Shop</button><button class="btn sec" id="bLb">🏆 Season-Rangliste</button><button class="btn sec" id="bBack">Zurück zum Spiel</button></div></div>
 <div class="ov" id="ovUp"><div class="card"><h2 id="upH">Welle geschafft!</h2><p id="upP"></p><div id="ups"></div></div></div>
 <div class="ov" id="ovPause"><div class="card"><h2>Pause</h2><button class="btn" id="bRes">Weiter</button><button class="btn sec" id="bQuit">Lauf beenden</button></div></div>
-<div class="ov" id="ovEnd"><div class="card"><h2>Die Burg ist gefallen</h2><p id="eP"></p><div class="stats"><div><small>Punkte</small><b id="eS">0</b></div><div><small>Welle</small><b id="eW">0</b></div><div><small>Bosse</small><b id="eB">0</b></div><div><small>Season gesamt</small><b id="eT">0</b></div></div><button class="btn" id="bAgain">Nochmal</button><button class="btn sec" id="bBau2">🏰 Burg-Ausbau</button><button class="btn sec" id="bLb2">🏆 Rangliste</button><button class="btn sec" id="bBack2">Zurück zum Spiel</button></div></div>
+<div class="ov" id="ovEnd"><div class="card"><h2>Die Burg ist gefallen</h2><p id="eP"></p><div class="stats"><div><small>Punkte</small><b id="eS">0</b></div><div><small>Welle</small><b id="eW">0</b></div><div><small>Bosse</small><b id="eB">0</b></div><div><small>Season gesamt</small><b id="eT">0</b></div></div><button class="btn" id="bAgain">Nochmal</button><button class="btn sec" id="bBau2">🏰 Burg-Shop</button><button class="btn sec" id="bLb2">🏆 Rangliste</button><button class="btn sec" id="bBack2">Zurück zum Spiel</button></div></div>
 <div class="ov" id="ovRoll"><div class="card rl"><h2>Lauf auswürfeln</h2><p>Map und Mutation für diesen Lauf</p>
   <div class="reel" id="rMap"><div class="rimg" id="rMapI"></div><div><small>Map</small><b id="rMapN">…</b></div></div>
   <div class="reel" id="rMut"><div class="rico" id="rMutI"></div><div><small>Mutation</small><b id="rMutN">…</b><em id="rMutD"></em></div></div>
   <div class="rmul" id="rMul"></div><div class="rx"><button id="rxSh" class="rxb"><img src="img/sb/up_shield.webp" alt=""><span><b>Schutzschild</b><small>Rettet die Burg einmal in diesem Lauf</small></span><em></em></button><div class="rxc" id="rxC"></div></div><button class="btn" id="bGo" disabled>Los geht's!</button></div></div>
-<div class="ov" id="ovBau"><div class="card bau"><h2>Burg-Ausbau</h2><p>Gilt die ganze Season · bezahlt mit Münzen<br><b class="cbal" id="bSt">0</b></p><div id="bauL"></div><button class="btn sec" id="bBauX">Zurück</button></div></div>
+<div class="ov" id="ovBau"><div class="card bau"><h2>Burg-Shop</h2><p>Gilt die ganze Season · bezahlt mit Münzen<br><b class="cbal" id="bSt">0</b></p><div id="bauL"></div><button class="btn sec" id="bBauX">Zurück</button></div></div>
 <div class="ov" id="ovLb"><div class="lb" id="lbBox"></div></div>
+<script src="js/cloud.js?v=sb1"></script>
 <div class="ov" id="ovLock"><div class="card"><h2>Seasons</h2><p>Coming soon 👀</p><button class="btn" onclick="location.href='./'">Zum Spiel</button></div></div>
 <script>
 /* Immer die neueste Version: wenn der Browser eine alte season.html aus dem Speicher zeigt, einmal neu laden */
-(function(){const B='SBV_20270101_1910';try{fetch('sb_ver.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();if(v&&v!==B){const k='sb_rl_'+v;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');const u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}}}).catch(()=>{})}catch(e){}})();
+(function(){const B='SBV_20270101_1935';try{fetch('sb_ver.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();if(v&&v!==B){const k='sb_rl_'+v;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');const u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}}}).catch(()=>{})}catch(e){}})();
 </script>
 <script>
 'use strict';
@@ -458,7 +459,7 @@ function showUps(){if(st!=='clear')return;const pool=UPS.filter(u=>!(u.min&&wave
   $('ups').innerHTML=pick.map((u,i)=>'<button class="up '+u.r+'" data-i="'+i+'"><i><img src="img/sb/up_'+u.k+'.webp" alt="" onerror="this.replaceWith(\''+u.i+'\')"></i><span><em>'+(u.r==='h'?'häufig':u.r==='r'?'selten':'episch')+'</em><b>'+u.n+'</b><small>'+u.d+'</small></span></button>').join('');
   [...$('ups').children].forEach(b=>b.onclick=()=>{const u=pick[+b.dataset.i];apply(u);$('ovUp').classList.remove('on');sfx('coin',.5);wave++;startWave()});$('ovUp').classList.add('on');window.__ups=pick}
 function apply(u){if(u.k==='balls')nBalls+=5;else if(u.k==='slow')U.slow=1;else if(u.k==='mag')U.mag=1;else if(u.k==='maurer')lives=Math.min(maxL(),lives+1);else if(u.k==='shield')U.shield=1;else U[u.k]=1;hud()}
-function gameOver(){st='over';musOff(1);sfx('lose',.8);const fin=Math.round(score*MULT);const tot=LS.get('ba_sb_tot',0)+fin,best=Math.max(LS.get('ba_sb_best',0),fin);LS.set('ba_sb_tot',tot);LS.set('ba_sb_best',best);LS.set('ba_sb_runs',LS.get('ba_sb_runs',0)+1);LS.set('ba_sb_bw',Math.max(LS.get('ba_sb_bw',0),wave));
+function gameOver(){st='over';musOff(1);sfx('lose',.8);const fin=Math.round(score*MULT);netRunEnd(fin);const tot=LS.get('ba_sb_tot',0)+fin,best=Math.max(LS.get('ba_sb_best',0),fin);LS.set('ba_sb_tot',tot);LS.set('ba_sb_best',best);LS.set('ba_sb_runs',LS.get('ba_sb_runs',0)+1);LS.set('ba_sb_bw',Math.max(LS.get('ba_sb_bw',0),wave));
   $('eS').textContent=nf(fin);$('eW').textContent=wave;$('eB').textContent=bossN;$('eT').textContent=nf(tot);$('eP').textContent=fin>=best&&fin>0?'🏆 Neuer bester Lauf!':'Bester Lauf: '+nf(best);setTimeout(()=>$('ovEnd').classList.add('on'),1400)}
 
 // ---------- Update ----------
@@ -574,7 +575,7 @@ const CI='<i class="coin"></i>';
 function upState(){let u=LS.get('ba_sb_up',null);const sid=String(SEASON_END);if(!u||u.s!==sid)u={s:sid,u:{}};return u}
 function upL(k){return upState().u[k]||0}
 function showBau(){const u=upState(),cn=coinsGet();$('bSt').innerHTML=CI+nf(cn);$('bauL').innerHTML=UPG.map(g=>{const l=u.u[g.k]||0,mx=l>=g.max,c=mx?0:g.c[l];return '<div class="bu"><img src="img/sb/'+g.i+'.webp" alt=""><div><b>'+g.n+'</b><small>'+g.d+'</small><div class="pips">'+Array.from({length:g.max},(_,i)=>'<i class="'+(i<l?'on':'')+'"></i>').join('')+'</div></div><button data-k="'+g.k+'"'+(mx||cn<c?' disabled':'')+'>'+(mx?'MAX':CI+nf(c))+'</button></div>'}).join('');
-  [...$('bauL').querySelectorAll('button')].forEach(b=>b.onclick=()=>{const u=upState(),g=UPG.find(x=>x.k===b.dataset.k),l=u.u[g.k]||0;if(l>=g.max||!coinsSpend(g.c[l]))return;u.u[g.k]=l+1;LS.set('ba_sb_up',u);sfx('levelup',.5);showBau();menuSt()});$('ovBau').classList.add('on')}
+  [...$('bauL').querySelectorAll('button')].forEach(b=>b.onclick=()=>{const u=upState(),g=UPG.find(x=>x.k===b.dataset.k),l=u.u[g.k]||0;if(l>=g.max||!coinsSpend(g.c[l]))return;u.u[g.k]=l+1;LS.set('ba_sb_up',u);NET('ba_sb_up_set',{u:u.u});sfx('levelup',.5);showBau();menuSt()});$('ovBau').classList.add('on')}
 function menuSt(){$('sSt').innerHTML=CI+nf(coinsGet())}
 $('bBau').onclick=()=>{audio();showBau()};$('bBau2').onclick=()=>{audio();showBau()};$('bBauX').onclick=()=>$('ovBau').classList.remove('on');
 
@@ -592,7 +593,7 @@ function showRoll(){const R=rollRun();RX={};rxUi();$('rxSh').onclick=()=>{RX.sh=
   const setMut2=L=>{const m=L.reduce((a,x)=>a*x.m,1);$('rMul').textContent=m>1?'Punkte '+('×'+m.toFixed(m*10%1?2:1)).replace('.',','):(L.length>1?'Doppel-Mutation!':'')};
   setTimeout(spinMap,200);
   $('bGo').onclick=()=>{if(RX.sh&&!coinsSpend(SHP))RX.sh=false;$('ovRoll').classList.remove('on');lastMap=R.mi;startRun(R.mi,R.list)}}
-function startRun(mi,list){if(mi!==MAPI){MAPI=mi;_glowC=null;fit()}setMut(list);sfx('start',.6);reset()}
+function startRun(mi,list){netRunStart();if(mi!==MAPI){MAPI=mi;_glowC=null;fit()}setMut(list);sfx('start',.6);reset()}
 
 // ---------- Season-Rangliste (Vorschau mit Beispieldaten, echte Daten kommen mit dem Server) ----------
 const SEASON_END=Date.UTC(2027,2,14,23);/* Beispiel: Season endet mit der Content-Season 2 */
@@ -611,20 +612,30 @@ const BOTF=['','','','','frost','lava','','drache','krone','','kosmos','champ','
 function botFr(n,i){const h=nHue(n+'x');return i<3?['unreal','champ','kosmos'][i]:i<10?BOTF[h%BOTF.length]||'krone':BOTF[h%BOTF.length]}
 function me(){const st=LS.get('bb_stats',{})||{},own=LS.get('bb_owned',[])||[];const fr=st.frame&&FRM[st.frame]&&(!/^shop\//.test(FRM[st.frame][0])||own.indexOf('fr_'+st.frame)>=0)?st.frame:'';const em=st.emb&&own.indexOf('em_'+st.emb)>=0?String(st.emb).replace(/[^a-z]/g,''):'';return {n:(LS.get('bb_name','')||'Du'),fr,em,me:1}}
 function av(n,i,big,crown,rk){if(big)return '<span class="av" style="--c:'+AVC[i%AVC.length]+';--r:url(img/sb/ui_av'+rk+'.webp)"><span>'+n.slice(0,1).toUpperCase()+'</span></span>';return '<span class="a" style="background:'+AVC[i%AVC.length]+'">'+n.slice(0,1).toUpperCase()+'</span>'}
-function showLb(){const rows=lbData(lbKind),fmt=v=>lbKind==='w'?'Welle '+v:nf(v);const my=lbKind==='w'?Math.max(1,LS.get('ba_sb_bw',0)):LS.get('ba_sb_tot',0);const myRank=rows.filter(r=>r.v>my).length+1;rows.forEach((r,i)=>{r.fr=botFr(r.n,i)});const M=me();M.v=my;if(my>0)rows.splice(myRank-1,0,M);
+// ---------- Server (echte Season-Rangliste, Bots inklusive) ----------
+const NET=(fn,a)=>window.BA_NET&&window.BA_NET.sbRpc?window.BA_NET.sbRpc(fn,a):Promise.resolve(null);
+let runP=null,LBD={};
+function netRunStart(){runP=NET('ba_sb_start')}
+async function netRunEnd(fin){try{const run=runP?await runP:null;runP=null;if(!run)return;const r=await NET('ba_sb_submit',{run,s:fin,w:wave,m:MULT,b:bossN});if(r&&r.ok){LS.set('ba_sb_tot',Math.max(LS.get('ba_sb_tot',0),+r.total||0));LBD={};menuSt()}}catch(e){}}
+async function netSync(){const d=await NET('ba_sb_state',{kind:'p'});if(!d)return;LBD.p=d;const su=d.up||{},u=upState();let ch=false;for(const k in su){if((+su[k]||0)>(u.u[k]||0)){u.u[k]=+su[k];ch=true}}if(ch)LS.set('ba_sb_up',u);const mine=UPG.some(g=>(u.u[g.k]||0)>(+su[g.k]||0));if(mine)NET('ba_sb_up_set',{u:u.u});if(d.total>LS.get('ba_sb_tot',0))LS.set('ba_sb_tot',+d.total);try{$('sTot').textContent=nf(LS.get('ba_sb_tot',0))}catch(e){}}
+setTimeout(netSync,600);
+async function showLb(){const kind=lbKind;$('ovLb').classList.add('on');if(!LBD[kind]){$('lbBox').innerHTML='<div class="lbh"><div class="rib">SEASON 1 · BOLLWERK</div><h2>Rangliste</h2><div class="cd">lädt …</div></div><button class="lbx" id="lbClose">Schließen</button>';$('lbClose').onclick=()=>$('ovLb').classList.remove('on');const d=await NET('ba_sb_state',{kind});if(kind!==lbKind)return;if(!d){$('lbBox').querySelector('.cd').textContent='Keine Verbindung – bitte später nochmal';return}LBD[kind]=d;setTimeout(()=>{delete LBD[kind]},30000)}renderLb(LBD[kind])}
+function renderLb(D){const fmt=v=>lbKind==='w'?'Welle '+v:nf(v);const rows=(D.top||[]).map(r=>({n:r.n,v:+r.v||0,fr:FRM[r.fr]?r.fr:'',em:r.em?String(r.em).replace(/[^a-z]/g,''):'',me:!!r.me}));
+  const M=me();const mv=lbKind==='w'?(+D.bw||0):(+D.total||0);M.v=mv;const myRank=D.rank||null;const mine=rows.find(r=>r.me);if(mine){mine.fr=M.fr||mine.fr;mine.em=M.em||mine.em}
   const pod=(r,i)=>'<span class="av" style="--c:transparent;--r:url(img/sb/ui_av'+(i+1)+'.webp)">'+pav(r.n,r.fr,i===0?44:36,r.em)+'</span>';
-  const p=i=>{const r=rows[i];return '<div class="pd p'+(i+1)+(r.me?' mine':'')+'">'+pod(r,i)+'<b>'+esc(r.n)+'</b><small>'+fmt(r.v)+'</small><div class="st"></div></div>'};
-  const list=rows.slice(3,50).map((r,k)=>{const i=k+3;return '<div class="r'+(i<10?' t10':'')+(r.me?' mine':'')+'"><span class="n">'+(i+1)+'</span>'+pav(r.n,r.fr,32,r.em)+'<span class="nm">'+esc(r.n)+(r.live?'<em class="lv">▶ live</em>':r.d>0?'<em class="up2">▲'+r.d+'</em>':r.d<0?'<em class="dn2">▼'+(-r.d)+'</em>':'')+'</span><span class="p">'+fmt(r.v)+'</span></div>'}).join('');
-  const MS=[[100000,'Emblem „Verteidiger“'],[500000,'Titel „Mauerbrecher“'],[1000000,'Kanonen-Skin']];const tot=LS.get('ba_sb_tot',0);const nx=MS.find(m=>tot<m[0])||MS[2];const prev=MS[MS.indexOf(nx)-1];const lo=prev?prev[0]:0;const pc=Math.min(100,Math.max(0,(tot-lo)/(nx[0]-lo)*100));
-  $('lbBox').innerHTML='<span class="demo">VORSCHAU · BEISPIELDATEN</span><div class="lbh"><div class="rib">SEASON 1 · BOLLWERK</div><h2>Rangliste</h2><div class="cd">⏳ endet in <b>'+fmtLeft(SEASON_END-Date.now())+'</b></div></div>'+
+  const p=i=>{const r=rows[i];if(!r)return '<div class="pd p'+(i+1)+'"><b>–</b><div class="st"></div></div>';return '<div class="pd p'+(i+1)+(r.me?' mine':'')+'">'+pod(r,i)+'<b>'+esc(r.n)+'</b><small>'+fmt(r.v)+'</small><div class="st"></div></div>'};
+  const list=rows.slice(3,50).map((r,k)=>{const i=k+3;return '<div class="r'+(i<10?' t10':'')+(r.me?' mine':'')+'"><span class="n">'+(i+1)+'</span>'+pav(r.n,r.fr,32,r.em)+'<span class="nm">'+esc(r.n)+'</span><span class="p">'+fmt(r.v)+'</span></div>'}).join('');
+  const MS=[[100000,'Emblem „Verteidiger“'],[500000,'Titel „Mauerbrecher“'],[1000000,'Kanonen-Skin']];const tot=+D.total||0;const nx=MS.find(m=>tot<m[0])||MS[2];const prev=MS[MS.indexOf(nx)-1];const lo=prev?prev[0]:0;const pc=Math.min(100,Math.max(0,(tot-lo)/(nx[0]-lo)*100));
+  const end=D.season&&D.season.end?+D.season.end:SEASON_END;
+  $('lbBox').innerHTML='<div class="lbh"><div class="rib">SEASON 1 · BOLLWERK</div><h2>Rangliste</h2><div class="cd">⏳ endet in <b>'+fmtLeft(end-Date.now())+'</b> · '+nf(D.n||rows.length)+' Verteidiger</div></div>'+
    '<div class="tabs"><button data-k="p" class="'+(lbKind==='p'?'on':'')+'">Gesamtpunkte</button><button data-k="w" class="'+(lbKind==='w'?'on':'')+'">Beste Welle</button></div>'+
    '<div class="pod">'+p(1)+p(0)+p(2)+'</div>'+
    '<div class="rw"><div>👑 <b>Platz 1</b> Titel + animierter Rahmen</div><div>🥇 <b>Top 3</b> Gold-Rahmen</div><div>🏅 <b>Top 10</b> Season-Rahmen</div><div>🛡️ <b>Top 50</b> Season-Emblem</div></div>'+
    '<div class="ls">'+list+'</div>'+
-   '<div class="me"><span class="n">'+(myRank>999?'999+':myRank)+'</span>'+pav(M.n,M.fr,34,M.em)+'<span class="nm"><b>'+esc(M.n)+'</b></span><span class="p">'+fmt(my)+'</span></div>'+
+   '<div class="me"><span class="n">'+(myRank?(myRank>9999?'9999+':myRank):'–')+'</span>'+pav(M.n,M.fr,34,M.em)+'<span class="nm"><b>'+esc(M.n)+'</b>'+(myRank?'':' <small style="color:#c9b48f">noch kein Lauf</small>')+'</span><span class="p">'+fmt(mv)+'</span></div>'+
    (lbKind==='p'?'<div class="ms">Nächster Meilenstein: <b style="color:#ffcc4d">'+nx[1]+'</b> bei '+nf(nx[0])+' Punkten<div class="bar"><i style="width:'+pc.toFixed(1)+'%"></i></div></div>':'')+
    '<button class="lbx" id="lbClose">Schließen</button>';
-  [...$('lbBox').querySelectorAll('.tabs button')].forEach(b=>b.onclick=()=>{lbKind=b.dataset.k;showLb()});$('lbClose').onclick=()=>$('ovLb').classList.remove('on');$('ovLb').classList.add('on');const mr=$('lbBox').querySelector('.r.mine');if(mr)mr.scrollIntoView({block:'center'})}
+  [...$('lbBox').querySelectorAll('.tabs button')].forEach(b=>b.onclick=()=>{lbKind=b.dataset.k;showLb()});$('lbClose').onclick=()=>$('ovLb').classList.remove('on');const mr=$('lbBox').querySelector('.r.mine');if(mr)mr.scrollIntoView({block:'center'})}
 $('bLb').onclick=$('bLb2').onclick=()=>showLb();
 function menu(){menuSt();$('sTot').textContent=nf(LS.get('ba_sb_tot',0));$('sBest').textContent=nf(LS.get('ba_sb_best',0));$('ovStart').classList.add('on')}
 
@@ -633,7 +644,7 @@ let last=performance.now();
 function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;if(st!=='pause')update(dt);draw(t/1000);requestAnimationFrame(loop)}
 fit();hud();hudT();menu();requestAnimationFrame(loop);
 // Test-Haken (nur für automatische Tests)
-window.__SB={ups:()=>showUps(),get:()=>({st,wave,tLeft,lives,score,nBalls,en:en.length,balls:balls.length,bossN,boss:bossObj?bossObj.boss.n:null}),start:()=>{$('ovStart').classList.remove('on');reset()},fire:a=>fireVolley(a),step:(n,dt)=>{for(let i=0;i<n;i++)update(dt||1/60)},pickUp:i=>{const b=$('ups').children[i||0];if(b)b.click()},setWave:w=>{wave=w;en=[];bossObj=null;startWave()},aimAt:()=>{let tg=null;for(const e of en)if(!tg||e.y>tg.y)tg=e;return tg?Math.max(-Math.PI+.15,Math.min(-.15,Math.atan2(tg.y+tg.h/2-(ly()),tg.x+tg.w/2-cx()))):-Math.PI/2},draw:()=>draw(performance.now()/1000),setLives:l=>{lives=l;hud()},charge:v=>{CHG=v;spUi()},hit:()=>loseLife(),run:(mi,ks)=>{$('ovStart').classList.remove('on');startRun(mi,(ks||[]).map(k=>MUTS.find(m=>m.k===k)))},roll:()=>{$('ovStart').classList.remove('on');showRoll()},coins:n=>{LS.set('bb_coins',n);menuSt()},bau:()=>showBau(),meteor:()=>launchMeteor(),met:()=>MET.length};
+window.__SB={ups:()=>showUps(),get:()=>({st,wave,tLeft,lives,score,nBalls,en:en.length,balls:balls.length,bossN,boss:bossObj?bossObj.boss.n:null}),start:()=>{$('ovStart').classList.remove('on');reset()},fire:a=>fireVolley(a),step:(n,dt)=>{for(let i=0;i<n;i++)update(dt||1/60)},pickUp:i=>{const b=$('ups').children[i||0];if(b)b.click()},setWave:w=>{wave=w;en=[];bossObj=null;startWave()},aimAt:()=>{let tg=null;for(const e of en)if(!tg||e.y>tg.y)tg=e;return tg?Math.max(-Math.PI+.15,Math.min(-.15,Math.atan2(tg.y+tg.h/2-(ly()),tg.x+tg.w/2-cx()))):-Math.PI/2},draw:()=>draw(performance.now()/1000),setLives:l=>{lives=l;hud()},charge:v=>{CHG=v;spUi()},hit:()=>loseLife(),run:(mi,ks)=>{$('ovStart').classList.remove('on');startRun(mi,(ks||[]).map(k=>MUTS.find(m=>m.k===k)))},roll:()=>{$('ovStart').classList.remove('on');showRoll()},coins:n=>{LS.set('bb_coins',n);menuSt()},lbSet:(k,d)=>{LBD[k]=d},bau:()=>showBau(),meteor:()=>launchMeteor(),met:()=>MET.length};
 })();
 </script>
 </body>

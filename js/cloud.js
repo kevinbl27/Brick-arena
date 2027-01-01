@@ -247,6 +247,12 @@
       } catch (e) { return 0; }
     },
     // 1.44.1: Wochen-Rekord (echte Wochen-Bestwerte aller Spieler + Bots, Auszahlung montags)
+    // Season-Modus Bollwerk: alle Aufrufe laufen über geprüfte Server-Funktionen (ba_sb_*)
+    sbRpc: async function (fn, args) {
+      if (!/^ba_sb_[a-z]+$/.test(fn)) return null;
+      var c = await start(); if (!c) return null;
+      try { var q = await c.sb.rpc(fn, args || {}); return q.error ? null : q.data; } catch (e) { return null; }
+    },
     weekState: async function () {
       var c = await start(); if (!c) return null;
       try { var q = await c.sb.rpc('ba_week_state'); return q.error ? null : q.data; } catch (e) { return null; }
