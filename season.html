@@ -265,10 +265,10 @@ let MUT=[],MULT=1;const hasM=k=>MUT.some(m=>m.k===k);const BEV=()=>hasM('boss')?
 const maxL=()=>hasM('mauer')?2:3;
 function setMut(list){MUT=list;MULT=list.reduce((a,m)=>a*m.m,1)}
 const mulTxt=()=>'×'+MULT.toFixed(MULT%1?(MULT*10%1?2:1):0).replace('.',',');
-function base(){return 6*Math.pow(1.12,wave-1)*(hasM('riesen')?1.4:1)}
+function base(){return 6*Math.pow(1.18,wave-1)*(hasM('riesen')?1.4:1)}
 function speedMul(){return (1+(wave-1)*.017)*FH/14*(hasM('flink')?1.2:1)} /* kürzeres Feld = gleich viel Zeit bis zur Burg */
-function spawnRate(){return (4+(wave-1)*.28)/10*(hasM('sturm')?1.3:1)}
-function countdown(w){return Math.min(60,40+Math.floor((w-1)/2))}
+function spawnRate(){return (5+(wave-1)*.45)/10*(hasM('sturm')?1.3:1)}
+function countdown(w){return w<=2?15:w<=5?20:w<=9?25:30} /* Kevin: erst kurz, dann länger */
 
 // ---------- Layout ----------
 function fit(){if(castBG()){FH=12.5;CH=FH*(1/CBY-1)}else{FH=14;CH=2.4}const r=$('wrap').getBoundingClientRect();dpr=Math.min(2,window.devicePixelRatio||1);S=Math.min(r.width/FW,r.height/(FH+CH));VW=FW*S;VH=(FH+CH)*S;CW=Math.round(r.width);OX=(CW-VW)/2;C.width=Math.round(CW*dpr);C.height=Math.round(VH*dpr);C.style.width=CW+'px';C.style.height=VH+'px';buildBG();buildCastle();buildLava();ESC.clear()}
@@ -404,14 +404,14 @@ function enemySprite(t,w,h,boss){const key=(boss?'B'+boss.n:t)+'|'+w+'|'+h;let c
 
 // ---------- Spiel-Logik ----------
 function reset(){wave=1;lives=maxL();score=0;nBalls=12+2*upL('balls');bossN=0;kills=0;en=[];balls=[];parts=[];drops=[];pops=[];fire=[];shocks=[];U={};queue=0;inv=0;castleHit=0;bossObj=null;CHG=0;MET=[];DEB=[];DUST=[];bgFade=0;hudL=-1;spUi();if(upL('wall'))U.shield=1;if(upL('start')){const pool=UPS.filter(u=>u.k!=='dbl'&&u.k!=='maurer');const u=pool[Math.floor(Math.random()*pool.length)];apply(u);setTimeout(()=>banner('Kriegskasse: '+u.n,u.d,0,1600),1900)}startWave()}
-function startWave(){if(wave===10&&upL('reserve')&&lives<maxL()){lives++;hudL=-1;setTimeout(()=>banner('Reserve-Mauer!','+1 Burg-Leben',0,1400),1700)}perfect=true;spawnAcc=.6;tMax=tLeft=countdown(wave);if(isBoss(wave)){const bn=bossNo(wave),b=BOSS[(bn-1)%4],cyc=Math.floor((bn-1)/4);const hp=Math.round(base()*30*(1+.4*cyc));PH=1.6;const px=PORT?(PORT.x-OX)/S:FW/2,py=PORT?(PORT.y+PORT.h*.5)/S:-.2;bossObj={boss:b,x:clamp(px-1.3,0,FW-2.6),y:Math.max(-2.4,py-2.2),w:2.6,h:2.2,hp,max:hp,vy:.2*speedMul(),t:0,ph:0,hT:0,ev:b.ev||0,evT:b.ev||0,rot:0,id:Math.random(),intro:BINT};en.push(bossObj);PH=2.5;shake=Math.max(shake,.35);banner('BOSS: '+b.n,'Besiege ihn, bevor er die Burg erreicht!',1);growl();setTimeout(()=>sfx('final',.5),500)}else{PH=Math.max(PH,1);banner('WELLE '+wave,wave===1?'Halte die Burg '+tMax+' Sekunden!':'Halte '+tMax+' Sekunden durch',0);horn()}st='play';hud()}
-function spawn(t){PH=Math.min(1.6,PH+.12);const T=TY[t],w=t==='koloss'?1.5:.92,h=t==='koloss'?1.2:.9,hp=Math.max(1,Math.round(base()*T.hp*rnd(.85,1.15)));const e={t,x:rnd(.35,FW-.35-w),y:-h-rnd(0,.6),w,h,hp,max:hp,vy:.55*T.sp*speedMul()*rnd(.9,1.1),ph:Math.random()*6,chain:T.chain?Math.round(6+wave/2):0,hT:0,id:Math.random()};
+function startWave(){if(wave===10&&upL('reserve')&&lives<maxL()){lives++;hudL=-1;setTimeout(()=>banner('Reserve-Mauer!','+1 Burg-Leben',0,1400),1700)}perfect=true;spawnAcc=.6;tMax=tLeft=countdown(wave);if(isBoss(wave)){const bn=bossNo(wave),b=BOSS[(bn-1)%4],cyc=Math.floor((bn-1)/4);const hp=Math.round((nBalls*9+base()*4)*(1+.35*cyc)*(hasM('riesen')?1.3:1));PH=1.6;const px=PORT?(PORT.x-OX)/S:FW/2,py=PORT?(PORT.y+PORT.h*.5)/S:-.2;bossObj={boss:b,x:clamp(px-1.3,0,FW-2.6),y:Math.max(-2.4,py-2.2),w:2.6,h:2.2,hp,max:hp,vy:.2*speedMul(),t:0,ph:0,hT:0,ev:b.ev||0,evT:b.ev||0,rot:0,id:Math.random(),intro:BINT};en.push(bossObj);PH=2.5;shake=Math.max(shake,.35);banner('BOSS: '+b.n,'Besiege ihn, bevor er die Burg erreicht!',1);growl();setTimeout(()=>sfx('final',.5),500)}else{PH=Math.max(PH,1);banner('WELLE '+wave,wave===1?'Halte die Burg '+tMax+' Sekunden!':'Halte '+tMax+' Sekunden durch',0);horn()}st='play';hud()}
+function spawn(t){PH=Math.min(1.6,PH+.12);const T=TY[t],w=t==='koloss'?1.5:.92,h=t==='koloss'?1.2:.9,hp=Math.max(1,Math.round(base()*T.hp*rnd(.85,1.15)));const e={t,x:rnd(.35,FW-.35-w),y:-h-rnd(0,.6),w,h,hp,max:hp,vy:.85*T.sp*speedMul()*rnd(.9,1.1),ph:Math.random()*6,chain:T.chain?Math.round(6+wave/2):0,hT:0,id:Math.random()};
   for(let k=0;k<6;k++){if(!en.some(o=>Math.abs(o.x-e.x)<w&&Math.abs(o.y-e.y)<h))break;e.x=rnd(.35,FW-.35-w)}en.push(e);return e}
 function pickType(){const av=UNLOCK.filter(u=>wave>=u[0]).map(u=>u[1]);const wts=av.map(t=>t==='kiesel'?4:t==='wache'?3:t==='flitzer'?2:t==='koloss'?.8:1.4);let r=Math.random()*wts.reduce((a,b)=>a+b,0);for(let i=0;i<av.length;i++){r-=wts[i];if(r<=0)return av[i]}return 'kiesel'}
 function fireVolley(a){if(queue>0||balls.length)return;queue=nBalls+(U.dbl?nBalls:0);qT=0;qAng=a;volK=0;volT=0}/* Kanonen-Sound aus (Kevin) */
 function launch(){const sp=14*(U.speed||1);const dual=U.dbl&&queue%2===0;const x=cx()+(U.dbl?(dual?-1.2:1.2):0);balls.push({x,y:ly(),vx:Math.cos(qAng)*sp,vy:Math.sin(qAng)*sp,n:0,fire:U.fire&&((kills+queue)%10===0)})}
 function hitEnemy(e,b,face){let dmg=1+.1*upL('power');if(e.chain>0){e.chain--;e.hT=.12;tick(900,.03);if(e.chain===0)burst(e.x+e.w/2,e.y+e.h/2,'#d5dcec',10);return}
-  if(e.t==='schild'&&face==='bottom')dmg*=.5;
+  if(e.t==='schild'&&face==='bottom')dmg*=.5;if(e.boss&&face==='top')dmg*=.25; /* gepanzerter Rücken: eingeklemmte Bälle zählen weniger */
   if(e.boss&&e.boss.rot){const side=Math.floor(e.rot/2.2)%3;const sf=['left','bottom','right'][side];if(face===sf){dmg=0;tick(1400,.03);e.hT=.05;return}}
   e.hp-=dmg;e.hT=.12;score+=dmg;chargeHit();if(!sfr('sb_hit',.28,.9+Math.random()*.25,45))tick(520+Math.random()*80,.035);
   if(U.chain&&Math.random()<.2){const o=en.find(o=>o!==e&&Math.abs(o.x-e.x)<1.6&&Math.abs(o.y-e.y)<1.6);if(o){o.hp-=1;o.hT=.12;zap.push({x1:e.x+e.w/2,y1:e.y+e.h/2,x2:o.x+o.w/2,y2:o.y+o.h/2,t:.15});if(o.hp<=0)kill(o)}}
@@ -421,7 +421,7 @@ function kill(e,noScore){const i=en.indexOf(e);if(i<0)return;en.splice(i,1);cons
   if(!noScore){volK++;const mul=Math.min(3,Math.pow(1.1,volK-1));const pts=(e.boss?5000*bossNo(wave):e.max)*mul;score+=pts;pops.push({x:mx,y:my,t:0,txt:'+'+nf(pts*MULT),big:!!e.boss});kills++}
   burst(mx,my,(e.boss||TY[e.t]).c[0],e.boss?40:12);sfx(e.boss?'tnt':'stone',e.boss?.9:.35,70);
   if(e.boss){bossN++;bossObj=null;shake=1;boom();en.filter(o=>!o.boss).forEach(o=>kill(o,false));endWave();return}
-  if(!noScore&&e.t!=='boss'){const dm=hasM('gold')?2.5:1;if(Math.random()<.1*dm)drops.push({x:mx,y:my,k:1,t:0});else if(Math.random()<.025*dm)drops.push({x:mx,y:my,k:5,t:0})}
+  if(!noScore&&e.t!=='boss'){const dm=hasM('gold')?2.5:1;if(Math.random()<.06*dm)drops.push({x:mx,y:my,k:1,t:0});else if(Math.random()<.012*dm)drops.push({x:mx,y:my,k:5,t:0})}
   if(TY[e.t]&&TY[e.t].boom&&!noScore){shocks.push({x:mx,y:my,r:0,t:0});sfx('tnt',.55,80);shake=Math.max(shake,.4);for(const o of en.slice()){const dx=o.x+o.w/2-mx,dy=o.y+o.h/2-my;if(dx*dx+dy*dy<1.7*1.7&&!o.boss){o.hp-=Math.ceil(base()*.9);o.hT=.15;if(o.hp<=0)kill(o)}}}
   if(TY[e.t]&&TY[e.t].split&&!noScore){for(const dx of [-.5,.5]){const k=spawn('kiesel');k.x=clamp(e.x+dx,.3,FW-1.2);k.y=e.y;k.hp=k.max=Math.max(1,Math.round(base()*.5))}}
   hud()}
@@ -429,9 +429,9 @@ function burst(x,y,c,n){if(parts.length>260)return;for(let i=0;i<n;i++){const a=
 function loseLife(e){const d=e&&e.boss?2:1;if(inv>0&&!(e&&e.boss)){return}if(U.shield){U.shield=0;banner('Schild hält!','',0,900);sfx('found',.6);return}
   lives=Math.max(0,lives-d);perfect=false;inv=1.5;castleHit=1;shake=1;crumble();crumbleFx(lives<=0);burst(FW/2,FH+.3,'#8a7766',30);
   for(const o of en){if(o.y+o.h>FH-3&&!o.boss)o.y-=1.5}shocks.push({x:FW/2,y:FH,r:0,t:0,big:1});hud();if(lives<=0)gameOver()}
-function endWave(){if(st!=='play')return;st='clear';musOff();lastBeep=0;let left=0;for(const o of en.slice()){if(o.boss)continue;left+=o.max*.5;burst(o.x+o.w/2,o.y+o.h/2,TY[o.t].c[0],6)}en=[];score+=left;const wb=500*wave*(perfect?1.5:1);score+=wb;fire=[];sfx('levelup',.7);
+function endWave(){if(st!=='play')return;st='clear';balls=[];queue=0;MET=[];aim=null;aiming=false;volT=0;volK=0;musOff();lastBeep=0;let left=0;for(const o of en.slice()){if(o.boss)continue;left+=o.max*.5;burst(o.x+o.w/2,o.y+o.h/2,TY[o.t].c[0],6)}en=[];score+=left;const wb=500*wave*(perfect?1.5:1);score+=wb;fire=[];sfx('levelup',.7);
   banner(isBoss(wave)?'BOSS BESIEGT!':'WELLE '+wave+' GESCHAFFT!','+'+nf((wb+left)*MULT)+' Punkte'+(perfect?' · perfekt!':''),0,1500);hud();setTimeout(showUps,1300)}
-const UPS=[{k:'balls',n:'+5 Bälle',d:'Sofort 5 Bälle mehr',i:'⚪',r:'h'},{k:'slow',n:'Zeitbremse',d:'Gegner der nächsten Welle 15 % langsamer',i:'⏳',r:'h'},{k:'mag',n:'Magnet',d:'Drops fliegen doppelt so schnell zur Kanone',i:'🧲',r:'h'},{k:'maurer',n:'Maurer',d:'+1 Burg-Leben (höchstens 3)',i:'🧱',r:'r'},{k:'shield',n:'Schutzschild',d:'Der nächste Treffer an der Burg kostet kein Leben',i:'🛡️',r:'r'},{k:'chain',n:'Kettenblitz',d:'20 % der Treffer springen über',i:'⚡',r:'r'},{k:'fire',n:'Feuerkugel',d:'Jeder 10. Ball brennt durch alles',i:'🔥',r:'e'},{k:'dbl',n:'Doppelkanone',d:'Jede Salve aus zwei Kanonen',i:'🎯',r:'e',min:6}];
+const UPS=[{k:'balls',n:'+5 Bälle',d:'Sofort 5 Bälle mehr',i:'⚪',r:'h'},{k:'slow',n:'Zeitbremse',d:'Gegner der nächsten Welle 15 % langsamer',i:'⏳',r:'h'},{k:'mag',n:'Magnet',d:'Drops fliegen doppelt so schnell zur Kanone',i:'🧲',r:'h'},{k:'maurer',n:'Maurer',d:'+1 Burg-Leben (höchstens 3)',i:'🧱',r:'r'},{k:'shield',n:'Schutzschild',d:'Der nächste Treffer an der Burg kostet kein Leben',i:'🛡️',r:'r'},{k:'chain',n:'Kettenblitz',d:'20 % der Treffer springen über',i:'⚡',r:'r'},{k:'fire',n:'Feuerkugel',d:'Jeder 10. Ball brennt durch alles',i:'🔥',r:'e'}];
 function showUps(){if(st!=='clear')return;const pool=UPS.filter(u=>!(u.min&&wave<u.min)&&!(u.k==='maurer'&&lives>=maxL())&&!(u.k==='dbl'&&U.dbl)&&!(u.k==='fire'&&U.fire)&&!(u.k==='chain'&&U.chain));const pick=[];const w=u=>u.r==='h'?6:u.r==='r'?3:1;while(pick.length<3&&pool.length){let r=Math.random()*pool.reduce((a,u)=>a+w(u),0);for(let i=0;i<pool.length;i++){r-=w(pool[i]);if(r<=0){pick.push(pool.splice(i,1)[0]);break}}}
   $('upH').textContent=isBoss(wave)?'Boss besiegt!':'Welle '+wave+' geschafft!';$('upP').textContent='Wähle eine Verstärkung für diesen Lauf';
   $('ups').innerHTML=pick.map((u,i)=>'<button class="up '+u.r+'" data-i="'+i+'"><i><img src="img/sb/up_'+u.k+'.webp" alt="" onerror="this.replaceWith(\''+u.i+'\')"></i><span><em>'+(u.r==='h'?'häufig':u.r==='r'?'selten':'episch')+'</em><b>'+u.n+'</b><small>'+u.d+'</small></span></button>').join('');
@@ -460,9 +460,9 @@ function update(dt){if(st!=='play'&&st!=='clear'){upFx(dt);return}
   // Salve
   if(queue>0){qT-=dt;while(queue>0&&qT<=0){launch();queue--;qT+=.055}}
   if(balls.length){volT+=dt}
-  const bs=volT>3?Math.min(2.2,1+(volT-3)*.35):1;
+  const bs=volT>3?Math.min(2.2,1+(volT-3)*.35):1;const grav=volT>5?Math.min(14,(volT-5)*4):0;
   // Bälle
-  const R=.13;for(const b of balls.slice()){let steps=Math.ceil(Math.hypot(b.vx,b.vy)*dt*bs/.1);const sdt=dt*bs/steps;for(let s=0;s<steps;s++){b.x+=b.vx*sdt;b.y+=b.vy*sdt;
+  const R=.13;for(const b of balls.slice()){if(grav)b.vy+=grav*dt;let steps=Math.ceil(Math.hypot(b.vx,b.vy)*dt*bs/.1);const sdt=dt*bs/steps;for(let s=0;s<steps;s++){b.x+=b.vx*sdt;b.y+=b.vy*sdt;
       if(b.x<R+.28){b.x=R+.28;b.vx=Math.abs(b.vx)}if(b.x>FW-R-.28){b.x=FW-R-.28;b.vx=-Math.abs(b.vx)}if(b.y<R){b.y=R;b.vy=Math.abs(b.vy)}
       if(b.y>cy()-.3&&b.vy>0){balls.splice(balls.indexOf(b),1);break}
       for(const f of fire){if(Math.abs(b.x-f.x)<.35&&Math.abs(b.y-f.y)<.35){f.hp--;b.vy=-Math.abs(b.vy);if(f.hp<=0){fire.splice(fire.indexOf(f),1);burst(f.x,f.y,'#ffb03a',10);score+=200}break}}
@@ -534,6 +534,8 @@ C.addEventListener('pointerdown',e=>{audio();if(st!=='play'||balls.length||queue
 window.addEventListener('pointermove',e=>{if(aiming)aim=ang(e)});
 window.addEventListener('pointerup',e=>{if(!aiming)return;aiming=false;if(aim!=null&&st==='play')fireVolley(aim);aim=null});
 $('sp').onclick=e=>{e.stopPropagation();launchMeteor()};$('sp').addEventListener('pointerdown',e=>e.stopPropagation());
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(st==='play'){st='pause';musOff(1);$('ovPause').classList.add('on')}}else{try{AC&&AC.state==='suspended'&&AC.resume()}catch(e){}last=performance.now();setTimeout(fit,50)}});
+window.addEventListener('pageshow',()=>{last=performance.now();setTimeout(fit,50)});
 $('pause').onclick=()=>{if(st==='play'){st='pause';musOff(1);$('ovPause').classList.add('on')}};
 $('bRes').onclick=()=>{$('ovPause').classList.remove('on');st='play'};
 $('bQuit').onclick=()=>{$('ovPause').classList.remove('on');lives=0;gameOver()};
