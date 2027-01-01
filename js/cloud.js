@@ -102,6 +102,17 @@
       if (q2.error) throw q2.error;
       var seen = {}, out = [];
       q2.data.forEach(function (r) { if (seen[r.user_id] || out.length >= 10) return; seen[r.user_id] = 1; out.push({ id: myId(c, r.user_id), s: r.score, data: function () { return { name: r.name, score: r.score, round: r.round }; } }); });
+      // 1.50: laufende Solo-Runden („▶ läuft“) – zählen, wenn sie höher sind als der beste fertige Lauf
+      if (name === 'solo') { try {
+        var ql = await sb.from('solo_live').select('user_id,name,score,round').gt('updated_at', new Date(Date.now() - 7 * 864e5).toISOString()).gt('score', 0).order('score', { ascending: false }).limit(20);
+        if (!ql.error && ql.data) ql.data.forEach(function (r) {
+          var id = myId(c, r.user_id), best = 0; q2.data.forEach(function (x) { if (x.user_id === r.user_id && x.score > best) best = x.score; });
+          if (r.score <= best) return;
+          out = out.filter(function (x) { return x.id !== id; });
+          out.push({ id: id, s: r.score, data: function () { return { name: r.name, score: r.score, round: r.round, lv: 1 }; } });
+        });
+        out.sort(function (a, b) { return b.s - a.s; });
+      } catch (e) {} }
       // 1.25: Bots spielen auch Solo (eher schwach) und stehen mit in der Solo-Top-10
       if (name === 'solo') { try {
         var qs = await sb.from('bots').select('id,name,best_solo,max_round').gt('best_solo', 0).order('best_solo', { ascending: false }).limit(10);
@@ -340,10 +351,13 @@
       if (q.error) throw q.error;
       return (q.data || []).filter(function (r) { return r.user_id !== c.uid; }).map(function (r) { return { u: r.user_id, name: clampName(r.name), tro: r.tro, curve: (r.curve || []).map(function (v) { return Math.max(0, +v || 0); }) }; });
     },
+    // 1.50: laufende Solo-Runde melden / beenden
+    soloLive: async function (s, r) { var c = await start(); if (!c) return; try { await c.sb.rpc('ba_solo_live', { s: Math.max(0, Math.round(+s || 0)), r: Math.max(0, Math.round(+r || 0)) }); } catch (e) {} },
+    soloLiveEnd: async function () { var c = await start(); if (!c) return; try { await c.sb.rpc('ba_solo_live_end'); } catch (e) {} },
     saveGhost: async function (g) {
       var c = await start(); if (!c) return;
       var curve = (g.curve || []).slice(0, 200).map(function (v) { return Math.max(0, Math.round(+v || 0)); });
-      var q = await c.sb.from('ghosts').insert({ name: clampName(g.name), tro: Math.max(0, Math.round(g.tro || 0)), place: Math.min(10, Math.max(1, g.place | 0)), curve: curve });
+      var q = await c.sb.from('ghosts').insert({ name: clampName(g.name), tro: Math.max(0, Math.round(g.tro || 0)), place: Math.min(10, Math.max(1, g.place | 0)), curve: curve, dbl: !!g.dbl });
       if (q.error) throw q.error;
     },
     feedback: async function (f) {
