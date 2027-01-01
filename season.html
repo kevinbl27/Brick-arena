@@ -179,6 +179,9 @@ canvas{position:absolute;left:50%;top:0;transform:translateX(-50%);touch-action:
 .bu{padding:4px 8px;border-radius:0;background:none;border-style:solid;border-color:transparent;border-width:9px 14px;border-image:url(img/sb/ui_lb_row.webp) 16 24 fill / 9px 14px}
 .bu button{min-width:74px;height:38px;padding:0;border-radius:0;background:none;box-shadow:none;color:#ffd79a;text-shadow:0 1px 2px #000;border-style:solid;border-color:transparent;border-width:7px 15px;border-image:url(img/sb/ui_lb_tab_on.webp) 30 60 fill / 7px 15px}
 .bu button:disabled{background:none;color:#8a7a6a;border-image-source:url(img/sb/ui_lb_tab_off.webp)}
+#sin{position:fixed;inset:0;z-index:100;pointer-events:none;display:flex;align-items:center;justify-content:center;overflow:hidden;background:rgba(8,2,2,1);transition:background .9s .25s}
+#sin img{width:40vmin;height:40vmin;will-change:transform,opacity;backface-visibility:hidden;transform:scale(9) rotate(0deg);filter:drop-shadow(0 0 30px rgba(255,120,30,.9));transition:transform 1.1s cubic-bezier(.15,.6,.3,1),opacity .5s .7s}
+#sin.go{background:rgba(8,2,2,0)}#sin.go img{transform:scale(.05) rotate(-540deg);opacity:0}
 </style>
 </head>
 <body>
@@ -192,6 +195,7 @@ canvas{position:absolute;left:50%;top:0;transform:translateX(-50%);touch-action:
   <div id="wrap"><canvas id="c"></canvas><button id="pause">❚❚</button><div id="balls">×10</div><button id="sp" aria-label="Lava-Meteor"><i></i></button></div>
 </div>
 <div id="banner"><b id="bt"></b><small id="bs"></small></div>
+<div id="sin" style="display:none"><img src="img/sb/ui_portal.webp" alt=""></div><script>if(/from=menu/.test(location.search))document.getElementById('sin').style.display='flex'</script>
 <div class="ov" id="ovStart"><div class="card"><h2>Bollwerk</h2><p style="margin:0 0 6px;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:#f0b766">Season-Modus · Testversion</p><div class="intro"><div><img src="img/sb/ui_hud_tower.webp" alt="">Verteidige deine Burg gegen die Stein-Golems</div><div><img src="img/sb/ui_hud_ring.webp" alt="">Halte jede Welle, bis der Countdown abläuft</div><div><img src="img/sb/ui_portal.webp" alt="">Treffer laden den Lava-Meteor auf</div><div><img src="img/sb/mut_boss.webp" alt="">Jede 5. Welle kommt ein Boss aus dem Portal</div></div><div class="stats"><div><small>Season gesamt</small><b id="sTot">0</b></div><div><small>Bester Lauf</small><b id="sBest">0</b></div></div><div class="stn"><b id="sSt">0</b> Münzen</div><button class="btn" id="bStart">Spielen</button><button class="btn sec" id="bBau">🏰 Burg-Shop</button><button class="btn sec" id="bLb">🏆 Season-Rangliste</button><button class="btn sec" id="bBack">Zurück zum Spiel</button></div></div>
 <div class="ov" id="ovUp"><div class="card"><h2 id="upH">Welle geschafft!</h2><p id="upP"></p><div id="ups"></div></div></div>
 <div class="ov" id="ovPause"><div class="card"><h2>Pause</h2><button class="btn" id="bRes">Weiter</button><button class="btn sec" id="bQuit">Lauf beenden</button></div></div>
@@ -206,7 +210,7 @@ canvas{position:absolute;left:50%;top:0;transform:translateX(-50%);touch-action:
 <div class="ov" id="ovLock"><div class="card"><h2>Seasons</h2><p>Coming soon 👀</p><button class="btn" onclick="location.href='./'">Zum Spiel</button></div></div>
 <script>
 /* Immer die neueste Version: wenn der Browser eine alte season.html aus dem Speicher zeigt, einmal neu laden */
-(function(){const B='SBV_20270101_1925';try{fetch('sb_ver.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();if(v&&v!==B){const k='sb_rl_'+v;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');const u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}}}).catch(()=>{})}catch(e){}})();
+(function(){const B='SBV_20270101_1930';try{fetch('sb_ver.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();if(v&&v!==B){const k='sb_rl_'+v;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');const u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}}}).catch(()=>{})}catch(e){}})();
 </script>
 <script>
 'use strict';
@@ -654,7 +658,7 @@ function renderLb(D){const fmt=v=>lbKind==='w'?'Welle '+v:nf(v);const rows=(D.to
    '<button class="lbx" id="lbClose">Schließen</button>';
   [...$('lbBox').querySelectorAll('.tabs button')].forEach(b=>b.onclick=()=>{lbKind=b.dataset.k;showLb()});$('lbClose').onclick=()=>$('ovLb').classList.remove('on');const mr=$('lbBox').querySelector('.r.mine');if(mr)mr.scrollIntoView({block:'center'})}
 $('bLb').onclick=$('bLb2').onclick=()=>showLb();
-function menu(){menuSt();$('sTot').textContent=nf(LS.get('ba_sb_tot',0));$('sBest').textContent=nf(LS.get('ba_sb_best',0));$('ovStart').classList.add('on')}
+function menu(){if(/from=menu/.test(location.search)&&!menu._d){menu._d=1;const f=$('sin');f.style.display='flex';requestAnimationFrame(()=>requestAnimationFrame(()=>f.classList.add('go')));setTimeout(()=>f.remove(),1500);try{history.replaceState(null,'',location.pathname+'?k=burg')}catch(e){}}menuSt();$('sTot').textContent=nf(LS.get('ba_sb_tot',0));$('sBest').textContent=nf(LS.get('ba_sb_best',0));$('ovStart').classList.add('on')}
 
 // ---------- Schleife ----------
 let last=performance.now();
