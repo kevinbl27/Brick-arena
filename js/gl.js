@@ -43,7 +43,7 @@ function tex(src,ver){
   if(t&&(ver==null||t.ver===ver))return t.t;
   const w=src.naturalWidth||src.videoWidth||src.width,h=src.naturalHeight||src.videoHeight||src.height;if(!w||!h)return null;
   if(!t){t={t:gl.createTexture(),ver:-1};texMap.set(src,t)}
-  gl.bindTexture(gl.TEXTURE_2D,t.t);curTex=null;
+  flush();/* 1.51.1: erst die wartenden Bilder zeichnen, sonst landen sie auf der neuen Textur (Flackern/fehlender Hintergrund) */gl.bindTexture(gl.TEXTURE_2D,t.t);curTex=null;
   try{gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,src)}catch(e){return null}
   const mip=(gl2||(pow2(w)&&pow2(h)))&&src._nomip!==true;
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
