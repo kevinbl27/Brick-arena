@@ -375,12 +375,26 @@ header small{letter-spacing:.3px}
 body.sgoing #start *,body.sgoing #start *::before,body.sgoing #start *::after{animation-play-state:paused!important}
 #sgo{position:fixed;inset:0;z-index:100000;pointer-events:all;display:flex;align-items:center;justify-content:center;overflow:hidden}
 #sgo i{position:absolute;inset:0;will-change:opacity;background:radial-gradient(circle at 50% 50%,rgba(40,8,2,.0),rgba(8,2,2,.95) 70%);opacity:0;transition:opacity .5s}
-#sgo img{position:relative;width:40vmin;height:40vmin;will-change:transform,opacity;backface-visibility:hidden;transform:scale(.05) rotate(0deg);opacity:0;transition:transform 1.45s cubic-bezier(.55,0,.85,.4),opacity .3s}
+#sgo img{position:relative;width:40vmin;height:40vmin;will-change:transform,opacity;backface-visibility:hidden;transform:scale(.05) rotate(0deg);opacity:0;transition:transform 1.45s cubic-bezier(.45,0,.55,1),opacity .3s}
 #sgo b small{display:block;font-size:15px;letter-spacing:4px;margin-top:2px;text-align:center}
-#sgo u{position:absolute;width:60vmin;height:60vmin;border-radius:50%;background:radial-gradient(circle,rgba(255,140,40,.75),rgba(255,80,10,.25) 45%,rgba(255,60,0,0) 70%);transform:scale(.05);opacity:0;will-change:transform,opacity;transition:transform 1.45s cubic-bezier(.55,0,.85,.4),opacity .3s}#sgo.on u{transform:scale(7);opacity:1}
+#sgo u{position:absolute;width:60vmin;height:60vmin;border-radius:50%;background:radial-gradient(circle,rgba(255,140,40,.75),rgba(255,80,10,.25) 45%,rgba(255,60,0,0) 70%);transform:scale(.05);opacity:0;will-change:transform,opacity;transition:transform 1.45s cubic-bezier(.45,0,.55,1),opacity .3s}#sgo.on u{transform:scale(7);opacity:1}
 #sgo b{position:absolute;bottom:22%;font:700 34px Fredoka,sans-serif;letter-spacing:6px;color:#ffd79a;text-shadow:0 3px 0 #5a1c06,0 0 24px rgba(255,120,30,.8);opacity:0;transform:translateY(12px);transition:opacity .4s .25s,transform .4s .25s}
+#sgo em{position:absolute;inset:0;background:#080202;opacity:0;will-change:opacity;transition:opacity .28s 1.12s;z-index:3}#sgo.on em{opacity:1}
 #sgo.on i{opacity:1}#sgo.on img{transform:scale(9) rotate(720deg);opacity:1}#sgo.on b{opacity:1;transform:none}
 /* Seasons-Kachel brennt: wandernder Feuerrand, Glut-Schein und aufsteigende Funken */
+
+/* 1.52.9: Seasons-Kachel – Feuer nur voll, wenn ausgewählt; Auswahl klar erkennbar */
+#mtabs .seg.ssn .cs{line-height:1;white-space:nowrap;margin-top:0;margin-bottom:2px}
+#segS.sfire:not(.on)::before{opacity:.5;padding:2px}
+#segS.sfire:not(.on)::after,#segS.sfire:not(.on) .emb{display:none}
+#mtabs .seg.ssn.sfire.on{border:2px solid #ffd36a;background:linear-gradient(160deg,rgba(255,170,60,.28),rgba(255,90,20,.10));box-shadow:inset 0 1px 0 rgba(255,235,180,.55),0 0 22px rgba(255,140,40,.6);color:#fff1c9}
+#mtabs .seg.ssn.sfire.on .mdi{transform:none;animation:none;filter:drop-shadow(0 0 6px rgba(255,170,60,.8))}
+#segS .ssel{display:none;position:absolute;left:50%;bottom:-8px;width:22px;height:4px;margin-left:-11px;border-radius:3px;background:#ffd36a;box-shadow:0 0 8px rgba(255,200,80,.9)}#segS.on .ssel{display:block}
+#mtabs .seg.on::after{content:'';position:absolute;left:50%;bottom:-7px;width:22px;height:4px;margin-left:-11px;border-radius:3px;background:#ffd36a;box-shadow:0 0 8px rgba(255,200,80,.9)}
+#mtabs .seg{position:relative}
+#segS.sfire.on::after{display:block}
+.sbcd{display:inline-flex;align-items:center;gap:6px;margin:3px auto 1px;padding:3px 12px;border-radius:99px;font-size:11.5px;font-weight:600;color:#f3e6cf;background:rgba(40,10,4,.7);border:1px solid rgba(255,140,50,.55);box-shadow:0 0 10px rgba(255,110,30,.25)}
+.sbcd b{color:#ffcc4d;font-variant-numeric:tabular-nums}
 @keyframes ssnope{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}#go.ssnope{animation:ssnope .35s}
 #segS.sfire{position:relative;isolation:isolate;overflow:visible}
 #segS.sfire::before{content:'';position:absolute;inset:-3px;border-radius:19px;z-index:-1;padding:3px;background:conic-gradient(from var(--fa,0deg),#ff3d00,#ffb300,#ff6a00,#ffe27a,#ff2d00,#ff9800,#ff3d00);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:segFire 2.6s linear infinite;filter:drop-shadow(0 0 6px rgba(255,120,20,.9))}
@@ -1434,7 +1448,7 @@ body:has(#over.on) #elb{display:none!important}
 #mtabs .seg:not(.on) .mdi{filter:drop-shadow(0 3px 4px rgba(0,0,0,.5)) saturate(.75) brightness(.9)}
 #mtabs .seg.on .mdi{transform:scale(1.1);animation:mdB 2.4s ease-in-out infinite}
 @keyframes mdB{50%{transform:scale(1.1) translateY(-2px)}}
-#mtabs .seg.ssn .mdi{width:40px;height:40px}
+#mtabs .seg.ssn .mdi{width:31px;height:31px;margin-top:0}
 @media (max-height:700px){#mtabs .seg{height:56px!important}#mtabs .seg .mdi{width:26px;height:26px}}
 /* 1.28: Fußzeile ganz unten im Startmenü */
 #sfoot{display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:16px;padding:0 60px 84px;box-sizing:border-box;width:100%;text-align:center}
@@ -1656,7 +1670,7 @@ body:has(.ov.on:not(#start)) #start *,body:has(.ov.on:not(#start)) #start::befor
 </style>
 </head>
 <body>
-<div id="boot" style="position:fixed;inset:0;z-index:99999;background:#0a0f2c;touch-action:none;cursor:pointer"><canvas style="display:block;width:100%;height:100%"></canvas></div><script src="js/boot.js?v=1.52.8"></script><script>/* 1.27: Fehler automatisch melden (max. 5 pro Besuch) */(function(){let n=0;const seen={};function rep(m,s,l){try{m=String(m||'');if(!m||/^Script error/.test(m)||n>=5)return;const k=m+'|'+l;if(seen[k])return;seen[k]=1;n++;const go=()=>window.BA_NET&&window.BA_NET.logErr?window.BA_NET.logErr(m,String(s||'').split('/').pop(),l,window.BA_VERSION):setTimeout(go,3000);setTimeout(go,500)}catch(e){}}
+<div id="boot" style="position:fixed;inset:0;z-index:99999;background:#0a0f2c;touch-action:none;cursor:pointer"><canvas style="display:block;width:100%;height:100%"></canvas></div><script src="js/boot.js?v=1.52.9"></script><script>/* 1.27: Fehler automatisch melden (max. 5 pro Besuch) */(function(){let n=0;const seen={};function rep(m,s,l){try{m=String(m||'');if(!m||/^Script error/.test(m)||n>=5)return;const k=m+'|'+l;if(seen[k])return;seen[k]=1;n++;const go=()=>window.BA_NET&&window.BA_NET.logErr?window.BA_NET.logErr(m,String(s||'').split('/').pop(),l,window.BA_VERSION):setTimeout(go,3000);setTimeout(go,500)}catch(e){}}
 addEventListener('error',e=>{if(e&&e.message)rep(e.message,e.filename,e.lineno)});addEventListener('unhandledrejection',e=>{const r=e&&e.reason;rep('Promise: '+(r&&(r.message||r))||'?','',0)})})();</script>
 
 <div id="app">
@@ -1680,7 +1694,7 @@ addEventListener('error',e=>{if(e&&e.message)rep(e.message,e.filename,e.lineno)}
     <div id="stdeco" aria-hidden="true"><i class="hx"></i><i class="spot"></i><i class="gb g1"></i><i class="gb g2"></i><i class="gb g3"></i><i class="gb g4"></i><i class="gb g5"></i><i class="gb g6"></i></div>
     <button id="prof"><span class="pm"></span><span class="pt"><b id="pn">Spieler</b><small id="pl">Bronze I</small></span><span id="pc"></span></button><div id="logo"><h1>BRICK<br>ARENA</h1><span class="beta">BETA</span></div><div id="stcan" aria-hidden="true"><i class="glow"></i><i class="o o1"></i><i class="o o2"></i><i class="o o3"></i><i class="o o4"></i><img src="img/cannon.webp" alt="" draggable="false"></div>
     <input id="nm" maxlength="16" placeholder="Dein Name" autocomplete="off">
-    <div class="tabs" id="mtabs"><button class="seg" data-m="solo"><img class="mdi" src="img/md_solo.webp" alt="" draggable="false"><span>Solo</span></button><button class="seg" data-m="arena" id="segA"><img class="mdi" src="img/md_arena.webp" alt="" draggable="false"><span>Arena</span></button><button class="seg ssn" id="segS" type="button"><img class="mdi" src="img/md_seasons.webp" alt="" draggable="false"><span>Seasons</span><small class="cs">Coming soon</small></button><script>try{if(localStorage.getItem('ba_st')==='1')document.querySelector('#segS .cs').textContent='Die letzte Festung'}catch(e){}</script><script>(function(){const b=document.getElementById('segS');if(!b)return;try{if(localStorage.getItem('ba_st')!=='1')return}catch(e){return}b.classList.add('sfire');for(let i=0;i<7;i++){const e=document.createElement('i');e.className='emb';e.style.left=(10+i*13)+'%';e.style.animationDelay=(i*.37)+'s';e.style.setProperty('--dx',((i%3)-1)*8+'px');b.appendChild(e)}})()</script></div><div class="tabs" id="dtabs"><button class="seg" data-d="easy">Leicht</button><button class="seg" data-d="mid">Mittel</button><button class="seg" data-d="hard">Schwer</button></div><div id="hint" style="font-size:13px;color:var(--mut);max-width:300px"></div><button class="btn" id="resume" style="display:none"></button><button class="btn" id="go">Start</button><div id="coopl"></div>
+    <div class="tabs" id="mtabs"><button class="seg" data-m="solo"><img class="mdi" src="img/md_solo.webp" alt="" draggable="false"><span>Solo</span></button><button class="seg" data-m="arena" id="segA"><img class="mdi" src="img/md_arena.webp" alt="" draggable="false"><span>Arena</span></button><button class="seg ssn" id="segS" type="button"><img class="mdi" src="img/md_seasons.webp" alt="" draggable="false"><span>Seasons</span><small class="cs">Coming soon</small></button><script>try{if(localStorage.getItem('ba_st')==='1')document.querySelector('#segS .cs').textContent='Die letzte Festung'}catch(e){}</script><script>(function(){const b=document.getElementById('segS');if(!b)return;try{if(localStorage.getItem('ba_st')!=='1')return}catch(e){return}b.classList.add('sfire');{const q=document.createElement('b');q.className='ssel';b.appendChild(q)}for(let i=0;i<7;i++){const e=document.createElement('i');e.className='emb';e.style.left=(10+i*13)+'%';e.style.animationDelay=(i*.37)+'s';e.style.setProperty('--dx',((i%3)-1)*8+'px');b.appendChild(e)}})()</script></div><div class="tabs" id="dtabs"><button class="seg" data-d="easy">Leicht</button><button class="seg" data-d="mid">Mittel</button><button class="seg" data-d="hard">Schwer</button></div><div id="hint" style="font-size:13px;color:var(--mut);max-width:300px"></div><button class="btn" id="resume" style="display:none"></button><button class="btn" id="go">Start</button><div id="coopl"></div>
     <div id="lbt">Rangliste</div><div id="lb"></div><div id="sfoot"><div id="cs" style="color:var(--mut);font-size:14px"></div><div id="cl" style="color:var(--mut);font-size:12px"></div><div style="color:var(--mut);font-size:11px;opacity:.75">Version <span id="verl"></span> · <u id="newsl" style="cursor:pointer">Was ist neu?</u> · <u id="fbl" style="cursor:pointer">Feedback</u> · <u id="lgl" style="cursor:pointer">Impressum &amp; Datenschutz</u></div><div class="cpy">© 2026 Brick Team</div></div><div id="pquest"></div><div id="ptrop"></div><div class="tabs" id="snav"><button class="nv on" data-p="play"><svg viewBox="0 0 24 24"><path d="M6 8h12a4 4 0 014 4v1a4 4 0 01-7 2.6L14 14h-4l-1 1.6A4 4 0 012 13v-1a4 4 0 014-4zM7 10v4M5 12h4M16 11h.01M18 13h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Spielen</button><button class="nv" data-p="quest"><svg viewBox="0 0 24 24"><path d="M4 10h16v10H4zM2 7h20v3H2zM12 7v13M12 7c-2-4-6-4-6-1s6 1 6 1zm0 0c2-4 6-4 6-1s-6 1-6 1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Belohnungen<i id="qdot"></i></button><button class="nv" data-p="trop"><svg viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 01-10 0zM7 6H4a3 3 0 003 4M17 6h3a3 3 0 01-3 4M12 14v4M8 21h8M9 18h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Arena<i id="rdot"></i></button></div>
   </div>
   <div class="ov" id="over">
@@ -1695,9 +1709,9 @@ addEventListener('error',e=>{if(e&&e.message)rep(e.message,e.filename,e.lineno)}
   </div>
 </div>
 </div>
-<script>window.BA_VERSION="1.52.8";</script>
-<script src="js/gl.js?v=1.52.8"></script>
-<script src="js/cloud.js?v=1.52.8"></script>
+<script>window.BA_VERSION="1.52.9";</script>
+<script src="js/gl.js?v=1.52.9"></script>
+<script src="js/cloud.js?v=1.52.9"></script>
 <script>
 (()=>{
 const COLS=8,ROWS=11,C=document.getElementById('c');let X=C.getContext('2d');
@@ -1896,7 +1910,10 @@ function renderSbBoard(){const D=SBT.d,rows=(D&&D.top||[]).slice(0,10);sbTopLoad
   let h=rows.length?rows.map((r,i)=>'<div class="'+(r.me?'me ':'')+(i<3?'t'+(i+1):'')+'">'+(i<3?'<i class="t10i"><img src="img/rk_'+(i+1)+'.webp" alt="'+(i+1)+'"></i>':'<b class="t10n">'+(i+1)+'</b>')+'<span>'+esc(r.me?(name||r.n):r.n)+'</span><em style="font-style:normal">'+nf(+r.v||0)+'</em></div>').join(''):'<div style="color:var(--mut)">'+(D?'Noch keine Einträge. Sei der Erste!':SBT.fail?'Keine Verbindung \u2013 versuch es gleich nochmal':'Wird geladen …')+'</div>';
   if(D&&D.rank>10&&!rows.some(r=>r.me))h+='<div class="me lbme"><b class="t10n">'+nf(D.rank)+'</b><span>'+esc(name||'Spieler')+'</span><em style="font-style:normal">'+nf(+D.total||0)+'</em></div>';
   $('lb').innerHTML=h;
-  $('lbt').innerHTML='<div class="t10h"><img src="img/t10_head.webp" alt=""><b>TOP 10</b><i class="sp s1"></i><i class="sp s2"></i><i class="sp s3"></i></div><small>Season 1 \u00b7 Bestenliste nach Punkten \u00b7 alle Spieler</small>'}
+  $('lbt').innerHTML='<div class="t10h"><img src="img/t10_head.webp" alt=""><b>TOP 10</b><i class="sp s1"></i><i class="sp s2"></i><i class="sp s3"></i></div><small>Season 1 \u00b7 Die letzte Festung \u00b7 nach Punkten</small><div class="sbcd">\u23f3 Season endet in <b id="sbcdT">'+sbLeft()+'</b></div>'}
+function sbEnd(){const e=SBT.d&&SBT.d.season&&SBT.d.season.end;const t=e?+new Date(e):0;return t>0?t:Date.UTC(2027,2,14,23)}
+function sbLeft(){const ms=Math.max(0,sbEnd()-Date.now()),d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60,sec=Math.floor(ms/1e3)%60;return ms<=0?'beendet':d>0?d+' T '+h+' Std '+m+' Min':h+' Std '+m+' Min '+sec+' Sek'}
+setInterval(()=>{const e=document.getElementById('sbcdT');if(e&&!document.hidden)e.textContent=sbLeft()},1000)
 function renderBoard(){if(typeof ssnPeek!=='undefined'&&ssnPeek&&sbTester()){renderSbBoard();return}
   const list=boardList(lmode()).slice(0,10),A10=true,SOLO=lmode()!=='arena';
   // 1.22: Arena-Top-10 im Prunk-Design (Higgsfield-Kopf, Wappen f\u00fcr Platz 1\u20133)
@@ -3994,7 +4011,7 @@ function confirmNew(btn,fn){const sv=LS.get('bb_save',null);if(mode!=='solo'||!s
 $('go').onclick=()=>{if(ssnPeek){let t=false;try{t=localStorage.getItem('ba_st')==='1'}catch(e){}if(t){seasonGo();return}try{const g=$('go');g.classList.remove('ssnope');void g.offsetWidth;g.classList.add('ssnope')}catch(e){}return}startFlow($('go'))};
 /* Season-Übergang: das Portal öffnet sich und zieht einen in die Season */
 let sgoImg=null;function sgoPre(){if(!sgoImg){sgoImg=new Image();sgoImg.src='img/sb/ui_portal.webp'}return sgoImg}
-function seasonGo(){if(document.getElementById('sgo'))return;try{sfx('ui')}catch(e){}const im=sgoPre();try{['season.html','img/sb/bg2c0.webp','snd/sb_menu.mp3'].forEach(h=>{const l=document.createElement('link');l.rel='prefetch';l.href=h;document.head.appendChild(l)})}catch(e){}document.body.classList.add('sgoing');const go=()=>{const d=document.createElement('div');d.id='sgo';d.innerHTML='<i></i><u></u><img src="img/sb/ui_portal.webp" alt=""><b>SEASON 1<small>DIE LETZTE FESTUNG</small></b>';document.body.appendChild(d);requestAnimationFrame(()=>requestAnimationFrame(()=>d.classList.add('on')));setTimeout(()=>{location.href='season.html?from=menu'},1500)};(im.decode?im.decode():Promise.resolve()).then(go,go)}$('wtr').onclick=()=>{$('menu').onclick()};
+function seasonGo(){if(document.getElementById('sgo'))return;try{sfx('ui')}catch(e){}const im=sgoPre();try{['season.html','img/sb/bg2c0.webp','snd/sb_menu.mp3'].forEach(h=>{const l=document.createElement('link');l.rel='prefetch';l.href=h;document.head.appendChild(l)})}catch(e){}document.body.classList.add('sgoing');const go=()=>{const d=document.createElement('div');d.id='sgo';d.innerHTML='<i></i><u></u><em></em><img src="img/sb/ui_portal.webp" alt=""><b>SEASON 1<small>DIE LETZTE FESTUNG</small></b>';document.body.appendChild(d);requestAnimationFrame(()=>requestAnimationFrame(()=>d.classList.add('on')));setTimeout(()=>{location.href='season.html?from=menu'},1500)};(im.decode?im.decode():Promise.resolve()).then(go,go)}$('wtr').onclick=()=>{$('menu').onclick()};
 $('clipb').onclick=async()=>{if(!CLIP.ok){toast('Dein Browser kann leider keine Clips aufnehmen');return}if(!CLIP.blob){toast(CLIP.rec?'Clip wird noch erstellt \u2026':'Diesmal gibt es keinen Clip \u2013 gefilmt wird kurz vor einem Rauswurf oder wenn die Steine unten ankommen');return}const ext=CLIP.blob.type.includes('mp4')?'mp4':'webm';await shareFile(CLIP.blob,'brick-arena-clip.'+ext,'Brick Arena')};
 $('gshr').onclick=()=>gameShare();document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-gshr]'))gameShare()});
 $('imgb').onclick=async()=>{if(window._lp&&window._lp<=3&&mode==='arena'){try{const b=await resultImg();await arenaShare(b)}catch(e){gameShare(arWinTxt())}return}try{const b=await resultImg();if(b)await shareFile(b,'brick-arena-ergebnis.png','Brick Arena')}catch(e){toast('Bild konnte nicht erstellt werden')}};
