@@ -208,6 +208,11 @@ canvas{position:absolute;left:50%;top:0;transform:translateX(-50%);touch-action:
 .up i{position:relative}.up i .ub{position:absolute;right:-6px;bottom:-5px;min-width:22px;padding:1px 5px;border-radius:9px;background:linear-gradient(#ffd766,#e08a16);color:#3a1604;font:800 11px Fredoka,sans-serif;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.6);border:1px solid #fff3c2}
 .up.pech em{color:#9a8a78!important}
 .up i.cf{width:46px;height:46px;margin:3px;box-sizing:border-box;border-radius:11px;border:3px solid #f0c354;background:radial-gradient(circle at 40% 30%,#3d63d6,#172c72 75%);box-shadow:inset 0 0 0 1px #8a5a12,0 2px 4px rgba(0,0,0,.55)}.up i.cf img{width:32px;height:32px}
+#bossbar{margin:0 34px 3px!important;padding:0 6px 0 0!important;border-width:6px 12px!important;gap:6px!important;filter:drop-shadow(0 2px 4px rgba(0,0,0,.55))!important}
+#bossbar img{width:24px!important;height:24px!important}
+#bossbar div{display:flex;align-items:center;gap:7px}
+#bossbar b{display:inline!important;margin:0!important;font-size:10px!important;white-space:nowrap}
+#bossbar span{flex:1;height:6px!important}
 </style>
 </head>
 <body>
@@ -236,7 +241,7 @@ canvas{position:absolute;left:50%;top:0;transform:translateX(-50%);touch-action:
 <div class="ov" id="ovLock"><div class="card"><h2>Seasons</h2><p>Coming soon 👀</p><button class="btn" onclick="location.href='./'">Zum Spiel</button></div></div>
 <script>
 /* Immer die neueste Version: wenn der Browser eine alte season.html aus dem Speicher zeigt, einmal neu laden */
-(function(){const B='SBV_20270101_2205';try{fetch('sb_ver.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();if(v&&v!==B){const k='sb_rl_'+v;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');const u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}}}).catch(()=>{})}catch(e){}})();
+(function(){const B='SBV_20270101_2330';try{fetch('sb_ver.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();if(v&&v!==B){const k='sb_rl_'+v;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');const u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}}}).catch(()=>{})}catch(e){}})();
 </script>
 <script>
 'use strict';
