@@ -282,7 +282,7 @@ const mulTxt=()=>'×'+MULT.toFixed(MULT%1?(MULT*10%1?2:1):0).replace('.',',');
 function base(){return 6*Math.pow(1.18,wave-1)*(hasM('riesen')?1.4:1)}
 function speedMul(){return (1+(wave-1)*.017)*FH/14*(hasM('flink')?1.2:1)} /* kürzeres Feld = gleich viel Zeit bis zur Burg */
 function spawnRate(){return (5+(wave-1)*.45)/10*(hasM('sturm')?1.3:1)}
-function countdown(w){return w<=2?15:w<=5?20:w<=9?25:30} /* Kevin: erst kurz, dann länger */
+function countdown(w){return w<=5?25:30} /* Kevin: erst kurz, dann länger */
 
 // ---------- Layout ----------
 function fit(){if(castBG()){FH=12.5;CH=FH*(1/CBY-1)}else{FH=14;CH=2.4}const r=$('wrap').getBoundingClientRect();dpr=Math.min(2,window.devicePixelRatio||1);S=Math.min(r.width/FW,r.height/(FH+CH));VW=FW*S;VH=(FH+CH)*S;CW=Math.round(r.width);OX=(CW-VW)/2;C.width=Math.round(CW*dpr);C.height=Math.round(VH*dpr);C.style.width=CW+'px';C.style.height=VH+'px';buildBG();buildCastle();buildLava();ESC.clear()}
@@ -528,7 +528,7 @@ function draw(tm){X.setTransform(dpr,0,0,dpr,0,0);const sx=shake?(Math.random()-
   // Zielhilfe
   if(aim!=null&&!balls.length&&queue===0&&st==='play'){let x=cx(),y=ly(),vx=Math.cos(aim),vy=Math.sin(aim);X.setLineDash([S*.15,S*.14]);X.strokeStyle='rgba(255,220,150,.75)';X.lineWidth=Math.max(2,S*.05);X.beginPath();X.moveTo(x*S,y*S);let b=0;for(let d=0;d<18&&b<2;d+=.05){x+=vx*.05;y+=vy*.05;if(x<.41||x>FW-.41){vx=-vx;b++}if(y<.13){vy=-vy;b++}if(en.some(e=>x>e.x&&x<e.x+e.w&&y>e.y&&y<e.y+e.h))break;X.lineTo(x*S,y*S)}X.stroke();X.setLineDash([])}
   // Bälle
-  for(const b of balls){if(b.gold){X.save();X.globalCompositeOperation='lighter';X.globalAlpha=.7;const gz=S*.55;X.drawImage(glowC(),b.x*S-gz/2,b.y*S-gz/2,gz,gz);X.restore()}if(b.fire){X.fillStyle='rgba(255,120,30,.5)';X.beginPath();X.arc(b.x*S,b.y*S,S*.24,0,6.283);X.fill()}if(ok('ball_sb')){const z=S*.34,fi=(Math.floor(tm*14+(b.ph||0))%24+24)%24;X.drawImage(IM.ball_sb,fi*64,0,64,64,b.x*S-z/2,b.y*S-z/2,z,z)}else if(ok('ball_gold')){const z=S*.3;X.drawImage(IM.ball_gold,b.x*S-z/2,b.y*S-z/2,z,z)}else{X.fillStyle='#ffe07a';X.beginPath();X.arc(b.x*S,b.y*S,S*.13,0,6.283);X.fill()}}
+  for(const b of balls){if(b.gold){X.save();X.globalCompositeOperation='lighter';X.globalAlpha=.7;const gz=S*.55;X.drawImage(glowC(),b.x*S-gz/2,b.y*S-gz/2,gz,gz);X.restore()}if(b.fire){X.fillStyle='rgba(255,120,30,.5)';X.beginPath();X.arc(b.x*S,b.y*S,S*.24,0,6.283);X.fill()}if(ok('ball_sb')){const z=S*.38,fi=(Math.floor(tm*14+(b.ph||0))%24+24)%24;X.drawImage(IM.ball_sb,fi*64,0,64,64,b.x*S-z/2,b.y*S-z/2,z,z)}else if(ok('ball_gold')){const z=S*.3;X.drawImage(IM.ball_gold,b.x*S-z/2,b.y*S-z/2,z,z)}else{X.fillStyle='#ffe07a';X.beginPath();X.arc(b.x*S,b.y*S,S*.13,0,6.283);X.fill()}}
   // Drops
   for(const d of drops){const k=d.k>1?'it_plus5':'it_plus1',z=S*.6;if(ok(k))X.drawImage(IM[k],d.cx*S-z/2,d.cy*S-z/2,z,z)}
   // Punkte-Popups
