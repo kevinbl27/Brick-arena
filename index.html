@@ -378,6 +378,7 @@ header small{letter-spacing:.3px}
 #sgo b{position:absolute;bottom:22%;font:700 34px Fredoka,sans-serif;letter-spacing:6px;color:#ffd79a;text-shadow:0 3px 0 #5a1c06,0 0 24px rgba(255,120,30,.8);opacity:0;transform:translateY(12px);transition:opacity .4s .25s,transform .4s .25s}
 #sgo.on i{opacity:1}#sgo.on img{transform:scale(9) rotate(540deg);opacity:1}#sgo.on b{opacity:1;transform:none}
 /* Seasons-Kachel brennt: wandernder Feuerrand, Glut-Schein und aufsteigende Funken */
+@keyframes ssnope{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}#go.ssnope{animation:ssnope .35s}
 #segS.sfire{position:relative;isolation:isolate;overflow:visible}
 #segS.sfire::before{content:'';position:absolute;inset:-3px;border-radius:19px;z-index:-1;padding:3px;background:conic-gradient(from var(--fa,0deg),#ff3d00,#ffb300,#ff6a00,#ffe27a,#ff2d00,#ff9800,#ff3d00);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:segFire 2.6s linear infinite;filter:drop-shadow(0 0 6px rgba(255,120,20,.9))}
 #segS.sfire::after{content:'';position:absolute;inset:-10px;border-radius:24px;z-index:-2;background:radial-gradient(ellipse at 50% 100%,rgba(255,110,20,.55),rgba(255,60,0,0) 70%);animation:segGlow 1.6s ease-in-out infinite;pointer-events:none}
@@ -1363,8 +1364,9 @@ body:has(#over.on) #elb{display:none!important}
 #hint.ssh{display:flex;flex-direction:column;gap:2px;color:#e6d6ff}
 #hint.ssh .sst1{font-style:italic;opacity:.85;animation:ssIn .6s ease-out both}#hint.ssh .sst2{font-size:14px;color:#ffd96a;animation:ssIn .6s .5s ease-out both;text-shadow:0 0 12px rgba(255,200,80,.45)}
 @keyframes ssIn{from{opacity:0;transform:translateY(4px)}}
-#start.ssp #lbt,#start.ssp #lb{display:none!important}
-#start.ssv #lbt,#start.ssv #lb,#start.ssv .t10h{display:none!important}
+#start.ssp:not(.sbt) #lbt,#start.ssp:not(.sbt) #lb{display:none!important}
+#start.ssv:not(.sbt) #lbt,#start.ssv:not(.sbt) #lb,#start.ssv:not(.sbt) .t10h{display:none!important}
+#start.sbt #coopl{display:none}
 #go.ssoff{filter:grayscale(.7) brightness(.75)}
 @media (max-height:700px){#mtabs .seg{height:50px;font-size:11.5px}#mtabs .seg svg{width:16px;height:16px}}
 /* 1.28: CEO-Abzeichen */
@@ -1429,7 +1431,7 @@ body:has(#over.on) #elb{display:none!important}
 #mtabs .seg:not(.on) .mdi{filter:drop-shadow(0 3px 4px rgba(0,0,0,.5)) saturate(.75) brightness(.9)}
 #mtabs .seg.on .mdi{transform:scale(1.1);animation:mdB 2.4s ease-in-out infinite}
 @keyframes mdB{50%{transform:scale(1.1) translateY(-2px)}}
-#mtabs .seg.ssn .mdi{width:34px;height:34px}
+#mtabs .seg.ssn .mdi{width:40px;height:40px}
 @media (max-height:700px){#mtabs .seg{height:56px!important}#mtabs .seg .mdi{width:26px;height:26px}}
 /* 1.28: Fußzeile ganz unten im Startmenü */
 #sfoot{display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:16px;padding:0 60px 84px;box-sizing:border-box;width:100%;text-align:center}
@@ -1651,7 +1653,7 @@ body:has(.ov.on:not(#start)) #start *,body:has(.ov.on:not(#start)) #start::befor
 </style>
 </head>
 <body>
-<div id="boot" style="position:fixed;inset:0;z-index:99999;background:#0a0f2c;touch-action:none;cursor:pointer"><canvas style="display:block;width:100%;height:100%"></canvas></div><script src="js/boot.js?v=1.52.6"></script><script>/* 1.27: Fehler automatisch melden (max. 5 pro Besuch) */(function(){let n=0;const seen={};function rep(m,s,l){try{m=String(m||'');if(!m||/^Script error/.test(m)||n>=5)return;const k=m+'|'+l;if(seen[k])return;seen[k]=1;n++;const go=()=>window.BA_NET&&window.BA_NET.logErr?window.BA_NET.logErr(m,String(s||'').split('/').pop(),l,window.BA_VERSION):setTimeout(go,3000);setTimeout(go,500)}catch(e){}}
+<div id="boot" style="position:fixed;inset:0;z-index:99999;background:#0a0f2c;touch-action:none;cursor:pointer"><canvas style="display:block;width:100%;height:100%"></canvas></div><script src="js/boot.js?v=1.52.7"></script><script>/* 1.27: Fehler automatisch melden (max. 5 pro Besuch) */(function(){let n=0;const seen={};function rep(m,s,l){try{m=String(m||'');if(!m||/^Script error/.test(m)||n>=5)return;const k=m+'|'+l;if(seen[k])return;seen[k]=1;n++;const go=()=>window.BA_NET&&window.BA_NET.logErr?window.BA_NET.logErr(m,String(s||'').split('/').pop(),l,window.BA_VERSION):setTimeout(go,3000);setTimeout(go,500)}catch(e){}}
 addEventListener('error',e=>{if(e&&e.message)rep(e.message,e.filename,e.lineno)});addEventListener('unhandledrejection',e=>{const r=e&&e.reason;rep('Promise: '+(r&&(r.message||r))||'?','',0)})})();</script>
 
 <div id="app">
@@ -1690,9 +1692,9 @@ addEventListener('error',e=>{if(e&&e.message)rep(e.message,e.filename,e.lineno)}
   </div>
 </div>
 </div>
-<script>window.BA_VERSION="1.52.6";</script>
-<script src="js/gl.js?v=1.52.6"></script>
-<script src="js/cloud.js?v=1.52.6"></script>
+<script>window.BA_VERSION="1.52.7";</script>
+<script src="js/gl.js?v=1.52.7"></script>
+<script src="js/cloud.js?v=1.52.7"></script>
 <script>
 (()=>{
 const COLS=8,ROWS=11,C=document.getElementById('c');let X=C.getContext('2d');
@@ -1883,7 +1885,16 @@ document.addEventListener('click',async e=>{if(e.target.closest&&e.target.closes
   if(t.classList.contains('frr')&&!e.target.closest('button'))openProfile(t.dataset.pid,t.dataset.n,t.dataset.sc)});
 setInterval(()=>{if(!document.hidden&&$('start').classList.contains('on'))frLoad()},90000);
 const myRkC={};
-function renderBoard(){
+let SBT={d:null,at:0,busy:0};
+function sbTester(){try{return localStorage.getItem('ba_st')==='1'}catch(e){return false}}
+function sbTopLoad(){if(SBT.busy||Date.now()-SBT.at<30000||!window.BA_NET||!window.BA_NET.sbRpc)return;SBT.busy=1;window.BA_NET.sbRpc('ba_sb_state',{kind:'p'}).then(d=>{SBT.busy=0;if(d){SBT.d=d;SBT.at=Date.now()}if(ssnPeek)renderBoard()}).catch(()=>{SBT.busy=0})}
+function renderSbBoard(){const D=SBT.d,rows=(D&&D.top||[]).slice(0,10);sbTopLoad();
+  $('lb').classList.add('a10');$('lbt').classList.add('a10');
+  let h=rows.length?rows.map((r,i)=>'<div class="'+(r.me?'me ':'')+(i<3?'t'+(i+1):'')+'">'+(i<3?'<i class="t10i"><img src="img/rk_'+(i+1)+'.webp" alt="'+(i+1)+'"></i>':'<b class="t10n">'+(i+1)+'</b>')+'<span>'+esc(r.me?(name||r.n):r.n)+'</span><em style="font-style:normal">'+nf(+r.v||0)+'</em></div>').join(''):'<div style="color:var(--mut)">'+(D?'Noch keine Einträge. Sei der Erste!':'Wird geladen …')+'</div>';
+  if(D&&D.rank>10&&!rows.some(r=>r.me))h+='<div class="me lbme"><b class="t10n">'+nf(D.rank)+'</b><span>'+esc(name||'Spieler')+'</span><em style="font-style:normal">'+nf(+D.total||0)+'</em></div>';
+  $('lb').innerHTML=h;
+  $('lbt').innerHTML='<div class="t10h"><img src="img/t10_head.webp" alt=""><b>TOP 10</b><i class="sp s1"></i><i class="sp s2"></i><i class="sp s3"></i></div><small>Season 1 \u00b7 Bestenliste nach Punkten \u00b7 alle Spieler</small>'}
+function renderBoard(){if(typeof ssnPeek!=='undefined'&&ssnPeek&&sbTester()){renderSbBoard();return}
   const list=boardList(lmode()).slice(0,10),A10=true,SOLO=lmode()!=='arena';
   // 1.22: Arena-Top-10 im Prunk-Design (Higgsfield-Kopf, Wappen f\u00fcr Platz 1\u20133)
   $('lb').classList.toggle('a10',A10);$('lbt').classList.toggle('a10',A10);
@@ -2575,9 +2586,9 @@ function showArenaEnd(){const st=standings();{const top=st.slice(0,3),ord=[1,0,2
 function syncSeg(){setTimeout(()=>{try{if(party)partyUI()}catch(e){}},0);renderBoard();pane('play');renderProf();document.querySelectorAll('.seg').forEach(b=>b.classList.toggle('on',b.dataset.m?b.dataset.m===mode:b.dataset.d===diff));
   $('dtabs').style.display='none';$('lbt').style.display=$('lb').style.display='';
   const sv0=LS.get('bb_save',null),sv=sv0&&(sv0.round>1||sv0.score>0||sv0.cont)?sv0:null;$('resume').style.display=(mode==='solo'&&sv)?'':'none';if(sv)$('resume').textContent='▶ Weiter · Runde '+sv.round+' · '+sv.score+' Pkt';$('go').textContent=(mode==='solo'&&sv)?'Neues Spiel':'Spielen';try{goPot()}catch(e){}$('cs').innerHTML='<i class="coin"></i>'+coins+' Münzen';
-  $('start').classList.toggle('ssv',ssnPeek);if(ssnPeek){$('hint').innerHTML='<i class="sst1">Die Arena war erst der Anfang \u2026</i><b class="sst2">Echte Champions. Echte Belohnungen. Bald.</b>';$('hint').classList.add('ssh');document.querySelectorAll('#mtabs .seg').forEach(b=>b.classList.toggle('on',b.id==='segS'));const sT=(()=>{try{return localStorage.getItem('ba_st')==='1'}catch(e){return false}})();if(sT){$('hint').innerHTML='<i class="sst1">Season 1 · Bollwerk</i><b class="sst2">Verteidige deine Burg gegen die Stein-Golems</b>';$('go').classList.remove('ssoff');$('go').textContent='Spielen'}else $('go').classList.add('ssoff');$('resume').style.display='none';$('start').classList.add('ssp');return}$('start').classList.remove('ssp');$('hint').classList.remove('ssh');$('go').classList.remove('ssoff');$('segS').classList.remove('on');
+  $('start').classList.toggle('ssv',ssnPeek);$('start').classList.toggle('sbt',ssnPeek&&sbTester());if(ssnPeek){$('hint').innerHTML='<i class="sst1">Die Arena war erst der Anfang \u2026</i><b class="sst2">Echte Champions. Echte Belohnungen. Bald.</b>';$('hint').classList.add('ssh');document.querySelectorAll('#mtabs .seg').forEach(b=>b.classList.toggle('on',b.id==='segS'));const sT=(()=>{try{return localStorage.getItem('ba_st')==='1'}catch(e){return false}})();if(sT){$('hint').innerHTML='<i class="sst1">Season 1 · Bollwerk</i><b class="sst2">Verteidige deine Burg gegen die Stein-Golems</b>';$('go').classList.remove('ssoff');$('go').textContent='Spielen'}else $('go').classList.add('ssoff');$('resume').style.display='none';$('start').classList.add('ssp');return}$('start').classList.remove('ssp');$('hint').classList.remove('ssh');$('go').classList.remove('ssoff');$('segS').classList.remove('on');
   if(mode==='arena'){let sl='';try{sl='<span class="shint">'+gi('trophy',13)+' Saison '+seasonNo()+' · endet in '+fmtD(seasonEnd()-Date.now())+'</span>'}catch(e){}let dl='';try{dl=decLine()}catch(e){}$('hint').innerHTML='Du gegen 9 Gegner deiner Liga ('+esc(curLg())+') · mit Mutator'+(sl?'<br>'+sl:'')+(dl?'<br><span class="shint dcl">'+dl+'</span>':'')/* 1.50: Maps wandern in den Arena-Reiter, „Zu zweit“ unter den SPIELEN-Knopf */;{const cl=$('coopl');if(cl)cl.innerHTML=party?'':'<span class="coop" data-coop="1"><img src="img/ic_duo.webp" alt="">Neu: Zu zweit spielen \u2013 Freund einladen</span>'}}else{$('hint').textContent='Allein auf Rekordjagd · wird automatisch gespeichert';const cl=$('coopl');if(cl)cl.innerHTML=''}}
-let ssnPeek=false;
+var ssnPeek=false;
 document.querySelectorAll('.seg').forEach(b=>b.onclick=()=>{if(b.id==='segS'){ssnPeek=true;try{if(localStorage.getItem('ba_st')==='1')sgoPre()}catch(e){}try{sfx('ui')}catch(e){}syncSeg();return}ssnPeek=false;if(b.dataset.m)mode=b.dataset.m;if(b.dataset.d)diff=b.dataset.d;LS.set('bb_mode',mode);LS.set('bb_diff',diff);syncSeg()});
 syncSeg();
 $('ab').onclick=()=>{const p=$('ap');p.style.display=p.style.display==='block'?'none':'block';if(arena)arenaUI()};
@@ -3977,7 +3988,7 @@ function begin(res,opt){
   $('start').classList.remove('on');$('over').classList.remove('on');if(duo&&duo.used)duo=null;mut=mode==='arena'?(duo&&MUTS[duo.mut]?MUTS[duo.mut]:pickMut()):null;reset();if(mode==='arena')startArena();else arena=null;$('arena').style.display=arena?'block':'none';try{potUI()}catch(e){}$('app').classList.toggle('arn',!!arena);$('ap').style.display='none';if(res===true&&mode==='solo')loadSolo(LS.get('bb_save',null));else if(mode==='solo'){applyStart(opt);saveSolo()}$('shopb').style.display=arena?'none':'grid';coinUI();
 }
 function confirmNew(btn,fn){const sv=LS.get('bb_save',null);if(mode!=='solo'||!sv||(sv.round<=1&&!sv.score&&!sv.cont)||btn.dataset.ok){if(btn.dataset.ok&&btn.dataset.old)btn.textContent=btn.dataset.old;delete btn.dataset.ok;delete btn.dataset.old;fn();return}btn.dataset.ok='1';const old=btn.textContent;btn.dataset.old=old;btn.textContent='Nochmal tippen: Runde '+sv.round+' wird gelöscht';setTimeout(()=>{if(btn.dataset.ok){delete btn.dataset.ok;btn.textContent=old}},3500)}
-$('go').onclick=()=>{if(ssnPeek){let t=false;try{t=localStorage.getItem('ba_st')==='1'}catch(e){}if(t){seasonGo();return}ssnPeek=false;syncSeg();return}startFlow($('go'))};
+$('go').onclick=()=>{if(ssnPeek){let t=false;try{t=localStorage.getItem('ba_st')==='1'}catch(e){}if(t){seasonGo();return}try{const g=$('go');g.classList.remove('ssnope');void g.offsetWidth;g.classList.add('ssnope')}catch(e){}return}startFlow($('go'))};
 /* Season-Übergang: das Portal öffnet sich und zieht einen in die Season */
 let sgoImg=null;function sgoPre(){if(!sgoImg){sgoImg=new Image();sgoImg.src='img/sb/ui_portal.webp'}return sgoImg}
 function seasonGo(){if(document.getElementById('sgo'))return;try{sfx('ui')}catch(e){}const im=sgoPre();const go=()=>{const d=document.createElement('div');d.id='sgo';d.innerHTML='<i></i><img src="img/sb/ui_portal.webp" alt=""><b>BOLLWERK</b>';document.body.appendChild(d);requestAnimationFrame(()=>requestAnimationFrame(()=>d.classList.add('on')));setTimeout(()=>{location.href='season.html?from=menu'},1500)};(im.decode?im.decode():Promise.resolve()).then(go,go)}$('wtr').onclick=()=>{$('menu').onclick()};
