@@ -404,6 +404,18 @@ body.pir #hint{color:#fff!important}
 body.pir #hint,body.pir #start .sinfo,body.pir #start small{text-shadow:0 1px 3px rgba(0,0,0,.95),0 0 8px rgba(0,0,0,.7)}
 
 /* 1.55: neues Mein Stil (Tester) */
+#s2inf{position:fixed;inset:0;z-index:9000;display:none;align-items:center;justify-content:center;background:rgba(4,6,24,.62);padding:24px}
+#s2inf.on{display:flex}
+.s2ic{width:100%;max-width:320px;border-radius:20px;padding:18px 16px 14px;text-align:center;background:linear-gradient(180deg,#22307e,#121a52);border:1.5px solid rgba(160,180,255,.45);box-shadow:0 14px 40px rgba(0,0,0,.6);animation:s2pop .18s ease-out}
+@keyframes s2pop{from{transform:scale(.92);opacity:0}to{transform:none;opacity:1}}
+.s2ii{height:92px;display:flex;align-items:center;justify-content:center;margin-bottom:6px}.s2ii img{max-height:84px;max-width:96px}
+.s2ic>b{display:block;font-size:17px}
+.s2ih{margin-top:10px;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#ffd466}
+.s2ic p{font-size:14px;line-height:1.35;color:#e4eaff;margin:4px 0 0}
+.s2ip{margin-top:10px}.s2ip .s2bar{height:8px}.s2ip small{display:block;margin-top:4px;font-size:12px;color:#aeb8e8}
+.s2ib{display:flex;gap:8px;margin-top:14px}.s2ib .btn{flex:1;margin:0;padding:10px 0;font-size:15px}
+.s2ib .btn.ghost{background:rgba(255,255,255,.12);color:#fff;box-shadow:none}
+
 #stilov.s2 .stw{padding:0 2px}
 .s2card{position:relative;display:flex;gap:12px;align-items:center;padding:12px;border-radius:18px;border:1px solid rgba(160,180,255,.35);background-color:#1a237a;background-size:cover;background-position:center;box-shadow:0 8px 22px rgba(0,0,0,.45);margin-bottom:10px;overflow:hidden}
 .s2card:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,12,50,.72),rgba(8,12,50,.3))}
@@ -1722,7 +1734,7 @@ body.pir #lobby{background:linear-gradient(180deg,rgba(2,10,30,.35) 0%,rgba(2,10
 </style>
 </head>
 <body>
-<div id="boot" style="position:fixed;inset:0;z-index:99999;background:#0a0f2c;touch-action:none;cursor:pointer"><canvas style="display:block;width:100%;height:100%"></canvas></div><script src="js/boot.js?v=1.55.3"></script><script>/* 1.27: Fehler automatisch melden (max. 5 pro Besuch) */(function(){let n=0;const seen={};function rep(m,s,l){try{m=String(m||'');if(!m||/^Script error/.test(m)||n>=5)return;const k=m+'|'+l;if(seen[k])return;seen[k]=1;n++;const go=()=>window.BA_NET&&window.BA_NET.logErr?window.BA_NET.logErr(m,String(s||'').split('/').pop(),l,window.BA_VERSION):setTimeout(go,3000);setTimeout(go,500)}catch(e){}}
+<div id="boot" style="position:fixed;inset:0;z-index:99999;background:#0a0f2c;touch-action:none;cursor:pointer"><canvas style="display:block;width:100%;height:100%"></canvas></div><script src="js/boot.js?v=1.55.4"></script><script>/* 1.27: Fehler automatisch melden (max. 5 pro Besuch) */(function(){let n=0;const seen={};function rep(m,s,l){try{m=String(m||'');if(!m||/^Script error/.test(m)||n>=5)return;const k=m+'|'+l;if(seen[k])return;seen[k]=1;n++;const go=()=>window.BA_NET&&window.BA_NET.logErr?window.BA_NET.logErr(m,String(s||'').split('/').pop(),l,window.BA_VERSION):setTimeout(go,3000);setTimeout(go,500)}catch(e){}}
 addEventListener('error',e=>{if(e&&e.message)rep(e.message,e.filename,e.lineno)});addEventListener('unhandledrejection',e=>{const r=e&&e.reason;rep('Promise: '+(r&&(r.message||r))||'?','',0)})})();</script>
 
 <div id="app">
@@ -1761,9 +1773,9 @@ addEventListener('error',e=>{if(e&&e.message)rep(e.message,e.filename,e.lineno)}
   </div>
 </div>
 </div>
-<script>window.BA_VERSION="1.55.3";</script>
-<script src="js/gl.js?v=1.55.3"></script>
-<script src="js/cloud.js?v=1.55.3"></script>
+<script>window.BA_VERSION="1.55.4";</script>
+<script src="js/gl.js?v=1.55.4"></script>
+<script src="js/cloud.js?v=1.55.4"></script>
 <script>
 (()=>{
 const COLS=8,ROWS=11,C=document.getElementById('c');let X=C.getContext('2d');
@@ -3320,6 +3332,19 @@ function stilHTML(){const nm2=($('nm').value||'').trim()||'Spieler',cur=myFrame(
    +sec('Vitrine','bis zu 3 Erfolge im Profil',ACH.map(a=>{const g=achSt(a).got,on=(stats.vit||[]).includes(a[0]);return stilTile(on,!g,'<img src="img/'+achIco(a)+'.webp" alt="">',a[2]+(g?' '+ACHN[g-1]:''),'data-st="vit" data-k="'+a[0]+'"')}).join(''))
    +'<div class="st-note">'+(dsBeta()?'\ud83c\udf81 Beta: Alles aus dem Shop ist gerade gratis. Gesperrte Rahmen bekommst du durch Spielen, ':'Gesperrte Sachen bekommst du durch Spielen oder bald im Shop. ')+'Titel gibt es f\u00fcr Gold-Stufen bei den Erfolgen.</div>'}
 let stTab='fr';
+function s2Info(kind,k){const nm2=($('nm').value||'').trim()||'Spieler',nf2=x=>Number(x).toLocaleString('de-DE');let img='',name='',how='',pr=null,btn=null;
+  if(kind==='fr'){const f=frameOf(k),[g,p,u]=s2FrInfo(f);img=avatar(nm2,f.id,84);name='Rahmen \u00b7 '+f.n;if(f.shop){how=k==='sternenkoenig'?'Nur im Sternenk\u00f6nig-Paket im Shop.':'Im Shop erh\u00e4ltlich.';btn=['Zum Shop',()=>{$('stilov').classList.remove('on');openDShop(k==='sternenkoenig'?'offer':'fr')}]}else{how=f.d.replace(/^Piraten-Season: /,'In der Piraten-Season: ');pr=p?[p,u]:null}}
+  else if(kind==='em'){const x=DSI.em.find(e=>e.k===k)||{n:k};img='<img src="img/shop/em_'+k+'.webp" alt="">';name='Emblem \u00b7 '+x.n;
+    if(k==='schaedel'){how='In der Piraten-Season: 75 Arena-Siege.';pr=[s2Prog(sWins(),75),'Siege in der Season']}
+    else if(k==='herold'){how='Lade einen Freund ein. Sobald er spielt, geh\u00f6rt der Herold dir.';btn=['Freunde werben',()=>{$('stilov').classList.remove('on');frTab='w';$('frov').classList.add('on');frRender()}]}
+    else if(x.ex){how='Nur im Sternenk\u00f6nig-Paket im Shop.';btn=['Zum Shop',()=>{$('stilov').classList.remove('on');openDShop('offer')}]}
+    else{how='Im Shop erh\u00e4ltlich.';btn=['Zum Shop',()=>{$('stilov').classList.remove('on');openDShop('em')}]}}
+  else if(kind==='ti'){const sp=SPT.find(x=>x.n===k);if(sp){img='<img src="img/'+sp.ic+'.webp" alt="">';name='Titel \u00b7 '+sp.n;how=sp.d+'.'}else{const a=ACH.find(x=>x[2]===k);if(a){const st=achSt(a);img='<img src="img/'+achIco(a)+'.webp" alt="">';name='Titel \u00b7 '+a[2];how=st.v>=a[5][1]?'Stufe II ist geschafft! Hol sie dir unter \u201eErfolge\u201c ab, dann kannst du den Titel w\u00e4hlen.':'Bring den Erfolg \u201e'+a[2]+'\u201c auf Stufe II: '+a[3]+' \u2013 '+nf2(a[5][1])+'.';pr=[s2Prog(st.v,a[5][1]),'']}}}
+  else if(kind==='vit'){const a=achById(k);if(a){const st=achSt(a);img='<img src="img/'+achIco(a)+'.webp" alt="">';name='Vitrine \u00b7 '+a[2];how=st.v>=a[5][0]?'Stufe I ist geschafft! Hol sie dir unter \u201eErfolge\u201c ab, dann kannst du ihn ausstellen.':'Schaff Stufe I von \u201e'+a[2]+'\u201c: '+a[3]+' \u2013 '+nf2(a[5][0])+'. Danach kannst du ihn ausstellen.';pr=[s2Prog(st.v,a[5][0]),'']}}
+  else{name=kind==='bg'?'Hintergrund':'Ball';img='';how='Im Shop erh\u00e4ltlich.';btn=['Zum Shop',()=>{$('stilov').classList.remove('on');openDShop(kind)}]}
+  let o=$('s2inf');if(!o){o=document.createElement('div');o.id='s2inf';document.body.appendChild(o);o.addEventListener('click',e=>{if(e.target===o||e.target.closest('[data-s2x]'))o.classList.remove('on')})}
+  o.innerHTML='<div class="s2ic"><div class="s2ii">'+img+'</div><b>'+name+'</b><div class="s2ih">So bekommst du es</div><p>'+how+'</p>'+(pr?'<div class="s2ip"><span class="s2bar"><i style="width:'+pr[0].p+'%"></i></span><small>'+nf2(Math.min(pr[0].v,pr[0].n))+' / '+nf2(pr[0].n)+(pr[1]?' '+pr[1]:'')+'</small></div>':'')+'<div class="s2ib">'+(btn?'<button class="btn s2go">'+btn[0]+'</button>':'')+'<button class="btn '+(btn?'ghost':'')+'" data-s2x>OK</button></div></div>';
+  if(btn)o.querySelector('.s2go').onclick=()=>{o.classList.remove('on');btn[1]()};o.classList.add('on')}
 function s2Prog(v,n){v=+v||0;return {v,n,p:Math.max(0,Math.min(100,Math.round(100*v/n)))}}
 function s2FrInfo(f){const mr=stats.max_round||0;switch(f.id){case 'frost':return['l',s2Prog(stats.g_arena,150),'Arena-Spiele'];case 'drache':return['l',s2Prog(stats.win,100),'Siege'];case 'lava':return['l',s2Prog(mr,80),'Solo-Runde'];case 'kosmos':return['l',s2Prog(mr,120),'Solo-Runde'];case 'krone':return['g',s2Prog(peakR(),900),'Ruhm'];case 'champ':return['g',s2Prog(peakR(),1500),'Ruhm'];case 'unreal':return['g',s2Prog(peakR(),2000),'Ruhm'];case 'pkoenig':return['s',s2Prog(sWins(),30),'Siege in der Season'];case 'basic':return['b',null,''];default:return[f.shop?'shop':'l',null,'']}}
 function s2Item(o){/* o:{sel,lock,cls,img,name,w,pr,data,tag} */const nk=!o.lock&&nwIs(nwKey(o.data));return '<button class="s2i '+(o.cls||'')+(o.sel?' on':'')+(o.lock?' lock':'')+'" '+o.data+'>'+(o.tag?'<span class="s2tag">'+o.tag+'</span>':'')+(nk?'<i class="nwd"></i>':'')+'<span class="s2im">'+o.img+'</span><b>'+o.name+'</b>'+(o.w?'<small>'+o.w+'</small>':'')+(o.pr?'<span class="s2bar"><i style="width:'+o.pr.p+'%"></i></span>':'')+(o.lock?'<i class="s2l">'+gi('lock',11)+'</i>':'')+'</button>'}
@@ -3354,6 +3379,7 @@ function openStil(){let o=$('stilov');if(!o){o=document.createElement('div');o.c
   $('stb').innerHTML=ST2?stilHTML2():stilHTML();o.classList.toggle('s2',ST2);o.classList.add('on')}
 document.addEventListener('click',e=>{const p=e.target.closest&&e.target.closest('#pfstil');if(p){sfx('ui');openStil();return}
   const t=e.target.closest&&e.target.closest('#stilov [data-st]');if(!t)return;const kind=t.dataset.st,k=t.dataset.k;if(!t.classList.contains('lock')&&k){nwMark(kind+':'+k);const d=t.querySelector('.nwd');if(d)d.remove()}
+  if(ST2&&t.classList.contains('lock')){sfx('ui');s2Info(kind,k);return}
   if(t.classList.contains('lock')&&(kind==='ti'||kind==='vit')){sfx('ui');toast(gi('lock',18)+' '+(kind==='ti'?(ST2?'Erst Stufe II schaffen':'Erst die Gold-Stufe (III) schaffen'):'Erst Stufe I schaffen'));return}
   if(t.classList.contains('lock')&&kind==='em'&&k==='schaedel'&&ST2){sfx('ui');toast(gi('lock',18)+' 75 Arena-Siege in der Piraten-Season');return}
   if(t.classList.contains('lock')&&kind==='em'&&k==='herold'){sfx('ui');toast(gi('lock',18)+' Nur durch Freunde werben');$('stilov').classList.remove('on');frTab='w';$('frov').classList.add('on');frRender();return}
