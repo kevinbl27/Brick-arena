@@ -1722,7 +1722,7 @@ body.pir #lobby{background:linear-gradient(180deg,rgba(2,10,30,.35) 0%,rgba(2,10
 </style>
 </head>
 <body>
-<div id="boot" style="position:fixed;inset:0;z-index:99999;background:#0a0f2c;touch-action:none;cursor:pointer"><canvas style="display:block;width:100%;height:100%"></canvas></div><script src="js/boot.js?v=1.55.0"></script><script>/* 1.27: Fehler automatisch melden (max. 5 pro Besuch) */(function(){let n=0;const seen={};function rep(m,s,l){try{m=String(m||'');if(!m||/^Script error/.test(m)||n>=5)return;const k=m+'|'+l;if(seen[k])return;seen[k]=1;n++;const go=()=>window.BA_NET&&window.BA_NET.logErr?window.BA_NET.logErr(m,String(s||'').split('/').pop(),l,window.BA_VERSION):setTimeout(go,3000);setTimeout(go,500)}catch(e){}}
+<div id="boot" style="position:fixed;inset:0;z-index:99999;background:#0a0f2c;touch-action:none;cursor:pointer"><canvas style="display:block;width:100%;height:100%"></canvas></div><script src="js/boot.js?v=1.55.1"></script><script>/* 1.27: Fehler automatisch melden (max. 5 pro Besuch) */(function(){let n=0;const seen={};function rep(m,s,l){try{m=String(m||'');if(!m||/^Script error/.test(m)||n>=5)return;const k=m+'|'+l;if(seen[k])return;seen[k]=1;n++;const go=()=>window.BA_NET&&window.BA_NET.logErr?window.BA_NET.logErr(m,String(s||'').split('/').pop(),l,window.BA_VERSION):setTimeout(go,3000);setTimeout(go,500)}catch(e){}}
 addEventListener('error',e=>{if(e&&e.message)rep(e.message,e.filename,e.lineno)});addEventListener('unhandledrejection',e=>{const r=e&&e.reason;rep('Promise: '+(r&&(r.message||r))||'?','',0)})})();</script>
 
 <div id="app">
@@ -1761,9 +1761,9 @@ addEventListener('error',e=>{if(e&&e.message)rep(e.message,e.filename,e.lineno)}
   </div>
 </div>
 </div>
-<script>window.BA_VERSION="1.55.0";</script>
-<script src="js/gl.js?v=1.55.0"></script>
-<script src="js/cloud.js?v=1.55.0"></script>
+<script>window.BA_VERSION="1.55.1";</script>
+<script src="js/gl.js?v=1.55.1"></script>
+<script src="js/cloud.js?v=1.55.1"></script>
 <script>
 (()=>{
 const COLS=8,ROWS=11,C=document.getElementById('c');let X=C.getContext('2d');
@@ -2026,7 +2026,7 @@ const TH=[
 
 // 1.15: Solo-Welten: Winter 1-20, danach je Welt 20 Runden (2 Bilder x 10) - Schatzkammer ab Runde 101
 // Winter-Ende: danach Basic-Welt in Solo und keine Winter-Arenen mehr (Datum hier \u00e4ndern; ?winter=0 zeigt es vorab)
-const WINTER_ON=/[?&]winter=0/.test(location.search)?false:Date.now()<Date.UTC(2027,0,7);
+const WINTER_ON=(PIR||/[?&]winter=0/.test(location.search))?false:Date.now()<Date.UTC(2027,0,7);
 const WORLDS=[WINTER_ON?{from:1,n:'Winterwald',t:0,k:'map_solo_winter',u:'',fx:'snow'}:{from:1,n:'Abendtal',t:0,k:'w0',u:'img/map_solo_basic.webp',fx:'fly'},{from:15,n:'Vulkan-Schmiede',t:1,k:'w1',u:'img/map_34d6a31e.webp',fx:'ember'},{from:23,n:'Lavafeld',t:1,k:'w2',u:'img/map_0372e404.webp',fx:'ember'},{from:31,n:'Dschungeltempel',t:2,k:'w3',u:'img/map_a23aceb7.webp',fx:'fly'},{from:39,n:'Dschungel',t:2,k:'w4',u:'img/map_560a5d52.webp',fx:'fly'},{from:47,n:'Korallenpalast',t:3,k:'w5',u:'img/map_7ce12d2a.webp',fx:'bubble'},{from:55,n:'Kristallgrotte',t:3,k:'w6',u:'img/map_f5dec4f1.webp',fx:'bubble'},{from:63,n:'Neon-Stadt',t:4,k:'w7',u:'img/map_6ee2ac2d.webp',fx:'neon'},{from:72,n:'Neon-Arcade',t:4,k:'w8',u:'img/map_bb49b206.webp',fx:'neon'},{from:82,n:'Schatzkammer',t:5,k:'w9',u:'img/map_854cd9cd.webp',fx:'gold'},{from:92,n:'Thronsaal',t:5,k:'w10',u:'img/map_d6b9ba78.webp',fx:'gold'}];
 /* 1.51: Solo endlos - ab Runde 150 alle 50 Runden eine neue Welt (Arena-Maps), die Reihe wiederholt sich */
 (()=>{const L=[['Vulkan-Festung','img/am_vulkan.webp','ember2',1],['Neon-Stadion','img/am_neon.webp','neon2',4],['Dschungel-Tempel','img/am_dschungel.webp','jungle',2],['Kosmos-Arena','img/am_kosmos.webp','cosmic',3],['Olymp','img/am_olymp_a.webp','arena',5],['Diamant-Kolosseum','img/am_diamant.webp','cosmic',3],['Olymp-Krone','img/am_olymp_b.webp','arena',5],['Weltraum-Riss','img/am_riss.webp','cosmic',4]];for(let i=0;i<200;i++){const m=L[i%L.length];WORLDS.push({from:150+i*50,n:m[0],t:m[3],k:'ws'+i,u:m[1],fx:m[2]})}})();
@@ -3662,7 +3662,7 @@ function startFlow(btn){if(duoPend||(duo&&!duo.used)){toast('Warte kurz \u2013 e
 $('ssgo').onclick=ssStart;$('rulx').onclick=()=>{$('rulov').classList.remove('on');if(rulesPend){rulesPend=false;begin()}};$('ssx').onclick=()=>$('sshop').classList.remove('on');
 
 // 1.10: Schneeflocken im Startmen\u00fc (1. Dezember bis 6. Januar)
-(function(){const d=new Date(),m=d.getMonth(),day=d.getDate();if(!(m===11||(m===0&&day<=6)))return;
+(function(){const d=new Date(),m=d.getMonth(),day=d.getDate();if(!(m===11||(m===0&&day<=6)))return;if(typeof PIR!=='undefined'&&PIR)return;
   const cv=document.createElement('canvas');cv.id='snowc';document.body.appendChild(cv);const g=cv.getContext('2d');let W=0,H=0,F=[],run=false,last=0;
   function size(){const r=1;/* 1.30: Schnee in einfacher Auflösung – reicht für Punkte und spart viel */W=innerWidth;H=innerHeight;cv.width=W*r;cv.height=H*r;g.setTransform(r,0,0,r,0,0)}
   function mk(y){return{x:Math.random()*W,y:y==null?Math.random()*H:y,r:1+Math.random()*2.6,v:18+Math.random()*34,w:Math.random()*6.28,a:.35+Math.random()*.5}}
