@@ -242,7 +242,7 @@ canvas{position:absolute;left:50%;top:0;transform:translateX(-50%);touch-action:
 <div class="ov" id="ovLock"><div class="card"><h2>Seasons</h2><p>Coming soon 👀</p><button class="btn" onclick="location.href='./'">Zum Spiel</button></div></div>
 <script>
 /* Immer die neueste Version: wenn der Browser eine alte season.html aus dem Speicher zeigt, einmal neu laden */
-(function(){const B='SBV_20270102_1310';try{fetch('sb_ver.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();if(v&&v!==B){const k='sb_rl_'+v;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');const u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}}}).catch(()=>{})}catch(e){}})();
+(function(){const B='SBV_20270102_1340';try{fetch('sb_ver.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();if(v&&v!==B){const k='sb_rl_'+v;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');const u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}}}).catch(()=>{})}catch(e){}})();
 </script>
 <script>
 'use strict';
@@ -264,7 +264,7 @@ const nf=n=>Math.round(n).toLocaleString('de-DE');
 
 // ---------- Sound ----------
 let AC=null;const SB={},SN=['stone','tnt','plus1','plus5','levelup','lose','start','final','out','coin','rocket','found','sb_music','finale2','sb_hit','sb_crumble','sb_boom','sb_whoosh','sb_horn','sb_roar','sb_menu'],SG={};
-function audio(){if(AC)return;try{AC=new (window.AudioContext||window.webkitAudioContext)();SN.forEach(k=>fetch('snd/'+k+'.mp3').then(r=>r.arrayBuffer()).then(b=>AC.decodeAudioData(b)).then(d=>SB[k]=d).catch(()=>{}))}catch(e){}}
+function audio(){if(AC)return;try{AC=new (window.AudioContext||window.webkitAudioContext)();const ld=k=>fetch('snd/'+k+'.mp3').then(r=>r.arrayBuffer()).then(b=>AC.decodeAudioData(b)).then(d=>SB[k]=d).catch(()=>{});const late=['sb_music','finale2','sb_roar','sb_crumble','lose','out','rocket'];SN.filter(k=>!late.includes(k)).forEach(ld);setTimeout(()=>late.forEach(ld),2500)}catch(e){}}
 function sfx(k,vol,gap){if(!AC)return;const n=performance.now();if(n-(SG[k]||0)<(gap||60))return;SG[k]=n;if(AC.state==='suspended')AC.resume();const b=SB[k];if(!b)return;const s=AC.createBufferSource(),g=AC.createGain();g.gain.value=vol==null?.6:vol;s.buffer=b;s.connect(g).connect(AC.destination);s.start()}
 // Schluss-Countdown: leise Musik ab 10 s, Piepen bei 5..1 (wie Arena)
 let musSrc=null,musG=null,lastBeep=0;
@@ -306,7 +306,10 @@ const MAPS=[{k:'lava',n:'Lava-Brücke',img:'bg2c',col:[255,120,40],lava:1},{k:'e
 let MAPI=0;const MP=()=>MAPS[MAPI];
 const SBI=['bg'+BGI,...(BGI===2?[].concat(...MAPS.map(m=>[0,1,2].map(i=>m.img+i))):[]),'ui_cannon2','ui_portal','ball_sb','castle0','castle1','castle2','boss0','boss1','boss2','boss3','en_kiesel','en_wache','en_flitzer','en_tnt','en_schild','en_heiler','en_spalter','en_koloss'];
 let _fitT=0;const fitSoon=()=>{clearTimeout(_fitT);_fitT=setTimeout(()=>{if(VW)fit()},120)};const _late=/from=menu/.test(location.search)?1400:0;
-SBI.forEach(k=>{const i=new Image();IM[k]=i;i.onload=()=>{if(k.startsWith('bg')||k.startsWith('castle'))fitSoon()};const ld=()=>{i.src='img/sb/'+k+'.webp'};if(_late&&/^bg_(eis|schatten|himmel)/.test(k))setTimeout(ld,_late);else ld()});
+/* Laden: erst nur das Nötigste (Lava-Burg), andere Welten erst bei Bedarf oder später im Leerlauf */
+const _ldq={};function imLoad(k){const i=IM[k];if(!i||i.src)return;i.src='img/sb/'+k+'.webp'}
+function mapLoad(mi){const m=MAPS[mi];if(m)[0,1,2].forEach(j=>imLoad(m.img+j))}
+SBI.forEach(k=>{const i=new Image();IM[k]=i;i.onload=()=>{if(k.startsWith('bg')||k.startsWith('castle'))fitSoon()};const lazy=/^bg_(eis|schatten|himmel)/.test(k)||(BGI===2&&/^castle/.test(k));if(lazy)setTimeout(()=>imLoad(k),6000);else imLoad(k)});
 const ok=k=>IM[k]&&IM[k].complete&&IM[k].naturalWidth>0;
 
 // ---------- Gegner ----------
@@ -649,7 +652,7 @@ $('bBau').onclick=()=>{audio();showBau()};$('bBau2').onclick=()=>{audio();showBa
 // ---------- Roll vor dem Lauf: Map + Mutation ----------
 let lastMap=-1,RX={};const SHP=60;
 function rxUi(){const on=!!RX.sh,c=coinsGet();$('rxSh').classList.toggle('on',on);$('rxSh').disabled=!on&&c<SHP;$('rxSh').querySelector('em').innerHTML=on?'✓ Gewählt':CI+SHP;$('rxC').innerHTML='Deine Münzen: '+CI+nf(c)+(on?' · Start kostet '+CI+SHP:'')}
-function rollRun(){const mi=(()=>{let i;do{i=Math.floor(Math.random()*MAPS.length)}while(MAPS.length>1&&i===lastMap&&Math.random()<.7);return i})();
+function rollRun(){const mi=(()=>{let i;do{i=Math.floor(Math.random()*MAPS.length)}while(MAPS.length>1&&i===lastMap&&Math.random()<.7);return i})();try{mapLoad(mi)}catch(e){}
   const a=MUTS[Math.floor(Math.random()*MUTS.length)];let list=[a];if(Math.random()<.12){let b;do{b=MUTS[Math.floor(Math.random()*MUTS.length)]}while(b===a);list.push(b)}return {mi,list}}
 function showRoll(){const R=rollRun();RX={};rxUi();$('rxSh').onclick=()=>{RX.sh=!RX.sh;if(RX.sh&&coinsGet()<SHP)RX.sh=false;sfx('coin',.35);rxUi()};$('ovRoll').classList.add('on');$('bGo').disabled=true;$('rMap').classList.remove('won');$('rMut').classList.remove('won');$('rMap').classList.add('spin');$('rMut').classList.add('spin');$('rMul').textContent='';$('rMutD').textContent='';
   $('rMutN').textContent='…';$('rMutI').style.backgroundImage='url(img/sb/mut_'+MUTS[0].k+'.webp)';
@@ -660,7 +663,7 @@ function showRoll(){const R=rollRun();RX={};rxUi();$('rxSh').onclick=()=>{RX.sh=
   const setMut2=L=>{const m=L.reduce((a,x)=>a*x.m,1);$('rMul').textContent=m>1?'Punkte '+('×'+m.toFixed(m*10%1?2:1)).replace('.',','):(L.length>1?'Doppel-Mutation!':'')};
   setTimeout(spinMap,200);
   $('bGo').onclick=()=>{if(RX.sh&&!coinsSpend(SHP))RX.sh=false;$('ovRoll').classList.remove('on');lastMap=R.mi;startRun(R.mi,R.list)}}
-function startRun(mi,list){netRunStart();if(mi!==MAPI){MAPI=mi;_glowC=null;fit()}setMut(list);sfx('start',.6);reset()}
+function startRun(mi,list){netRunStart();try{mapLoad(mi)}catch(e){}if(mi!==MAPI){MAPI=mi;_glowC=null;fit()}setMut(list);sfx('start',.6);reset()}
 
 // ---------- Season-Rangliste (Vorschau mit Beispieldaten, echte Daten kommen mit dem Server) ----------
 const SEASON_END=Date.UTC(2027,2,14,23);/* Beispiel: Season endet mit der Content-Season 2 */
