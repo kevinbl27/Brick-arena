@@ -59,7 +59,7 @@ body.eco #lbdeco .sp:nth-child(n+6){display:none}body.eco #lobby .lbp:not(.me) .
 .mv.lvr{color:#6df2a0;background:rgba(40,160,100,.2);border-radius:99px;padding:0 5px;font-style:normal;font-size:9.5px;white-space:nowrap}
 #potres{display:none;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:6px auto 2px;padding:6px 14px;border-radius:14px;font-size:13px;font-weight:700;max-width:340px;background:rgba(8,12,40,.6);border:1px solid rgba(170,190,230,.3);color:#d6defc}#potres b{font-weight:800}#potres .pv{font-size:17px;font-weight:900;display:inline-flex;align-items:center;gap:4px}#potres .coin{width:16px;height:16px;margin:0!important}#potres span:not(.pv){font-size:11px;color:#aab6e6;font-weight:600}
 #potres.win{border-color:rgba(255,210,63,.7);background:linear-gradient(180deg,rgba(120,80,0,.45),rgba(40,25,0,.5));box-shadow:0 0 16px rgba(255,200,60,.25)}#potres.win b,#potres.win .pv{color:#ffd23f}#potres.lose .pv{color:#ff8a7a}#potres.fr b{color:#6df2a0}#potres.fl b{color:#ff9a8a}
-#go.gp{padding:7px 0 6px!important;line-height:1.05}#go .gost{display:flex;align-items:center;justify-content:center;gap:3px;margin-top:3px;font-size:11px;font-weight:700;letter-spacing:0;text-transform:none;color:#6a3a00;text-shadow:none}#go .gost b{color:#0d7a3e}#go .gost b.fl{color:#a0281a}#go .gost .coin{width:12px;height:12px;margin:0!important}
+#go.gp{padding:7px 0 6px!important;line-height:1.05}#go .gost{display:flex;align-items:center;justify-content:center;gap:3px;margin-top:3px;font-size:11px;font-weight:700;letter-spacing:0;text-transform:none;color:#6a3a00;text-shadow:none}#go .gost b{color:#fff;background:linear-gradient(180deg,#22a75c,#117a3f);padding:1px 9px;border-radius:9px;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 1px 2px rgba(80,40,0,.45);letter-spacing:.3px}#go .gost b.fl{color:#fff;background:linear-gradient(180deg,#d0452f,#9c2414)}#go .gost .coin{width:12px;height:12px;margin:0!important}
 #hpl.mu2 .hmu:not(.hmu2){width:22px;height:22px;margin-top:-22px;left:-10px}#hpl.mu2 .hmu2{width:22px;height:22px;margin-top:0;left:-10px}
 .potl{display:flex;flex-direction:column;gap:4px;margin-top:8px;font-size:11.5px;color:#c9d3ff;text-align:left}.potl b{color:#ffd23f}
 #potov{align-items:center;justify-content:center;padding:16px;z-index:30}.potin{width:100%;max-width:340px;border-radius:22px;padding:18px 16px 16px;background:linear-gradient(180deg,#1b2a8a,#0e1550);border:1px solid rgba(255,210,63,.55);box-shadow:0 10px 40px rgba(0,0,0,.5);display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}.potin>img{width:74px;height:74px}.potin .pth{font-size:21px;color:#ffd23f}.potin p{margin:0;font-size:13px;color:#d6defc;line-height:1.35}.potbx{display:flex;gap:8px;width:100%}.potbx div{flex:1;border-radius:14px;background:rgba(8,12,40,.55);border:1px solid rgba(170,190,230,.25);padding:6px}.potbx small{display:block;font-size:10.5px;color:#aab6e6}.potbx b{display:inline-flex;align-items:center;gap:4px;font-size:20px;color:#ffe9a8}.potbx .coin{width:18px;height:18px;margin:0!important}.potpy{display:flex;gap:6px}.potpy span{font-weight:800;font-size:13px;color:#ffd23f;background:rgba(255,210,63,.12);border-radius:99px;padding:2px 9px}.potin .potf{font-size:12px;color:#aab6e6}.potin .potf b{color:#6df2a0}.potin .btn{width:100%;margin-top:4px}
@@ -1722,7 +1722,7 @@ body.pir #lobby{background:linear-gradient(180deg,rgba(2,10,30,.35) 0%,rgba(2,10
 </style>
 </head>
 <body>
-<div id="boot" style="position:fixed;inset:0;z-index:99999;background:#0a0f2c;touch-action:none;cursor:pointer"><canvas style="display:block;width:100%;height:100%"></canvas></div><script src="js/boot.js?v=1.55.2"></script><script>/* 1.27: Fehler automatisch melden (max. 5 pro Besuch) */(function(){let n=0;const seen={};function rep(m,s,l){try{m=String(m||'');if(!m||/^Script error/.test(m)||n>=5)return;const k=m+'|'+l;if(seen[k])return;seen[k]=1;n++;const go=()=>window.BA_NET&&window.BA_NET.logErr?window.BA_NET.logErr(m,String(s||'').split('/').pop(),l,window.BA_VERSION):setTimeout(go,3000);setTimeout(go,500)}catch(e){}}
+<div id="boot" style="position:fixed;inset:0;z-index:99999;background:#0a0f2c;touch-action:none;cursor:pointer"><canvas style="display:block;width:100%;height:100%"></canvas></div><script src="js/boot.js?v=1.55.3"></script><script>/* 1.27: Fehler automatisch melden (max. 5 pro Besuch) */(function(){let n=0;const seen={};function rep(m,s,l){try{m=String(m||'');if(!m||/^Script error/.test(m)||n>=5)return;const k=m+'|'+l;if(seen[k])return;seen[k]=1;n++;const go=()=>window.BA_NET&&window.BA_NET.logErr?window.BA_NET.logErr(m,String(s||'').split('/').pop(),l,window.BA_VERSION):setTimeout(go,3000);setTimeout(go,500)}catch(e){}}
 addEventListener('error',e=>{if(e&&e.message)rep(e.message,e.filename,e.lineno)});addEventListener('unhandledrejection',e=>{const r=e&&e.reason;rep('Promise: '+(r&&(r.message||r))||'?','',0)})})();</script>
 
 <div id="app">
@@ -1761,9 +1761,9 @@ addEventListener('error',e=>{if(e&&e.message)rep(e.message,e.filename,e.lineno)}
   </div>
 </div>
 </div>
-<script>window.BA_VERSION="1.55.2";</script>
-<script src="js/gl.js?v=1.55.2"></script>
-<script src="js/cloud.js?v=1.55.2"></script>
+<script>window.BA_VERSION="1.55.3";</script>
+<script src="js/gl.js?v=1.55.3"></script>
+<script src="js/cloud.js?v=1.55.3"></script>
 <script>
 (()=>{
 const COLS=8,ROWS=11,C=document.getElementById('c');let X=C.getContext('2d');
