@@ -1722,7 +1722,7 @@ body.pir #lobby{background:linear-gradient(180deg,rgba(2,10,30,.35) 0%,rgba(2,10
 </style>
 </head>
 <body>
-<div id="boot" style="position:fixed;inset:0;z-index:99999;background:#0a0f2c;touch-action:none;cursor:pointer"><canvas style="display:block;width:100%;height:100%"></canvas></div><script src="js/boot.js?v=1.55.1"></script><script>/* 1.27: Fehler automatisch melden (max. 5 pro Besuch) */(function(){let n=0;const seen={};function rep(m,s,l){try{m=String(m||'');if(!m||/^Script error/.test(m)||n>=5)return;const k=m+'|'+l;if(seen[k])return;seen[k]=1;n++;const go=()=>window.BA_NET&&window.BA_NET.logErr?window.BA_NET.logErr(m,String(s||'').split('/').pop(),l,window.BA_VERSION):setTimeout(go,3000);setTimeout(go,500)}catch(e){}}
+<div id="boot" style="position:fixed;inset:0;z-index:99999;background:#0a0f2c;touch-action:none;cursor:pointer"><canvas style="display:block;width:100%;height:100%"></canvas></div><script src="js/boot.js?v=1.55.2"></script><script>/* 1.27: Fehler automatisch melden (max. 5 pro Besuch) */(function(){let n=0;const seen={};function rep(m,s,l){try{m=String(m||'');if(!m||/^Script error/.test(m)||n>=5)return;const k=m+'|'+l;if(seen[k])return;seen[k]=1;n++;const go=()=>window.BA_NET&&window.BA_NET.logErr?window.BA_NET.logErr(m,String(s||'').split('/').pop(),l,window.BA_VERSION):setTimeout(go,3000);setTimeout(go,500)}catch(e){}}
 addEventListener('error',e=>{if(e&&e.message)rep(e.message,e.filename,e.lineno)});addEventListener('unhandledrejection',e=>{const r=e&&e.reason;rep('Promise: '+(r&&(r.message||r))||'?','',0)})})();</script>
 
 <div id="app">
@@ -1761,9 +1761,9 @@ addEventListener('error',e=>{if(e&&e.message)rep(e.message,e.filename,e.lineno)}
   </div>
 </div>
 </div>
-<script>window.BA_VERSION="1.55.1";</script>
-<script src="js/gl.js?v=1.55.1"></script>
-<script src="js/cloud.js?v=1.55.1"></script>
+<script>window.BA_VERSION="1.55.2";</script>
+<script src="js/gl.js?v=1.55.2"></script>
+<script src="js/cloud.js?v=1.55.2"></script>
 <script>
 (()=>{
 const COLS=8,ROWS=11,C=document.getElementById('c');let X=C.getContext('2d');
@@ -3800,7 +3800,7 @@ function rk(n){return '<b'+(n<4?' class="rk r'+n+'"':'')+'>'+n+'</b>'}
   s+=`<ellipse cx='200' cy='772' rx='160' ry='22' fill='none' stroke='#6aa6ff' stroke-opacity='.55' stroke-width='2'/><ellipse cx='200' cy='772' rx='110' ry='14' fill='none' stroke='#9cc4ff' stroke-opacity='.4' stroke-width='2'/></svg>`;
   const u='url("data:image/svg+xml,'+encodeURIComponent(s)+'")';[$('start'),document.body].forEach(e=>{e.style.backgroundImage=u;e.style.backgroundSize='cover';e.style.backgroundPosition='center'});document.body.style.backgroundColor='#07104a'})();
 /* 1.54: Piraten-Startbild – Steuerrad um die Kanone */
-(function(){if(!PIR)return;const st=$('start');document.body.classList.add('pir');const fit=()=>{try{const sc=$('stcan');if(!sc||!st.classList.contains('on'))return;const W=st.clientWidth,r=sc.getBoundingClientRect(),r0=st.getBoundingClientRect(),cy=r.top-r0.top+st.scrollTop+r.height/2,k=W/768,y=Math.round(cy-(350+420)*k);if(fit.y===y&&fit.w===W)return;fit.y=y;fit.w=W;const S=st.style;S.setProperty('background','linear-gradient(180deg,rgba(10,6,30,0) 0%,rgba(10,6,30,0) 46%,rgba(12,8,40,.55) 70%,rgba(12,8,40,.85) 100%) 0 0/100% 100% no-repeat,url(img/s2/start.webp) 0 '+y+'px/100% auto no-repeat,#f0a36e','important');document.body.style.backgroundImage='none';document.body.style.backgroundColor='#3a2a4a'}catch(e){}};addEventListener('resize',fit);setTimeout(fit,50);setTimeout(fit,600);setInterval(()=>{if(!document.hidden)fit()},1500)})();
+(function(){if(!PIR)return;const st=$('start');document.body.classList.add('pir');const fit=()=>{try{const sc=$('stcan');if(!sc||!st.classList.contains('on'))return;const W=st.clientWidth,r=sc.getBoundingClientRect(),r0=st.getBoundingClientRect(),cy=r.top-r0.top+st.scrollTop+r.height/2,k=W/1088,y=Math.round(cy-973*k);if(fit.y===y&&fit.w===W)return;fit.y=y;fit.w=W;const S=st.style;S.setProperty('background','linear-gradient(180deg,rgba(10,6,30,0) 0%,rgba(10,6,30,0) 46%,rgba(12,8,40,.55) 70%,rgba(12,8,40,.85) 100%) 0 0/100% 100% no-repeat,url(img/s2/start.webp) 0 '+y+'px/100% auto no-repeat,#f0a36e','important');document.body.style.backgroundImage='none';document.body.style.backgroundColor='#3a2a4a'}catch(e){}};addEventListener('resize',fit);setTimeout(fit,50);setTimeout(fit,600);setInterval(()=>{if(!document.hidden)fit()},1500)})();
 // ---------- Einstellungsmenü ----------
 let paused=false;
 function closeMenu(){$('gmenu').classList.remove('on');paused=false}
