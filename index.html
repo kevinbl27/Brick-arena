@@ -402,6 +402,49 @@ body.pir #mtabs .seg.on:not(#segS){background:linear-gradient(160deg,rgba(70,44,
 body.pir #mtabs .seg span,body.pir #mtabs .seg b{text-shadow:0 2px 3px rgba(0,0,0,.8)}
 body.pir #hint{color:#fff!important}
 body.pir #hint,body.pir #start .sinfo,body.pir #start small{text-shadow:0 1px 3px rgba(0,0,0,.95),0 0 8px rgba(0,0,0,.7)}
+
+/* 1.55: neues Mein Stil (Tester) */
+#stilov.s2 .stw{padding:0 2px}
+.s2card{position:relative;display:flex;gap:12px;align-items:center;padding:12px;border-radius:18px;border:1px solid rgba(160,180,255,.35);background-color:#1a237a;background-size:cover;background-position:center;box-shadow:0 8px 22px rgba(0,0,0,.45);margin-bottom:10px;overflow:hidden}
+.s2card:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,12,50,.72),rgba(8,12,50,.3))}
+.s2card>*{position:relative}
+.s2ct{min-width:0;flex:1;text-align:left}.s2nm{font-size:20px}
+.s2ti{font-size:12.5px;font-weight:700;color:#ffd466;text-shadow:0 0 8px rgba(255,200,80,.55);margin:1px 0 3px}.s2ti.off{color:#8f9bd6;text-shadow:none;font-weight:500}
+.s2lg{display:flex;align-items:center;gap:4px;font-size:12px;color:#d9c7ff;margin-top:4px}
+.s2tabs{display:flex;gap:4px;padding:4px;border-radius:14px;background:rgba(0,0,0,.28);margin-bottom:6px}
+.s2tabs button{flex:1;padding:8px 0;border-radius:10px;font:600 13px Fredoka,sans-serif;color:#aab6ff;background:none;border:0}
+.s2tabs button.on{background:linear-gradient(180deg,#ffe07a,#f0a81c);color:#4a2500}
+.s2leg{display:flex;gap:12px;justify-content:center;font-size:10.5px;color:#b8c2f0;margin-bottom:4px}
+.s2leg i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.c-l{--bc:#4f7bff}.c-s{--bc:#ffc23a}.c-shop{--bc:#b06bff}.c-sp{--bc:#46e0c0}
+.s2leg i.c-l,.s2leg i.c-s,.s2leg i.c-shop{background:var(--bc)}
+.s2g{margin-top:10px}.s2gh{display:flex;justify-content:space-between;align-items:baseline;margin:0 2px 6px;text-align:left}.s2gh b{font-size:13px;color:#cfd8ff}.s2gh small{font-size:10.5px;color:#8f9bd6}
+.s2grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.s2list{display:flex;flex-direction:column;gap:6px}
+.s2i{position:relative;display:flex;flex-direction:column;align-items:center;padding:9px 5px 7px;border-radius:14px;background:rgba(18,24,80,.88);border:2px solid var(--bc);color:#eef2ff;font-family:Fredoka,sans-serif}
+.s2i.c-s{background:linear-gradient(180deg,rgba(90,56,10,.6),rgba(18,24,80,.88))}
+.s2i.on{box-shadow:0 0 0 2px #fff,0 0 14px rgba(255,255,255,.35)}
+.s2im{height:56px;display:flex;align-items:center;justify-content:center}.s2im img{max-height:52px;max-width:60px}
+.s2i.lock .s2im{filter:grayscale(.55) brightness(.75)}
+.s2i b{font-size:11.5px;margin-top:3px;line-height:1.1}.s2i small{font-size:9.5px;color:#aeb8e8;margin-top:2px;line-height:1.15}
+.s2bar{display:block;width:100%;height:5px;border-radius:3px;background:rgba(0,0,0,.45);margin-top:4px;overflow:hidden}.s2bar i{display:block;height:100%;background:linear-gradient(90deg,#4f7bff,#8fd0ff)}
+.s2i.c-s .s2bar i{background:linear-gradient(90deg,#f0a81c,#ffe07a)}
+.s2l{position:absolute;top:5px;right:6px;opacity:.9}
+.s2tag{position:absolute;top:-8px;left:50%;transform:translateX(-50%);font-size:8.5px;font-weight:700;padding:1px 7px;border-radius:8px;background:#ffc23a;color:#4a2500;white-space:nowrap}
+.s2t{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:12px;background:rgba(18,24,80,.88);border:2px solid var(--bc);color:#eef2ff;text-align:left;font-family:Fredoka,sans-serif}
+.s2t.on{box-shadow:0 0 0 2px #fff}.s2t.lock{opacity:.5}
+.s2tic{width:40px;height:40px;flex:none;border-radius:11px;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.35);border:1.5px solid rgba(255,255,255,.18)}.s2tic img{max-width:32px;max-height:32px}
+.s2tt{flex:1;min-width:0;display:flex;flex-direction:column}.s2tt b{font-size:14px}.s2tt small{font-size:10.5px;color:#aeb8e8}
+.s2tt b.gold{color:#ffd466;text-shadow:0 0 8px rgba(255,200,80,.55)}.s2tt b.silver{color:#e4ebff}
+.s2t em{font-style:normal;font-size:10.5px;color:#aeb8e8;white-space:nowrap}
+.s2vit{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.s2vs{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100px;border-radius:14px;border:2px dashed rgba(255,255,255,.22);background:rgba(0,0,0,.2);padding:8px 4px}
+.s2vs.f{border:2px solid var(--ac)}.s2vs img{height:38px}.s2vs b{font-size:11.5px;margin:3px 0}.s2vs small{color:#8f9bd6}
+.s2med{font-size:8.5px;font-weight:700;padding:1px 6px;border-radius:7px;color:#2a1600}
+.s2ach{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.s2a{display:flex;flex-direction:column;align-items:center;padding:6px 2px;border-radius:12px;background:rgba(18,24,80,.88);border:2px solid var(--ac);color:#eef2ff;font:500 9.5px Fredoka,sans-serif}
+.s2a img{height:28px;margin-bottom:2px}.s2a.on{box-shadow:0 0 0 2px #fff}.s2a.lock{opacity:.45}
+.s2note{font-size:11px;color:#8f9bd6;text-align:left;margin:0 2px}
 @keyframes ssnope{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}#go.ssnope{animation:ssnope .35s}
 #segS.sfire{position:relative;isolation:isolate;overflow:visible}
 #segS.sfire::before{content:'';position:absolute;inset:-3px;border-radius:19px;z-index:-1;padding:3px;background:conic-gradient(from var(--fa,0deg),#ff3d00,#ffb300,#ff6a00,#ffe27a,#ff2d00,#ff9800,#ff3d00);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:segFire 2.6s linear infinite;filter:drop-shadow(0 0 6px rgba(255,120,20,.9))}
@@ -1679,7 +1722,7 @@ body.pir #lobby{background:linear-gradient(180deg,rgba(2,10,30,.35) 0%,rgba(2,10
 </style>
 </head>
 <body>
-<div id="boot" style="position:fixed;inset:0;z-index:99999;background:#0a0f2c;touch-action:none;cursor:pointer"><canvas style="display:block;width:100%;height:100%"></canvas></div><script src="js/boot.js?v=1.54.2"></script><script>/* 1.27: Fehler automatisch melden (max. 5 pro Besuch) */(function(){let n=0;const seen={};function rep(m,s,l){try{m=String(m||'');if(!m||/^Script error/.test(m)||n>=5)return;const k=m+'|'+l;if(seen[k])return;seen[k]=1;n++;const go=()=>window.BA_NET&&window.BA_NET.logErr?window.BA_NET.logErr(m,String(s||'').split('/').pop(),l,window.BA_VERSION):setTimeout(go,3000);setTimeout(go,500)}catch(e){}}
+<div id="boot" style="position:fixed;inset:0;z-index:99999;background:#0a0f2c;touch-action:none;cursor:pointer"><canvas style="display:block;width:100%;height:100%"></canvas></div><script src="js/boot.js?v=1.55.0"></script><script>/* 1.27: Fehler automatisch melden (max. 5 pro Besuch) */(function(){let n=0;const seen={};function rep(m,s,l){try{m=String(m||'');if(!m||/^Script error/.test(m)||n>=5)return;const k=m+'|'+l;if(seen[k])return;seen[k]=1;n++;const go=()=>window.BA_NET&&window.BA_NET.logErr?window.BA_NET.logErr(m,String(s||'').split('/').pop(),l,window.BA_VERSION):setTimeout(go,3000);setTimeout(go,500)}catch(e){}}
 addEventListener('error',e=>{if(e&&e.message)rep(e.message,e.filename,e.lineno)});addEventListener('unhandledrejection',e=>{const r=e&&e.reason;rep('Promise: '+(r&&(r.message||r))||'?','',0)})})();</script>
 
 <div id="app">
@@ -1718,9 +1761,9 @@ addEventListener('error',e=>{if(e&&e.message)rep(e.message,e.filename,e.lineno)}
   </div>
 </div>
 </div>
-<script>window.BA_VERSION="1.54.2";</script>
-<script src="js/gl.js?v=1.54.2"></script>
-<script src="js/cloud.js?v=1.54.2"></script>
+<script>window.BA_VERSION="1.55.0";</script>
+<script src="js/gl.js?v=1.55.0"></script>
+<script src="js/cloud.js?v=1.55.0"></script>
 <script>
 (()=>{
 const COLS=8,ROWS=11,C=document.getElementById('c');let X=C.getContext('2d');
@@ -1750,7 +1793,7 @@ const FRAMES=[
  {id:'daemon',n:'Schattend\u00e4mon',img:'shop/fr_daemon',h:[.498,.506,.205],d:'Im Shop erh\u00e4ltlich',shop:1,ok:()=>owns('fr_daemon')},
  {id:'regenbogen',n:'Regenbogen-Kristall',img:'shop/fr_regenbogen',h:[.508,.5,.234],d:'Im Shop erh\u00e4ltlich',shop:1,ok:()=>owns('fr_regenbogen')},
  {id:'sternenkoenig',n:'Sternenk\u00f6nig',img:'shop/fr_sternenkoenig',h:[.5,.5,.236],d:'Nur im Sternenk\u00f6nig-Paket',shop:1,ex:1,ok:()=>owns('fr_sternenkoenig')}];
-if(PIR)FRAMES.push({id:'pkoenig',n:'Piratenk\u00f6nig',img:'s2/fr_pir_koenig',h:[.502,.520,.258],d:'Piraten-Season: 30 Arena-Siege in der Season',ok:()=>true,rare:1});
+if(PIR)FRAMES.push({id:'pkoenig',n:'Piratenk\u00f6nig',img:'s2/fr_pir_koenig',h:[.502,.520,.258],d:'Piraten-Season: 30 Arena-Siege in der Season',ok:()=>sWins()>=30,rare:1});
 // 1.27: „Mein Stil“ – was man besitzt (vom Server, lokal gemerkt) und was man trägt
 // 1.28: Abzeichen vom Server (CEO usw.) – BDG[uid] für andere, MYB für mich
 let BDG={},MYB=(()=>{try{return JSON.parse(localStorage.getItem('bb_myb'))||''}catch(e){return ''}})();
@@ -1759,7 +1802,8 @@ function bdgOf(id){return id&&id===pid?MYB:(BDG[id]||'')}
 async function bdgLoad(){try{const N=window.BA_NET;if(!N||!N.badges)return;const r=await N.badges();if(!r)return;BDG=r.map||{};if(MYB!==r.me){MYB=r.me;LS.set('bb_myb',MYB)}try{renderProf();renderBoard()}catch(e){}}catch(e){}}
 setTimeout(bdgLoad,3500);
 function owns(id){const o=window.__DSO||LS.get('bb_owned',[]);return Array.isArray(o)&&o.indexOf(id)>=0}
-function myEmb(){const k=stats.emb;return k&&owns('em_'+k)?k:''}
+function emOk(k){return owns('em_'+k)||(ST2&&k==='schaedel'&&sWins()>=75)}
+function myEmb(){const k=stats.emb;return k&&emOk(k)?k:''}
 function myPbg(){const k=stats.pbg;return k&&owns('bg_'+k)?k:''}
 function myBall(){const k=stats.ball;return k&&owns('ball_'+k)?k:''}
 // 1.27: animierte Shop-Hintergründe (kurzes Video, läuft vor und zurück = nahtlos)
@@ -2673,6 +2717,8 @@ function qMax(k,v){if(v>(stats['max_'+k]||0)){stats['max_'+k]=v;stSave()}if(!qs)
 function qClaim(i){const q=qs[i];if(!q||q.st!==1)return;q.st=2;q.ct=Date.now();addCoin(q.r);qFlush();sfx('coin');renderQuests()}
 function qRefresh(){let ch=0;for(let i=0;i<3;i++){const q=qs[i];if(q&&q.st===2&&Date.now()-q.ct>=864e5){qs[i]=mkQ(q.cat,qs.filter((_,j)=>j!==i).map(x=>x.k));ch=1}}if(ch)qFlush();return ch}
 // 1.29: Erfolge – viele kleine Ziele mit je 3 Stufen (Bronze/Silber/Gold), M\u00fcnzen beim Abholen
+/* 1.55: neues „Mein Stil“ + schwerere Erfolge – vorab nur Tester */
+var ST2=(()=>{try{return localStorage.getItem('ba_st')==='1'}catch(e){return false}})();
 const ACH=[
  ['bricks','q_bricks','Steinbrecher','Steine zerst\u00f6rt',()=>stats.bricks||0,[500,5000,50000]],
  ['tnt','q_tnt','Sprengmeister','TNT gez\u00fcndet',()=>stats.tnt||0,[20,200,2000]],
@@ -2691,12 +2737,15 @@ const ACH=[
  ['eg','ic_swords','Endgame-K\u00e4mpfer','Arena-Spiele ab Diamant',()=>stats.eg||0,[1,25,100]],
  ['egw','ic_trophy','Endgame-Sieger','Arena-Siege ab Diamant',()=>stats.egw||0,[1,10,50]],
  ['werber','ic_addfr','Anwerber','Freunde geworben (bis Level 5)',()=>stats.refd||0,[1,2,10]]];
+if(ST2){const NT={bricks:[5000,100000,500000],tnt:[500,10000,50000],balls:[5000,100000,500000],solo:[10,150,750],round:[50,300,1000],sbest:[25000,500000,5000000],arena:[25,1000,6000],win:[5,300,2000],top5:[25,1000,7500],finale:[10,750,5000],peak:[500,1500,3000],level:[10,50,100],friends:[1,10,25],frames:[3,8,15],eg:[10,500,3000],egw:[3,100,750],werber:[1,5,20]};ACH.forEach(a=>{if(NT[a[0]])a[5]=NT[a[0]]})}
 const ACHI={bricks:'a_bricks',tnt:'a_tnt',balls:'a_balls',solo:'a_solo',round:'a_round',sbest:'a_sbest',arena:'a_arena',win:'a_win',top5:'a_top5',finale:'a_finale',peak:'a_peak',level:'a_level',friends:'a_friends',frames:'a_frames',werber:'a_werber',eg:'a_eg',egw:'a_egw'};function achIco(a){return ACHI[a[0]]?'ach/'+ACHI[a[0]]:a[1]}
 const ACHR=[10,30,80],ACHC=['#d89558','#d5deef','#ffd23f'],ACHN=['I','II','III'];
 function achSt(a){const g=(stats.ach||{})[a[0]]||0,v=a[4](),reach=a[5].filter(t=>v>=t).length;return {got:g,reach,v,next:a[5][Math.min(g,2)],claim:reach>g}}
 // 1.29: Titel (Gold-Stufe) + Vitrine (3 Lieblings-Erfolge, f\u00fcr alle sichtbar)
 function achById(id){return ACH.find(a=>a[0]===id)}
-function myTitle(){const t=stats.title;if(!t)return '';const a=ACH.find(x=>x[2]===t);return a&&achSt(a).got>=3?t:''}
+const SPT=[{n:'Beta-Pionier',ic:'st_star',d:'Hat in der Beta gespielt \u2013 bleibt nach dem Reset',ok:()=>true},{n:'Unreal',ic:'lg_unreal',d:'Liga Unreal erreicht',ok:()=>peakR()>=2000},{n:'Kapit\u00e4n',ic:'s2/fr_pir_koenig',d:'Top 10 der Piraten-Season',ok:()=>false,sea:1}];
+function tiNeed(){return ST2?2:3}
+function myTitle(){const t=stats.title;if(!t)return '';if(ST2){const sp=SPT.find(x=>x.n===t);if(sp)return sp.ok()?t:''}const a=ACH.find(x=>x[2]===t);return a&&achSt(a).got>=tiNeed()?t:''}
 function myVit(){return (stats.vit||[]).filter(id=>{const a=achById(id);return a&&achSt(a).got>0}).slice(0,3).map(id=>id+achSt(achById(id)).got)}
 function vitHTML(v){if(!Array.isArray(v)||!v.length)return '';return '<div class="vitr">'+v.slice(0,3).map(x=>{const m=String(x).match(/^([a-z0-9]+?)(\d)$/);if(!m)return '';const a=achById(m[1]);if(!a)return '';const t=Math.min(3,+m[2]||1);return '<span class="vt" style="--ac:'+ACHC[t-1]+'" title="'+a[2]+' '+ACHN[t-1]+'"><img src="img/'+achIco(a)+'.webp" alt=""><i>'+ACHN[t-1]+'</i></span>'}).join('')+'</div>'}
 function titleHTML(t){return t?'<div class="ptl">\u00ab '+esc(t)+' \u00bb</div>':''}
@@ -3270,17 +3319,48 @@ function stilHTML(){const nm2=($('nm').value||'').trim()||'Spieler',cur=myFrame(
    +sec('Titel','Gold-Stufe eines Erfolgs',stilTile(!myTitle(),0,'<span class="st-none">\u2014</span>','Keiner','data-st="ti" data-k=""')+ACH.map(a=>{const ok=achSt(a).got>=3;return stilTile(myTitle()===a[2],!ok,'<img src="img/'+achIco(a)+'.webp" alt="">',a[2],'data-st="ti" data-k="'+a[2]+'"')}).join(''))
    +sec('Vitrine','bis zu 3 Erfolge im Profil',ACH.map(a=>{const g=achSt(a).got,on=(stats.vit||[]).includes(a[0]);return stilTile(on,!g,'<img src="img/'+achIco(a)+'.webp" alt="">',a[2]+(g?' '+ACHN[g-1]:''),'data-st="vit" data-k="'+a[0]+'"')}).join(''))
    +'<div class="st-note">'+(dsBeta()?'\ud83c\udf81 Beta: Alles aus dem Shop ist gerade gratis. Gesperrte Rahmen bekommst du durch Spielen, ':'Gesperrte Sachen bekommst du durch Spielen oder bald im Shop. ')+'Titel gibt es f\u00fcr Gold-Stufen bei den Erfolgen.</div>'}
+let stTab='fr';
+function s2Prog(v,n){v=+v||0;return {v,n,p:Math.max(0,Math.min(100,Math.round(100*v/n)))}}
+function s2FrInfo(f){const mr=stats.max_round||0;switch(f.id){case 'frost':return['l',s2Prog(stats.g_arena,150),'Arena-Spiele'];case 'drache':return['l',s2Prog(stats.win,100),'Siege'];case 'lava':return['l',s2Prog(mr,80),'Solo-Runde'];case 'kosmos':return['l',s2Prog(mr,120),'Solo-Runde'];case 'krone':return['g',s2Prog(peakR(),900),'Ruhm'];case 'champ':return['g',s2Prog(peakR(),1500),'Ruhm'];case 'unreal':return['g',s2Prog(peakR(),2000),'Ruhm'];case 'pkoenig':return['s',s2Prog(sWins(),30),'Siege in der Season'];case 'basic':return['b',null,''];default:return[f.shop?'shop':'l',null,'']}}
+function s2Item(o){/* o:{sel,lock,cls,img,name,w,pr,data,tag} */const nk=!o.lock&&nwIs(nwKey(o.data));return '<button class="s2i '+(o.cls||'')+(o.sel?' on':'')+(o.lock?' lock':'')+'" '+o.data+'>'+(o.tag?'<span class="s2tag">'+o.tag+'</span>':'')+(nk?'<i class="nwd"></i>':'')+'<span class="s2im">'+o.img+'</span><b>'+o.name+'</b>'+(o.w?'<small>'+o.w+'</small>':'')+(o.pr?'<span class="s2bar"><i style="width:'+o.pr.p+'%"></i></span>':'')+(o.lock?'<i class="s2l">'+gi('lock',11)+'</i>':'')+'</button>'}
+function s2Grp(t,sm,h,row){return h?'<div class="s2g"><div class="s2gh"><b>'+t+'</b><small>'+(sm||'')+'</small></div><div class="'+(row?'s2list':'s2grid')+'">'+h+'</div></div>':''}
+function stilHTML2(){const nm2=($('nm').value||'').trim()||'Spieler',cur=myFrame(),E=myEmb(),B=myPbg(),Bl=myBall(),L=league(tro),T=myTitle(),nf2=x=>Number(x).toLocaleString('de-DE');
+  let h='<div class="s2card" style="'+pbgCss(B)+'">'+avatar(nm2,cur,78,{em:E})+'<div class="s2ct"><b class="s2nm">'+esc(nm2)+'</b>'+(T?'<div class="s2ti">\u00ab '+esc(T)+' \u00bb</div>':'<div class="s2ti off">Kein Titel</div>')+vitHTML(myVit())+'<div class="s2lg">'+emblem(tro,20,1)+' '+L.name+' \u00b7 '+nf2(tro)+' Ruhm</div></div></div>';
+  h+='<div class="s2tabs">'+[['fr','Rahmen'],['em','Embleme'],['ti','Titel'],['vit','Vitrine'],['more','Mehr']].map(x=>'<button data-stt="'+x[0]+'" class="'+(stTab===x[0]?'on':'')+'">'+x[1]+'</button>').join('')+'</div><div class="s2leg"><span><i class="c-l"></i>Erspielbar</span><span><i class="c-s"></i>Season</span><span><i class="c-shop"></i>Shop</span></div>';
+  const fi=f=>{const [k,pr,u]=s2FrInfo(f),ok=f.ok();return s2Item({sel:f.id===cur,lock:!ok,cls:'c-'+(k==='g'?'l':k==='b'?'l':k),img:avatar(nm2,f.id,52),name:f.n,w:ok?(f.shop?'Shop':'Freigeschaltet'):(pr?nf2(Math.min(pr.v,pr.n))+' / '+nf2(pr.n)+' '+u:f.d),pr:!ok&&pr?pr:null,data:'data-st="fr" data-k="'+f.id+'"',tag:k==='s'?'Piraten-Season':''})};
+  if(stTab==='fr'){const by=g=>FRAMES.filter(f=>s2FrInfo(f)[0]===g).map(fi).join('');h+=s2Grp('Season','nur in dieser Season',by('s'))+s2Grp('Liga','bleibt f\u00fcr immer',by('g'))+s2Grp('Leistung','',by('b')+by('l'))+s2Grp('Shop','',by('shop'))}
+  if(stTab==='em'){const none=s2Item({sel:!E,cls:'c-l',img:'<span class="st-none">\u2014</span>',name:'Keins',data:'data-st="em" data-k=""'});
+    const emI=(x,cls,w,pr,tag)=>s2Item({sel:E===x.k,lock:!emOk(x.k),cls,img:'<img src="img/shop/em_'+x.k+'.webp" alt="">',name:x.n,w,pr,data:'data-st="em" data-k="'+x.k+'"',tag});
+    const SEASON_HIDE=['krake','blitz','komet'];const sw=sWins();
+    const sea=PIR?DSI.em.filter(x=>x.k==='schaedel').map(x=>emI(x,'c-s',emOk(x.k)?'Freigeschaltet':nf2(Math.min(sw,75))+' / 75 Siege in der Season',emOk(x.k)?null:s2Prog(sw,75),'Piraten-Season')).join(''):'';
+    const spec=DSI.em.filter(x=>x.k==='herold').map(x=>emI(x,'c-l',emOk(x.k)?'Freigeschaltet':'Freunde werben')).join('');
+    const shop=DSI.em.filter(x=>!['herold','schaedel'].includes(x.k)&&!SEASON_HIDE.includes(x.k)).map(x=>emI(x,'c-shop',x.ex?'Nur im Paket':'Shop')).join('');
+    h+=s2Grp('Season','nur in dieser Season',sea)+s2Grp('Besonders','',none+spec)+s2Grp('Shop','',shop)}
+  if(stTab==='ti'){const row=(sel,lock,cls,ic,name,d,r,gold)=>'<button class="s2t '+cls+(sel?' on':'')+(lock?' lock':'')+'" data-st="ti" data-k="'+esc(name)+'"><span class="s2tic"><img src="img/'+ic+'.webp" alt=""></span><span class="s2tt"><b class="'+(gold?'gold':'silver')+'">'+esc(name)+'</b><small>'+d+'</small></span><em>'+r+'</em></button>';
+    const none='<button class="s2t c-l'+(!T?' on':'')+'" data-st="ti" data-k=""><span class="s2tic"><span class="st-none">\u2014</span></span><span class="s2tt"><b class="silver">Kein Titel</b><small>Titel ausblenden</small></span><em></em></button>';
+    const sp=SPT.filter(x=>!x.sea||PIR).map(x=>row(T===x.n,!x.ok(),x.sea?'c-s':'c-sp',x.ic,x.n,x.d,x.ok()?'\u2713':(x.sea?'Season':''),1)).join('');
+    const ac=ACH.map(a=>{const st=achSt(a),ok=st.got>=2;return {a,st,ok}}).sort((x,y)=>(y.st.got-x.st.got)).map(({a,st,ok})=>row(T===a[2],!ok,'c-l','ach'==='x'?'':achIco(a),a[2],a[3]+' \u00b7 '+nf2(Math.min(st.v,a[5][1]))+' / '+nf2(a[5][1]),st.got>=3?'Gold \u2713':st.got>=2?'Silber \u2713':'Stufe II fehlt',st.got>=3)).join('');
+    h+=s2Grp('Besondere Titel','',none+sp,1)+s2Grp('Aus Erfolgen','Silber ab Stufe II \u00b7 Gold ab Stufe III',ac,1)}
+  if(stTab==='vit'){const v=stats.vit||[];const slots=[0,1,2].map(i=>{const id=v[i],a=id&&achById(id),g=a?achSt(a).got:0;return a&&g?'<div class="s2vs f" style="--ac:'+ACHC[g-1]+'"><img src="img/'+achIco(a)+'.webp" alt=""><b>'+a[2]+'</b><span class="s2med" style="background:'+ACHC[g-1]+'">'+['BRONZE','SILBER','GOLD'][g-1]+'</span></div>':'<div class="s2vs"><small>Leer</small></div>'}).join('');
+    const ach=ACH.map(a=>{const g=achSt(a).got,on=v.includes(a[0]);return '<button class="s2a'+(on?' on':'')+(g?'':' lock')+'" data-st="vit" data-k="'+a[0]+'" style="--ac:'+(g?ACHC[g-1]:'rgba(255,255,255,.15)')+'"><img src="img/'+achIco(a)+'.webp" alt=""><span>'+a[2]+'</span></button>'}).join('');
+    h+='<div class="s2g"><div class="s2gh"><b>Deine Vitrine</b><small>3 Pl\u00e4tze \u00b7 f\u00fcr alle sichtbar</small></div><div class="s2vit">'+slots+'</div></div>'+'<div class="s2g"><div class="s2gh"><b>Season-Platzierungen</b></div><div class="s2note">Erscheinen hier nach dem ersten Season-Ende.</div></div>'+'<div class="s2g"><div class="s2gh"><b>Erfolge</b><small>antippen zum Ausw\u00e4hlen</small></div><div class="s2ach">'+ach+'</div></div>'}
+  if(stTab==='more'){const bg=stilTile(!B,0,'<span class="st-bgd"></span>','Standard','data-st="bg" data-k=""','bgt')+DSI.bg.map(x=>stilTile(B===x.k,!owns('bg_'+x.k),'<span class="st-bgi" style="background-image:url(img/shop/bgs_'+x.k+'.webp)"></span>',x.n,'data-st="bg" data-k="'+x.k+'"','bgt')).join('');
+    const bl=stilTile(!Bl,0,'<img src="img/ball_winter.webp" alt="">','Welt-B\u00e4lle','data-st="ball" data-k=""')+DSI.ball.map(x=>stilTile(Bl===x.k,!owns('ball_'+x.k),'<img src="img/shop/ball_'+x.k+'.webp" alt="">',x.n,'data-st="ball" data-k="'+x.k+'"')).join('');
+    h+='<div class="st-s"><div class="st-h"><b>Hintergrund</b><small>Profil &amp; erste Solo-Welt</small></div><div class="st-row">'+bg+'</div></div><div class="st-s"><div class="st-h"><b>Ball</b><small>Solo &amp; Arena</small></div><div class="st-row">'+bl+'</div></div>'}
+  return h}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#stilov [data-stt]');if(!b)return;sfx('tab');stTab=b.dataset.stt;$('stb').innerHTML=stilHTML2();$('stb').scrollTop=0});
 function openStil(){let o=$('stilov');if(!o){o=document.createElement('div');o.className='ov';o.id='stilov';o.innerHTML='<h2>Mein Stil</h2><div class="stw" id="stb"></div><button class="btn" id="stx">Fertig</button>';$('app').appendChild(o);
   $('stx').onclick=()=>{o.classList.remove('on');if($('profov').classList.contains('on'))openProf()}}
-  $('stb').innerHTML=stilHTML();o.classList.add('on')}
+  $('stb').innerHTML=ST2?stilHTML2():stilHTML();o.classList.toggle('s2',ST2);o.classList.add('on')}
 document.addEventListener('click',e=>{const p=e.target.closest&&e.target.closest('#pfstil');if(p){sfx('ui');openStil();return}
   const t=e.target.closest&&e.target.closest('#stilov [data-st]');if(!t)return;const kind=t.dataset.st,k=t.dataset.k;if(!t.classList.contains('lock')&&k){nwMark(kind+':'+k);const d=t.querySelector('.nwd');if(d)d.remove()}
-  if(t.classList.contains('lock')&&(kind==='ti'||kind==='vit')){sfx('ui');toast(gi('lock',18)+' '+(kind==='ti'?'Erst die Gold-Stufe (III) schaffen':'Erst Stufe I schaffen'));return}
+  if(t.classList.contains('lock')&&(kind==='ti'||kind==='vit')){sfx('ui');toast(gi('lock',18)+' '+(kind==='ti'?(ST2?'Erst Stufe II schaffen':'Erst die Gold-Stufe (III) schaffen'):'Erst Stufe I schaffen'));return}
+  if(t.classList.contains('lock')&&kind==='em'&&k==='schaedel'&&ST2){sfx('ui');toast(gi('lock',18)+' 75 Arena-Siege in der Piraten-Season');return}
   if(t.classList.contains('lock')&&kind==='em'&&k==='herold'){sfx('ui');toast(gi('lock',18)+' Nur durch Freunde werben');$('stilov').classList.remove('on');frTab='w';$('frov').classList.add('on');frRender();return}
   if(t.classList.contains('lock')){sfx('ui');if(kind==='fr'){const f=frameOf(k);if(!f.shop){toast(gi('lock',18)+' '+f.d);return}}$('stilov').classList.remove('on');openDShop(k==='sternenkoenig'?'offer':kind);return}
   if(kind==='ti'||kind==='vit'){if(t.classList.contains('lock'))return;}
   sfx('tab');if(kind==='ti'){stats.title=k}else if(kind==='vit'){let v=(stats.vit||[]).slice();if(v.includes(k))v=v.filter(x=>x!==k);else{v.push(k);if(v.length>3)v.shift()}stats.vit=v}else if(kind==='fr')stats.frame=k||'basic';else if(kind==='em')stats.emb=k;else if(kind==='bg')stats.pbg=k;else stats.ball=k;
-  LS.set('bb_stats',stats);try{stSave()}catch(_){}profSync();const sc=$('stb').scrollTop;$('stb').innerHTML=stilHTML();$('stb').scrollTop=sc;try{renderProf()}catch(_){}});
+  LS.set('bb_stats',stats);try{stSave()}catch(_){}profSync();const sc=$('stb').scrollTop;$('stb').innerHTML=ST2?stilHTML2():stilHTML();$('stb').scrollTop=sc;try{renderProf()}catch(_){}});
 $('dsb').onclick=()=>{try{sfx('tab')}catch(e){}openDShop('offer')};
 setInterval(()=>{const e=document.querySelector('[data-ds-cd]');if(e&&$('dshop')&&$('dshop').classList.contains('on'))e.textContent=dsCountdown()},1000);
 if(DS_ON)setTimeout(()=>openDShop(),1200);
