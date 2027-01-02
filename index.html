@@ -395,6 +395,13 @@ body.sgoing #start *,body.sgoing #start *::before,body.sgoing #start *::after{an
 #segS.sfire.on::after{display:block}
 .sbcd{display:inline-flex;align-items:center;gap:6px;margin:3px auto 1px;padding:3px 12px;border-radius:99px;font-size:11.5px;font-weight:600;color:#f3e6cf;background:rgba(40,10,4,.7);border:1px solid rgba(255,140,50,.55);box-shadow:0 0 10px rgba(255,110,30,.25)}
 .sbcd b{color:#ffcc4d;font-variant-numeric:tabular-nums}
+
+/* 1.54.1: Piraten-Startbild – Modus-Knöpfe und Texte besser lesbar */
+body.pir #mtabs .seg{background:linear-gradient(160deg,rgba(28,20,60,.82),rgba(14,10,36,.9))!important;border-color:rgba(255,220,160,.5)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 4px 14px rgba(0,0,0,.55)!important;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+body.pir #mtabs .seg.on:not(#segS){background:linear-gradient(160deg,rgba(70,44,10,.9),rgba(34,20,6,.92))!important;border-color:#ffd36a!important}
+body.pir #mtabs .seg span,body.pir #mtabs .seg b{text-shadow:0 2px 3px rgba(0,0,0,.8)}
+body.pir #hint{color:#fff!important}
+body.pir #hint,body.pir #start .sinfo,body.pir #start small{text-shadow:0 1px 3px rgba(0,0,0,.95),0 0 8px rgba(0,0,0,.7)}
 @keyframes ssnope{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}#go.ssnope{animation:ssnope .35s}
 #segS.sfire{position:relative;isolation:isolate;overflow:visible}
 #segS.sfire::before{content:'';position:absolute;inset:-3px;border-radius:19px;z-index:-1;padding:3px;background:conic-gradient(from var(--fa,0deg),#ff3d00,#ffb300,#ff6a00,#ffe27a,#ff2d00,#ff9800,#ff3d00);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:segFire 2.6s linear infinite;filter:drop-shadow(0 0 6px rgba(255,120,20,.9))}
@@ -1672,7 +1679,7 @@ body.pir #lobby{background:linear-gradient(180deg,rgba(2,10,30,.35) 0%,rgba(2,10
 </style>
 </head>
 <body>
-<div id="boot" style="position:fixed;inset:0;z-index:99999;background:#0a0f2c;touch-action:none;cursor:pointer"><canvas style="display:block;width:100%;height:100%"></canvas></div><script src="js/boot.js?v=1.54.0"></script><script>/* 1.27: Fehler automatisch melden (max. 5 pro Besuch) */(function(){let n=0;const seen={};function rep(m,s,l){try{m=String(m||'');if(!m||/^Script error/.test(m)||n>=5)return;const k=m+'|'+l;if(seen[k])return;seen[k]=1;n++;const go=()=>window.BA_NET&&window.BA_NET.logErr?window.BA_NET.logErr(m,String(s||'').split('/').pop(),l,window.BA_VERSION):setTimeout(go,3000);setTimeout(go,500)}catch(e){}}
+<div id="boot" style="position:fixed;inset:0;z-index:99999;background:#0a0f2c;touch-action:none;cursor:pointer"><canvas style="display:block;width:100%;height:100%"></canvas></div><script src="js/boot.js?v=1.54.1"></script><script>/* 1.27: Fehler automatisch melden (max. 5 pro Besuch) */(function(){let n=0;const seen={};function rep(m,s,l){try{m=String(m||'');if(!m||/^Script error/.test(m)||n>=5)return;const k=m+'|'+l;if(seen[k])return;seen[k]=1;n++;const go=()=>window.BA_NET&&window.BA_NET.logErr?window.BA_NET.logErr(m,String(s||'').split('/').pop(),l,window.BA_VERSION):setTimeout(go,3000);setTimeout(go,500)}catch(e){}}
 addEventListener('error',e=>{if(e&&e.message)rep(e.message,e.filename,e.lineno)});addEventListener('unhandledrejection',e=>{const r=e&&e.reason;rep('Promise: '+(r&&(r.message||r))||'?','',0)})})();</script>
 
 <div id="app">
@@ -1711,9 +1718,9 @@ addEventListener('error',e=>{if(e&&e.message)rep(e.message,e.filename,e.lineno)}
   </div>
 </div>
 </div>
-<script>window.BA_VERSION="1.54.0";</script>
-<script src="js/gl.js?v=1.54.0"></script>
-<script src="js/cloud.js?v=1.54.0"></script>
+<script>window.BA_VERSION="1.54.1";</script>
+<script src="js/gl.js?v=1.54.1"></script>
+<script src="js/cloud.js?v=1.54.1"></script>
 <script>
 (()=>{
 const COLS=8,ROWS=11,C=document.getElementById('c');let X=C.getContext('2d');
