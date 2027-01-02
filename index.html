@@ -1750,7 +1750,7 @@ const FRAMES=[
  {id:'daemon',n:'Schattend\u00e4mon',img:'shop/fr_daemon',h:[.498,.506,.205],d:'Im Shop erh\u00e4ltlich',shop:1,ok:()=>owns('fr_daemon')},
  {id:'regenbogen',n:'Regenbogen-Kristall',img:'shop/fr_regenbogen',h:[.508,.5,.234],d:'Im Shop erh\u00e4ltlich',shop:1,ok:()=>owns('fr_regenbogen')},
  {id:'sternenkoenig',n:'Sternenk\u00f6nig',img:'shop/fr_sternenkoenig',h:[.5,.5,.236],d:'Nur im Sternenk\u00f6nig-Paket',shop:1,ex:1,ok:()=>owns('fr_sternenkoenig')}];
-if(PIR)FRAMES.push({id:'pmuschel',n:'Muschelseil',img:'s2/fr_pir_muschel',h:[.498,.510,.312],d:'Piraten-Season: 50 Arena-Spiele',ok:()=>true},{id:'psilber',n:'Sternenkompass',img:'s2/fr_pir_silber',h:[.498,.498,.285],d:'Piraten-Season: Liga Gold erreichen',ok:()=>true},{id:'pfluegel',n:'Himmelsfl\u00fcgel',img:'s2/fr_pir_fluegel',h:[.502,.527,.223],d:'Piraten-Season: Liga Meister erreichen',ok:()=>true,rare:1},{id:'pkoenig',n:'Piratenk\u00f6nig',img:'s2/fr_pir_koenig',h:[.502,.520,.258],d:'Piraten-Season: Top 10 in Unreal am Season-Ende',ok:()=>true,rare:1});
+if(PIR)FRAMES.push({id:'pkoenig',n:'Piratenk\u00f6nig',img:'s2/fr_pir_koenig',h:[.502,.520,.258],d:'Piraten-Season: 30 Arena-Siege in der Season',ok:()=>true,rare:1});
 // 1.27: „Mein Stil“ – was man besitzt (vom Server, lokal gemerkt) und was man trägt
 // 1.28: Abzeichen vom Server (CEO usw.) – BDG[uid] für andere, MYB für mich
 let BDG={},MYB=(()=>{try{return JSON.parse(localStorage.getItem('bb_myb'))||''}catch(e){return ''}})();
